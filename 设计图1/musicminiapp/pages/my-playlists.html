@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>音乐 - 我的歌单</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; min-height: 100vh; overflow-x: hidden; }
+    body {
+      background: #0d0d0f;
+      color: #f5f5f7;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      max-width: 393px;
+      margin: 0 auto;
+      position: relative;
+      overflow-x: hidden;
+      padding-bottom: 64px;
+    }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    body { border-radius: 40px; overflow-y: auto; }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0d0d0f',
+            card: '#1c1c1e',
+            accent: '#ff2d55',
+            'text-primary': '#f5f5f7',
+            'text-secondary': '#8e8e93',
+            border: '#38383a',
+            muted: '#2c2c2e',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <div class="px-4 pt-4 pb-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <a href="mine.html" class="w-9 h-9 flex items-center justify-center">
+        <i data-lucide="arrow-left" class="w-5 h-5 text-text-primary"></i>
+      </a>
+      <h1 class="text-lg font-bold text-text-primary">我的歌单</h1>
+    </div>
+    <button class="w-9 h-9 rounded-full bg-accent flex items-center justify-center">
+      <i data-lucide="plus" class="w-5 h-5 text-white"></i>
+    </button>
+  </div>
+
+  <!-- Playlist Cards -->
+  <div class="px-4 mt-2 space-y-3">
+    <!-- Playlist 1 -->
+    <a href="playlist.html" class="flex items-center gap-4 bg-card rounded-2xl p-4">
+      <img src="https://picsum.photos/seed/mylist-workout/192/192" class="w-20 h-20 rounded-xl object-cover flex-shrink-0" alt="playlist" />
+      <div class="flex-1 min-w-0">
+        <p class="text-base font-semibold text-text-primary">运动节拍</p>
+        <p class="text-xs text-text-secondary mt-1">18首歌曲</p>
+        <p class="text-xs text-text-secondary mt-0.5">2024-06-15 创建</p>
+      </div>
+      <div class="flex flex-col gap-2 flex-shrink-0">
+        <button class="w-8 h-8 rounded-lg bg-muted flex items-center justify-center" onclick="event.preventDefault();">
+          <i data-lucide="pencil" class="w-4 h-4 text-text-secondary"></i>
+        </button>
+        <button class="w-8 h-8 rounded-lg bg-muted flex items-center justify-center" onclick="event.preventDefault();">
+          <i data-lucide="trash-2" class="w-4 h-4 text-accent"></i>
+        </button>
+      </div>
+    </a>
+
+    <!-- Playlist 2 -->
+    <a href="playlist.html" class="flex items-center gap-4 bg-card rounded-2xl p-4">
+      <img src="https://picsum.photos/seed/mylist-sleep/192/192" class="w-20 h-20 rounded-xl object-cover flex-shrink-0" alt="playlist" />
+      <div class="flex-1 min-w-0">
+        <p class="text-base font-semibold text-text-primary">睡前助眠</p>
+        <p class="text-xs text-text-secondary mt-1">12首歌曲</p>
+        <p class="text-xs text-text-secondary mt-0.5">2024-05-20 创建</p>
+      </div>
+      <div class="flex flex-col gap-2 flex-shrink-0">
+        <button class="w-8 h-8 rounded-lg bg-muted flex items-center justify-center" onclick="event.preventDefault();">
+          <i data-lucide="pencil" class="w-4 h-4 text-text-secondary"></i>
+        </button>
+        <button class="w-8 h-8 rounded-lg bg-muted flex items-center justify-center" onclick="event.preventDefault();">
+          <i data-lucide="trash-2" class="w-4 h-4 text-accent"></i>
+        </button>
+      </div>
+    </a>
+
+    <!-- Playlist 3 -->
+    <a href="playlist.html" class="flex items-center gap-4 bg-card rounded-2xl p-4">
+      <img src="https://picsum.photos/seed/mylist-road/192/192" class="w-20 h-20 rounded-xl object-cover flex-shrink-0" alt="playlist" />
+      <div class="flex-1 min-w-0">
+        <p class="text-base font-semibold text-text-primary">公路旅行</p>
+        <p class="text-xs text-text-secondary mt-1">26首歌曲</p>
+        <p class="text-xs text-text-secondary mt-0.5">2024-03-08 创建</p>
+      </div>
+      <div class="flex flex-col gap-2 flex-shrink-0">
+        <button class="w-8 h-8 rounded-lg bg-muted flex items-center justify-center" onclick="event.preventDefault();">
+          <i data-lucide="pencil" class="w-4 h-4 text-text-secondary"></i>
+        </button>
+        <button class="w-8 h-8 rounded-lg bg-muted flex items-center justify-center" onclick="event.preventDefault();">
+          <i data-lucide="trash-2" class="w-4 h-4 text-accent"></i>
+        </button>
+      </div>
+    </a>
+  </div>
+
+  <!-- Global Player Bar -->
+  <div class="fixed left-1/2 -translate-x-1/2 w-full max-w-[393px] bg-card/95 backdrop-blur-xl z-40" style="bottom: 8px;">
+    <div class="flex items-center gap-3 px-4 py-2">
+      <a href="player.html"><img src="https://picsum.photos/seed/song-qingtian/96/96" class="w-10 h-10 rounded-lg object-cover flex-shrink-0" alt="cover" /></a>
+      <a href="player.html" class="flex-1 min-w-0">
+        <p class="text-sm font-medium text-text-primary truncate">晴天</p>
+        <p class="text-xs text-text-secondary truncate">周杰伦</p>
+      </a>
+      <div class="flex items-center gap-3 flex-shrink-0">
+        <button class="w-8 h-8 rounded-full bg-accent flex items-center justify-center">
+          <i data-lucide="play" class="w-4 h-4 text-white fill-white"></i>
+        </button>
+        <button>
+          <i data-lucide="skip-forward" class="w-5 h-5 text-text-secondary"></i>
+        </button>
+      </div>
+    </div>
+    <div class="h-0.5 bg-muted">
+      <div class="h-full bg-accent rounded-full" style="width: 35%;"></div>
+    </div>
+  </div>
+
+  <script>lucide.createIcons();</script>
+</body>
+</html>

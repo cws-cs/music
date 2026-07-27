@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>歌单中心 - 音乐小程序</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ===== 歌单中心页专属样式 ===== */
+    .top-bar {
+      padding: 16px 20px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .top-bar .page-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .new-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--gradient-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      cursor: pointer;
+      font-size: 14px;
+      box-shadow: var(--shadow-glow);
+      transition: transform 0.3s;
+    }
+
+    .new-btn:hover {
+      transform: rotate(90deg) scale(1.05);
+    }
+
+    /* Tab切换 */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      padding: 4px 20px 16px;
+      flex-shrink: 0;
+    }
+
+    .tab-item {
+      padding: 8px 20px;
+      border-radius: 18px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.3s;
+      background: var(--bg-card);
+      border: 1px solid transparent;
+    }
+
+    .tab-item.active {
+      background: var(--gradient-primary);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: var(--shadow-glow);
+    }
+
+    /* 歌单卡片 */
+    .playlist-cards {
+      padding: 0 20px;
+    }
+
+    .pl-card {
+      display: flex;
+      gap: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .pl-card:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+
+    .pl-cover {
+      width: 80px;
+      height: 80px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .pl-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pl-cover .play-overlay {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 9px;
+    }
+
+    .pl-info {
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 4px 0;
+    }
+
+    .pl-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pl-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 4px;
+    }
+
+    .pl-stats {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--text-light);
+    }
+
+    .pl-stats span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .pl-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-shrink: 0;
+      padding-right: 4px;
+    }
+
+    .pl-action {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.3s;
+      color: var(--text-light);
+      background: var(--bg-card);
+    }
+
+    .pl-action:hover {
+      color: var(--text-secondary);
+    }
+
+    .pl-action.fav.liked {
+      color: var(--accent-color);
+      background: rgba(236, 72, 153, 0.15);
+    }
+
+    .pl-action.play {
+      color: var(--primary-light);
+      background: rgba(99, 102, 241, 0.15);
+    }
+
+    .pl-action.play:hover {
+      background: var(--primary-color);
+      color: #fff;
+    }
+
+    /* 我的歌单 */
+    .my-tab-content {
+      display: none;
+    }
+
+    .my-tab-content.active {
+      display: block;
+    }
+
+    .official-tab-content {
+      display: none;
+    }
+
+    .official-tab-content.active {
+      display: block;
+    }
+
+    /* 新建歌单弹窗 */
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 12px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      color: var(--text-primary);
+      font-size: 15px;
+      outline: none;
+      margin-bottom: 18px;
+      transition: border-color 0.3s;
+    }
+
+    .modal-input:focus {
+      border-color: var(--primary-color);
+    }
+
+    .modal-input::placeholder {
+      color: var(--text-light);
+    }
+
+    .modal-btns {
+      display: flex;
+      gap: 12px;
+    }
+
+    .modal-btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.3s;
+    }
+
+    .modal-btn.cancel {
+      background: var(--bg-card);
+      color: var(--text-secondary);
+    }
+
+    .modal-btn.cancel:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .modal-btn.confirm {
+      background: var(--gradient-primary);
+      color: #fff;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .modal-btn.confirm:hover {
+      opacity: 0.92;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 顶部栏 -->
+    <div class="top-bar">
+      <div class="back-btn" onclick="navigateTo('home.html')">
+        <i class="fa-solid fa-chevron-left"></i>
+      </div>
+      <div class="page-title">歌单中心</div>
+      <div class="new-btn" onclick="openCreateModal()">
+        <i class="fa-solid fa-plus"></i>
+      </div>
+    </div>
+
+    <!-- Tab切换 -->
+    <div class="tabs">
+      <div class="tab-item active" onclick="switchTab(this, 'official')">官方精选</div>
+      <div class="tab-item" onclick="switchTab(this, 'mine')">我的歌单</div>
+    </div>
+
+    <div class="page-content">
+      <!-- 官方精选 -->
+      <div class="official-tab-content active" id="officialContent">
+        <div class="playlist-cards" id="officialCards"></div>
+      </div>
+
+      <!-- 我的歌单 -->
+      <div class="my-tab-content" id="mineContent">
+        <div class="playlist-cards" id="mineCards"></div>
+        <div class="empty-state" id="mineEmpty" style="display:none;">
+          <i class="fa-solid fa-music"></i>
+          <p>还没有更多歌单</p>
+          <div style="margin-top:16px;color:var(--primary-light);font-size:13px;cursor:pointer;" onclick="openCreateModal()">
+            <i class="fa-solid fa-plus"></i> 新建歌单
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底部导航 -->
+    <div class="nav-tabs">
+      <div class="nav-item" onclick="navigateTo('home.html')">
+        <i class="fa-solid fa-house"></i><span>首页</span>
+      </div>
+      <div class="nav-item" onclick="navigateTo('search.html')">
+        <i class="fa-solid fa-magnifying-glass"></i><span>搜索</span>
+      </div>
+      <div class="nav-play" onclick="navigateTo('player.html')">
+        <div class="play-disc">
+          <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20album%20cover%20abstract%20neon%20purple%20wave&image_size=square">
+        </div>
+      </div>
+      <div class="nav-item active" onclick="navigateTo('playlist.html')">
+        <i class="fa-solid fa-list-ul"></i><span>歌单</span>
+      </div>
+      <div class="nav-item" onclick="navigateTo('profile.html')">
+        <i class="fa-solid fa-user"></i><span>我的</span>
+      </div>
+    </div>
+
+    <!-- 新建歌单弹窗 -->
+    <div class="modal-overlay" id="createModal">
+      <div class="modal-content">
+        <div class="modal-title">新建歌单</div>
+        <input type="text" class="modal-input" id="playlistNameInput" placeholder="请输入歌单名称" maxlength="20">
+        <div class="modal-btns">
+          <button class="modal-btn cancel" onclick="closeCreateModal()">取消</button>
+          <button class="modal-btn confirm" onclick="createPlaylist()">创建</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function navigateTo(url) { window.location.href = url; }
+    function showToast(msg) {
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = msg;
+      document.body.appendChild(toast);
+      setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 2000);
+    }
+
+    const imgBase = 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=';
+    const imgSuffix = '&image_size=square';
+    function coverUrl(prompt) {
+      return imgBase + prompt + imgSuffix;
+    }
+
+    // 官方精选数据
+    const officialPlaylists = [
+      {
+        name: '年度热门精选',
+        desc: '2024年度最火单曲合集，畅听不重样',
+        songs: 28,
+        fav: '12.5万',
+        cover: 'pop%20music%20playlist%20colorful%20neon%20vibrant',
+        liked: false
+      },
+      {
+        name: '古风韵味',
+        desc: '穿越千年的国风雅韵，品味东方美学',
+        songs: 35,
+        fav: '8.3万',
+        cover: 'chinese%20ancient%20style%20elegant%20ink%20painting%20mountain',
+        liked: true
+      },
+      {
+        name: '睡前治愈系',
+        desc: '温柔旋律伴你入眠，治愈每一个夜晚',
+        songs: 42,
+        fav: '20.1万',
+        cover: 'calm%20relaxing%20nature%20forest%20moonlight%20serene',
+        liked: false
+      },
+      {
+        name: '运动燃曲',
+        desc: '燃爆全场节奏精选，让汗水尽情挥洒',
+        songs: 30,
+        fav: '6.7万',
+        cover: 'workout%20fitness%20energetic%20orange%20dynamic',
+        liked: false
+      },
+      {
+        name: '经典怀旧',
+        desc: '岁月留声机里的老歌，重温旧日时光',
+        songs: 50,
+        fav: '15.2万',
+        cover: 'retro%20classic%20vintage%20warm%20golden%20record',
+        liked: false
+      }
+    ];
+
+    // 我的歌单数据
+    let myPlaylists = [
+      {
+        name: '我喜欢的音乐',
+        desc: '收藏的心动旋律',
+        songs: 128,
+        fav: '个人',
+        cover: 'favorite%20music%20blue%20heart%20glow%20abstract',
+        liked: true
+      },
+      {
+        name: '旅行必备',
+        desc: '在路上与音乐同行',
+        songs: 45,
+        fav: '个人',
+        cover: 'travel%20adventure%20sky%20road%20freedom',
+        liked: false
+      }
+    ];
+
+    // 渲染官方精选
+    function renderOfficial() {
+      const wrap = document.getElementById('officialCards');
+      wrap.innerHTML = officialPlaylists.map((p, i) => `
+        <div class="pl-card" onclick="navigateTo('playlist-detail.html')">
+          <div class="pl-cover">
+            <img src="${coverUrl(p.cover)}" alt="">
+            <div class="play-overlay"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="pl-info">
+            <div>
+              <div class="pl-name">${p.name}</div>
+              <div class="pl-desc">${p.desc}</div>
+            </div>
+            <div class="pl-stats">
+              <span><i class="fa-solid fa-music"></i> ${p.songs}首</span>
+              <span><i class="fa-solid fa-heart"></i> ${p.fav}</span>
+            </div>
+          </div>
+          <div class="pl-actions">
+            <div class="pl-action fav ${p.liked ? 'liked' : ''}" onclick="event.stopPropagation();toggleFav('official', ${i}, this)">
+              <i class="fa-${p.liked ? 'solid' : 'regular'} fa-heart"></i>
+            </div>
+            <div class="pl-action play" onclick="event.stopPropagation();navigateTo('player.html')">
+              <i class="fa-solid fa-play"></i>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 渲染我的歌单
+    function renderMine() {
+      const wrap = document.getElementById('mineCards');
+      const empty = document.getElementById('mineEmpty');
+      if (myPlaylists.length === 0) {
+        wrap.innerHTML = '';
+        empty.style.display = 'flex';
+        return;
+      }
+      empty.style.display = 'none';
+      wrap.innerHTML = myPlaylists.map((p, i) => `
+        <div class="pl-card" onclick="navigateTo('playlist-detail.html')">
+          <div class="pl-cover">
+            <img src="${coverUrl(p.cover)}" alt="">
+            <div class="play-overlay"><i class="fa-solid fa-play"></i></div>
+          </div>
+          <div class="pl-info">
+            <div>
+              <div class="pl-name">${p.name}</div>
+              <div class="pl-desc">${p.desc}</div>
+            </div>
+            <div class="pl-stats">
+              <span><i class="fa-solid fa-music"></i> ${p.songs}首</span>
+              <span><i class="fa-solid fa-user"></i> ${p.fav}</span>
+            </div>
+          </div>
+          <div class="pl-actions">
+            <div class="pl-action fav ${p.liked ? 'liked' : ''}" onclick="event.stopPropagation();toggleFav('mine', ${i}, this)">
+              <i class="fa-${p.liked ? 'solid' : 'regular'} fa-heart"></i>
+            </div>
+            <div class="pl-action play" onclick="event.stopPropagation();navigateTo('player.html')">
+              <i class="fa-solid fa-play"></i>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 收藏切换
+    function toggleFav(type, idx, el) {
+      const list = type === 'official' ? officialPlaylists : myPlaylists;
+      list[idx].liked = !list[idx].liked;
+      if (list[idx].liked) {
+        el.classList.add('liked');
+        el.innerHTML = '<i class="fa-solid fa-heart"></i>';
+        showToast('已收藏"' + list[idx].name + '"');
+      } else {
+        el.classList.remove('liked');
+        el.innerHTML = '<i class="fa-regular fa-heart"></i>';
+        showToast('已取消收藏');
+      }
+    }
+
+    // Tab切换
+    function switchTab(el, type) {
+      document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      if (type === 'official') {
+        document.getElementById('officialContent').classList.add('active');
+        document.getElementById('mineContent').classList.remove('active');
+      } else {
+        document.getElementById('officialContent').classList.remove('active');
+        document.getElementById('mineContent').classList.add('active');
+      }
+    }
+
+    // 新建歌单弹窗
+    function openCreateModal() {
+      document.getElementById('createModal').classList.add('active');
+      const input = document.getElementById('playlistNameInput');
+      input.value = '';
+      setTimeout(() => input.focus(), 100);
+    }
+
+    function closeCreateModal() {
+      document.getElementById('createModal').classList.remove('active');
+    }
+
+    function createPlaylist() {
+      const name = document.getElementById('playlistNameInput').value.trim();
+      if (!name) {
+        showToast('请输入歌单名称');
+        return;
+      }
+      myPlaylists.unshift({
+        name: name,
+        desc: '新建歌单',
+        songs: 0,
+        fav: '个人',
+        cover: 'favorite%20music%20blue%20heart%20glow%20abstract',
+        liked: false
+      });
+      renderMine();
+      closeCreateModal();
+      showToast('歌单"' + name + '"创建成功');
+      // 自动切换到我的歌单
+      const mineTab = document.querySelectorAll('.tab-item')[1];
+      switchTab(mineTab, 'mine');
+    }
+
+    // 点击遮罩关闭
+    document.getElementById('createModal').addEventListener('click', function(e) {
+      if (e.target === this) closeCreateModal();
+    });
+
+    // 回车创建
+    document.getElementById('playlistNameInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') createPlaylist();
+    });
+
+    // 初始化
+    renderOfficial();
+    renderMine();
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "歌单详情",
+  "usingComponents": {
+    "mini-player": "/components/mini-player/mini-player"
+  }
+}

@@ -1,0 +1,103 @@
+.mini-player {
+  position: fixed;
+  left: 24rpx;
+  right: 24rpx;
+  bottom: 20rpx;
+  background: rgba(30, 41, 59, 0.95);
+  border: 1rpx solid rgba(255, 255, 255, 0.08);
+  border-radius: 24rpx;
+  padding: 20rpx 24rpx;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  backdrop-filter: blur(24rpx);
+  -webkit-backdrop-filter: blur(24rpx);
+  z-index: 998;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.3);
+}
+
+.mini-player-cover {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 16rpx;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.mini-player-info {
+  flex: 1;
+  overflow: hidden;
+}
+
+.mini-player-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #ffffff;
+  display: block;
+  margin-bottom: 6rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mini-player-artist {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.5);
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mini-player-controls {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  flex-shrink: 0;
+}
+
+.mini-play-btn {
+  width: 64rpx;
+  height: 64rpx;
+  background: linear-gradient(135deg, #3b82f6 0%, #0ea5e9 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: #ffffff;
+  transition: transform 0.2s ease;
+}
+
+.mini-play-btn:active {
+  transform: scale(0.9);
+}
+
+/* tabBar 页面需要上移，避免被自定义 tabBar 遮挡。
+   custom-tab-bar 高度为 140rpx，再预留 20rpx 间距。 */
+.mini-player.is-tab {
+  bottom: 160rpx;
+}
+
+.mini-next-icon {
+  font-size: 32rpx;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 8rpx;
+}
+
+.mini-progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4rpx;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 0 0 24rpx 24rpx;
+  overflow: hidden;
+}
+
+.mini-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6 0%, #0ea5e9 100%);
+  border-radius: 0 0 24rpx 24rpx;
+  transition: width 0.3s linear;
+}

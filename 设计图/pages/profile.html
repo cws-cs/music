@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人中心</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ===== 个人中心页特有样式 ===== */
+    .profile-header {
+      position: relative;
+      padding: 56px 20px 80px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #2563eb 0%, #3b82f6 50%, #0ea5e9 100%);
+    }
+
+    .profile-header::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      right: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      filter: blur(30px);
+    }
+
+    .profile-header::after {
+      content: '';
+      position: absolute;
+      bottom: -50px;
+      left: -40px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: rgba(59, 130, 246, 0.35);
+      filter: blur(40px);
+    }
+
+    .settings-btn {
+      position: absolute;
+      top: 56px;
+      right: 20px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+      z-index: 2;
+    }
+
+    .settings-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+      transform: rotate(45deg);
+    }
+
+    .user-info {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .user-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 
+        0 8px 24px rgba(0, 0, 0, 0.3),
+        0 0 0 4px rgba(255, 255, 255, 0.1);
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .user-avatar::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .user-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .user-text {
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .user-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .user-email {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .user-email i {
+      font-size: 11px;
+    }
+
+    /* ===== 数据统计卡片 ===== */
+    .stats-card {
+      margin: -52px 20px 0;
+      position: relative;
+      z-index: 5;
+      background: var(--gradient-glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 22px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      box-shadow: 
+        0 12px 40px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-light);
+    }
+
+    .stat-item {
+      flex: 1;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .stat-item:hover {
+      transform: translateY(-2px);
+    }
+
+    .stat-item:not(:last-child) {
+      border-right: 1px solid var(--border-color);
+    }
+
+    .stat-num {
+      font-size: 22px;
+      font-weight: 700;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* ===== 快捷功能 ===== */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding: 24px 20px 8px;
+    }
+
+    .quick-action {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 4px;
+      cursor: pointer;
+      transition: all 0.25s;
+      border-radius: 14px;
+    }
+
+    .quick-action:hover {
+      background: var(--bg-card);
+      transform: translateY(-2px);
+    }
+
+    .quick-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 18px;
+      background: var(--gradient-primary);
+      box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
+    }
+
+    .quick-icon.accent {
+      background: linear-gradient(135deg, #3b82f6, #0ea5e9);
+      box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
+    }
+
+    .quick-icon.teal {
+      background: linear-gradient(135deg, #0ea5e9, #06b6d4);
+      box-shadow: 0 6px 16px rgba(14, 165, 233, 0.35);
+    }
+
+    .quick-icon.purple {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+    }
+
+    .quick-name {
+      font-size: 12px;
+      color: var(--text-primary);
+    }
+
+    /* ===== 歌单卡片 ===== */
+    .playlist-card {
+      flex-shrink: 0;
+      width: 130px;
+      cursor: pointer;
+      transition: transform 0.25s;
+    }
+
+    .playlist-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .playlist-cover {
+      width: 130px;
+      height: 130px;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 8px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .playlist-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .playlist-play {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 11px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .playlist-card:hover .playlist-play {
+      opacity: 1;
+    }
+
+    .playlist-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .playlist-count {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    /* ===== 收藏歌曲列表 ===== */
+    .fav-list {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 4px;
+      border: 1px solid var(--border-color);
+    }
+
+    .fav-list .song-item {
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    .fav-list .song-item:not(:last-child) {
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .fav-list .song-cover {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+    }
+
+    .fav-rank {
+      width: 20px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-light);
+      flex-shrink: 0;
+    }
+
+    .fav-rank.top {
+      background: var(--gradient-accent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ===== 退出登录 ===== */
+    .logout-section {
+      padding: 12px 20px 8px;
+    }
+
+    .logout-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--bg-card);
+      border: 1px solid rgba(236, 72, 153, 0.3);
+      border-radius: 16px;
+      color: var(--accent-color);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .logout-btn:hover {
+      background: rgba(236, 72, 153, 0.1);
+      border-color: var(--accent-color);
+    }
+
+    .logout-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* ===== 确认弹窗 ===== */
+    .modal-content {
+      text-align: center;
+    }
+
+    .modal-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(236, 72, 153, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      color: var(--accent-color);
+      font-size: 24px;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .modal-actions button {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+    }
+
+    .modal-cancel {
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color) !important;
+    }
+
+    .modal-cancel:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .modal-confirm {
+      background: var(--accent-color);
+      color: #fff;
+    }
+
+    .modal-confirm:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="page-content bottom-safe">
+      <!-- 用户信息头部 -->
+      <div class="profile-header">
+        <div class="settings-btn" onclick="showToast('设置功能开发中')">
+          <i class="fa-solid fa-gear"></i>
+        </div>
+        <div class="user-info">
+          <div class="user-avatar">
+            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=user%20avatar%20portrait%20young%20person%20smiling&image_size=square" alt="头像">
+          </div>
+          <div class="user-text">
+            <div class="user-name">音乐爱好者</div>
+            <div class="user-email">
+              <i class="fa-solid fa-envelope"></i>
+              <span>music@email.com</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 音乐数据统计 -->
+      <div class="stats-card">
+        <div class="stat-item" onclick="showToast('累计听歌 1,286 首')">
+          <div class="stat-num">1,286</div>
+          <div class="stat-label">累计听歌</div>
+        </div>
+        <div class="stat-item" onclick="navigateTo('playlist.html')">
+          <div class="stat-num">58</div>
+          <div class="stat-label">收藏歌曲</div>
+        </div>
+        <div class="stat-item" onclick="navigateTo('playlist.html')">
+          <div class="stat-num">6</div>
+          <div class="stat-label">自建歌单</div>
+        </div>
+      </div>
+
+      <!-- 快捷功能入口 -->
+      <div class="quick-grid">
+        <div class="quick-action" onclick="navigateTo('playlist.html')">
+          <div class="quick-icon accent">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+          <div class="quick-name">我的收藏</div>
+        </div>
+        <div class="quick-action" onclick="navigateTo('playlist.html')">
+          <div class="quick-icon">
+            <i class="fa-solid fa-list-ul"></i>
+          </div>
+          <div class="quick-name">我的歌单</div>
+        </div>
+        <div class="quick-action" onclick="navigateTo('history.html')">
+          <div class="quick-icon teal">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+          </div>
+          <div class="quick-name">历史播放</div>
+        </div>
+        <div class="quick-action" onclick="showToast('离线缓存')">
+          <div class="quick-icon purple">
+            <i class="fa-solid fa-download"></i>
+          </div>
+          <div class="quick-name">离线缓存</div>
+        </div>
+      </div>
+
+      <!-- 我创建的歌单 -->
+      <div class="section" style="margin-top: 16px;">
+        <div class="section-header">
+          <div class="section-title">我创建的歌单</div>
+          <div class="section-more" onclick="navigateTo('playlist.html')">
+            查看全部 <i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i>
+          </div>
+        </div>
+        <div class="h-scroll">
+          <div class="playlist-card" onclick="navigateTo('playlist-detail.html')">
+            <div class="playlist-cover">
+              <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=favorite%20music%20blue%20collection%20neon&image_size=square" alt="封面">
+              <div class="playlist-play"><i class="fa-solid fa-play"></i></div>
+            </div>
+            <div class="playlist-name">我喜欢的音乐</div>
+            <div class="playlist-count">128首</div>
+          </div>
+          <div class="playlist-card" onclick="navigateTo('playlist-detail.html')">
+            <div class="playlist-cover">
+              <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=travel%20adventure%20road%20sky%20sunset&image_size=square" alt="封面">
+              <div class="playlist-play"><i class="fa-solid fa-play"></i></div>
+            </div>
+            <div class="playlist-name">旅行必备</div>
+            <div class="playlist-count">45首</div>
+          </div>
+          <div class="playlist-card" onclick="navigateTo('playlist-detail.html')">
+            <div class="playlist-cover">
+              <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=late%20night%20radio%20dark%20moon%20stars&image_size=square" alt="封面">
+              <div class="playlist-play"><i class="fa-solid fa-play"></i></div>
+            </div>
+            <div class="playlist-name">深夜电台</div>
+            <div class="playlist-count">32首</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 最近收藏的歌曲 -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">最近收藏</div>
+          <div class="section-more" onclick="navigateTo('playlist.html')">
+            查看全部 <i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i>
+          </div>
+        </div>
+        <div class="fav-list">
+          <div class="song-item" onclick="navigateTo('player.html')">
+            <div class="fav-rank top">1</div>
+            <div class="song-cover">
+              <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=lonely%20island%20blue%20sea%20abstract%20art&image_size=square" alt="封面">
+            </div>
+            <div class="song-info">
+              <div class="song-name">无人的岛</div>
+              <div class="song-artist">邱小蓝</div>
+            </div>
+            <div class="song-action" onclick="event.stopPropagation(); showToast('更多操作')">
+              <i class="fa-solid fa-ellipsis"></i>
+            </div>
+          </div>
+          <div class="song-item" onclick="navigateTo('player.html')">
+            <div class="fav-rank top">2</div>
+            <div class="song-cover">
+              <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=blue%20white%20porcelain%20chinese%20art%20ink&image_size=square" alt="封面">
+            </div>
+            <div class="song-info">
+              <div class="song-name">青花瓷</div>
+              <div class="song-artist">周杰伦</div>
+            </div>
+            <div class="song-action" onclick="event.stopPropagation(); showToast('更多操作')">
+              <i class="fa-solid fa-ellipsis"></i>
+            </div>
+          </div>
+          <div class="song-item" onclick="navigateTo('player.html')">
+            <div class="fav-rank top">3</div>
+            <div class="song-cover">
+              <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=sunset%20dusk%20mountain%20purple%20sky&image_size=square" alt="封面">
+            </div>
+            <div class="song-info">
+              <div class="song-name">暮色回响</div>
+              <div class="song-artist">张韶涵</div>
+            </div>
+            <div class="song-action" onclick="event.stopPropagation(); showToast('更多操作')">
+              <i class="fa-solid fa-ellipsis"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 退出登录 -->
+      <div class="logout-section">
+        <button class="logout-btn" onclick="showLogoutModal()">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>退出登录</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 底部导航 -->
+    <div class="nav-tabs">
+      <div class="nav-item" onclick="navigateTo('home.html')">
+        <i class="fa-solid fa-house"></i><span>首页</span>
+      </div>
+      <div class="nav-item" onclick="navigateTo('search.html')">
+        <i class="fa-solid fa-magnifying-glass"></i><span>搜索</span>
+      </div>
+      <div class="nav-play" onclick="navigateTo('player.html')">
+        <div class="play-disc">
+          <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20album%20cover%20abstract%20neon%20purple%20wave&image_size=square">
+        </div>
+      </div>
+      <div class="nav-item" onclick="navigateTo('playlist.html')">
+        <i class="fa-solid fa-list-ul"></i><span>歌单</span>
+      </div>
+      <div class="nav-item active" onclick="navigateTo('profile.html')">
+        <i class="fa-solid fa-user"></i><span>我的</span>
+      </div>
+    </div>
+
+    <!-- 退出登录确认弹窗 -->
+    <div class="modal-overlay" id="logoutModal">
+      <div class="modal-content">
+        <div class="modal-icon">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </div>
+        <div class="modal-title">退出登录</div>
+        <div class="modal-desc">确定要退出当前账号吗？退出后需重新登录</div>
+        <div class="modal-actions">
+          <button class="modal-cancel" onclick="closeLogoutModal()">取消</button>
+          <button class="modal-confirm" onclick="confirmLogout()">确认退出</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function navigateTo(url) { window.location.href = url; }
+    function showToast(msg) {
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = msg;
+      document.body.appendChild(toast);
+      setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 2000);
+    }
+
+    function showLogoutModal() {
+      document.getElementById('logoutModal').classList.add('active');
+    }
+
+    function closeLogoutModal() {
+      document.getElementById('logoutModal').classList.remove('active');
+    }
+
+    function confirmLogout() {
+      closeLogoutModal();
+      showToast('已退出登录');
+      setTimeout(() => { navigateTo('login.html'); }, 800);
+    }
+
+    // 点击遮罩关闭弹窗
+    document.getElementById('logoutModal').addEventListener('click', function(e) {
+      if (e.target === this) closeLogoutModal();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+.lyrics-container {
+  height: 500rpx;
+  width: 100%;
+}
+
+.lyrics-list {
+  padding: 40rpx 0;
+}
+
+.lyric-item {
+  text-align: center;
+  padding: 16rpx 0;
+}
+
+.lyric-item text {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.8;
+}
+
+.lyric-item.active text {
+  font-size: 32rpx;
+  color: #60a5fa;
+  font-weight: 500;
+}

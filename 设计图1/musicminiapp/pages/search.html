@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>音乐 - 搜索</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; min-height: 100vh; overflow-x: hidden; }
+    body {
+      background: #0d0d0f;
+      color: #f5f5f7;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      max-width: 393px;
+      margin: 0 auto;
+      position: relative;
+      overflow-x: hidden;
+      padding-bottom: 64px;
+    }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    body { border-radius: 40px; overflow-y: auto; }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0d0d0f',
+            card: '#1c1c1e',
+            accent: '#ff2d55',
+            'text-primary': '#f5f5f7',
+            'text-secondary': '#8e8e93',
+            border: '#38383a',
+            muted: '#2c2c2e',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Search Header -->
+  <div class="px-4 pt-4 pb-3 flex items-center gap-3">
+    <a href="home.html" class="flex-shrink-0">
+      <i data-lucide="arrow-left" class="w-5 h-5 text-text-primary"></i>
+    </a>
+    <div class="flex-1 relative">
+      <i data-lucide="search" class="w-4 h-4 text-text-secondary absolute left-3 top-1/2 -translate-y-1/2"></i>
+      <input id="searchInput" type="text" placeholder="搜索歌曲、歌手、歌单" class="w-full bg-card rounded-xl pl-9 pr-9 py-2.5 text-sm text-text-primary placeholder-text-secondary outline-none focus:ring-1 focus:ring-accent/50" />
+      <button id="clearBtn" class="absolute right-3 top-1/2 -translate-y-1/2 hidden">
+        <i data-lucide="x-circle" class="w-4 h-4 text-text-secondary"></i>
+      </button>
+    </div>
+    <button id="searchBtn" class="text-sm text-accent font-medium flex-shrink-0">搜索</button>
+  </div>
+
+  <!-- Search History Section -->
+  <div id="historySection" class="px-4">
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="text-sm font-semibold text-text-primary">最近搜索</h3>
+      <button id="clearHistory" class="text-xs text-text-secondary flex items-center gap-1">
+        <i data-lucide="trash-2" class="w-3 h-3"></i> 清除
+      </button>
+    </div>
+    <div class="flex flex-wrap gap-2 mb-5">
+      <span class="px-3 py-1.5 bg-card text-text-secondary text-xs rounded-full border border-border cursor-pointer hover:bg-muted transition-colors">周杰伦</span>
+      <span class="px-3 py-1.5 bg-card text-text-secondary text-xs rounded-full border border-border cursor-pointer hover:bg-muted transition-colors">晴天</span>
+      <span class="px-3 py-1.5 bg-card text-text-secondary text-xs rounded-full border border-border cursor-pointer hover:bg-muted transition-colors">邓紫棋</span>
+      <span class="px-3 py-1.5 bg-card text-text-secondary text-xs rounded-full border border-border cursor-pointer hover:bg-muted transition-colors">古风歌曲</span>
+      <span class="px-3 py-1.5 bg-card text-text-secondary text-xs rounded-full border border-border cursor-pointer hover:bg-muted transition-colors">轻音乐</span>
+      <span class="px-3 py-1.5 bg-card text-text-secondary text-xs rounded-full border border-border cursor-pointer hover:bg-muted transition-colors">民谣精选</span>
+    </div>
+
+    <h3 class="text-sm font-semibold text-text-primary mb-3">热门搜索</h3>
+    <div class="space-y-0">
+      <div class="flex items-center gap-3 py-3 border-b border-border/50 cursor-pointer" onclick="doHotSearch('周杰伦')">
+        <span class="text-sm font-bold text-accent w-6 text-center">1</span>
+        <span class="text-sm text-text-primary flex-1">周杰伦</span>
+        <span class="px-2 py-0.5 bg-accent/10 text-accent text-[10px] rounded font-medium">HOT</span>
+        <i data-lucide="flame" class="w-4 h-4 text-accent"></i>
+      </div>
+      <div class="flex items-center gap-3 py-3 border-b border-border/50 cursor-pointer" onclick="doHotSearch('晴天')">
+        <span class="text-sm font-bold text-accent w-6 text-center">2</span>
+        <span class="text-sm text-text-primary flex-1">晴天</span>
+        <span class="px-2 py-0.5 bg-accent/10 text-accent text-[10px] rounded font-medium">HOT</span>
+        <i data-lucide="trending-up" class="w-4 h-4 text-accent"></i>
+      </div>
+      <div class="flex items-center gap-3 py-3 border-b border-border/50 cursor-pointer" onclick="doHotSearch('邓紫棋 乘风破浪')">
+        <span class="text-sm font-bold text-accent w-6 text-center">3</span>
+        <span class="text-sm text-text-primary flex-1">邓紫棋 乘风破浪</span>
+        <i data-lucide="trending-up" class="w-4 h-4 text-text-secondary"></i>
+      </div>
+      <div class="flex items-center gap-3 py-3 border-b border-border/50 cursor-pointer" onclick="doHotSearch('林俊杰')">
+        <span class="text-sm font-bold text-text-secondary w-6 text-center">4</span>
+        <span class="text-sm text-text-primary flex-1">林俊杰</span>
+        <i data-lucide="trending-up" class="w-4 h-4 text-text-secondary"></i>
+      </div>
+      <div class="flex items-center gap-3 py-3 border-b border-border/50 cursor-pointer" onclick="doHotSearch('薛之谦 天外来物')">
+        <span class="text-sm font-bold text-text-secondary w-6 text-center">5</span>
+        <span class="text-sm text-text-primary flex-1">薛之谦 天外来物</span>
+        <i data-lucide="minus" class="w-4 h-4 text-text-secondary"></i>
+      </div>
+      <div class="flex items-center gap-3 py-3 border-b border-border/50 cursor-pointer" onclick="doHotSearch('毛不易 消愁')">
+        <span class="text-sm font-bold text-text-secondary w-6 text-center">6</span>
+        <span class="text-sm text-text-primary flex-1">毛不易 消愁</span>
+        <i data-lucide="trending-down" class="w-4 h-4 text-text-secondary"></i>
+      </div>
+      <div class="flex items-center gap-3 py-3 border-b border-border/50 cursor-pointer" onclick="doHotSearch('华晨宇 我管你')">
+        <span class="text-sm font-bold text-text-secondary w-6 text-center">7</span>
+        <span class="text-sm text-text-primary flex-1">华晨宇 我管你</span>
+        <i data-lucide="trending-down" class="w-4 h-4 text-text-secondary"></i>
+      </div>
+      <div class="flex items-center gap-3 py-3 border-b border-border/50 cursor-pointer" onclick="doHotSearch('古风纯音乐')">
+        <span class="text-sm font-bold text-text-secondary w-6 text-center">8</span>
+        <span class="text-sm text-text-primary flex-1">古风纯音乐</span>
+        <i data-lucide="minus" class="w-4 h-4 text-text-secondary"></i>
+      </div>
+      <div class="flex items-center gap-3 py-3 border-b border-border/50 cursor-pointer" onclick="doHotSearch('深夜治愈歌单')">
+        <span class="text-sm font-bold text-text-secondary w-6 text-center">9</span>
+        <span class="text-sm text-text-primary flex-1">深夜治愈歌单</span>
+        <i data-lucide="trending-up" class="w-4 h-4 text-text-secondary"></i>
+      </div>
+      <div class="flex items-center gap-3 py-3 cursor-pointer" onclick="doHotSearch('孙燕姿 遇见')">
+        <span class="text-sm font-bold text-text-secondary w-6 text-center">10</span>
+        <span class="text-sm text-text-primary flex-1">孙燕姿 遇见</span>
+        <i data-lucide="minus" class="w-4 h-4 text-text-secondary"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Results Section -->
+  <div id="resultsSection" class="px-4 hidden">
+    <div class="flex items-center gap-2 mb-3">
+      <h3 class="text-sm font-semibold text-text-primary">搜索结果</h3>
+      <span id="resultCount" class="text-xs text-text-secondary"></span>
+    </div>
+    <div id="resultsList" class="space-y-1"></div>
+  </div>
+
+  <!-- Global Player Bar -->
+  <div class="fixed left-1/2 -translate-x-1/2 w-full max-w-[393px] bg-card/95 backdrop-blur-xl z-40" style="bottom: 8px;">
+    <div class="flex items-center gap-3 px-4 py-2">
+      <a href="player.html"><img src="https://picsum.photos/seed/song-qingtian/96/96" class="w-10 h-10 rounded-lg object-cover flex-shrink-0" alt="cover" /></a>
+      <a href="player.html" class="flex-1 min-w-0">
+        <p class="text-sm font-medium text-text-primary truncate">晴天</p>
+        <p class="text-xs text-text-secondary truncate">周杰伦</p>
+      </a>
+      <div class="flex items-center gap-3 flex-shrink-0">
+        <button class="w-8 h-8 rounded-full bg-accent flex items-center justify-center"><i data-lucide="play" class="w-4 h-4 text-white fill-white"></i></button>
+        <button><i data-lucide="skip-forward" class="w-5 h-5 text-text-secondary"></i></button>
+      </div>
+    </div>
+    <div class="h-0.5 bg-muted"><div class="h-full bg-accent rounded-full" style="width: 35%;"></div></div>
+  </div>
+
+  <script>lucide.createIcons();</script>
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const historySection = document.getElementById('historySection');
+    const resultsSection = document.getElementById('resultsSection');
+    const resultsList = document.getElementById('resultsList');
+    const resultCount = document.getElementById('resultCount');
+
+    const allSongs = [
+      { name: '晴天', artist: '周杰伦', album: '叶惠美', seed: 'song-qingtian' },
+      { name: '七里香', artist: '周杰伦', album: '七里香', seed: 'song-qilixiang' },
+      { name: '稻香', artist: '周杰伦', album: '魔杰座', seed: 'song-daoxiang' },
+      { name: '夜曲', artist: '周杰伦', album: '十一月的萧邦', seed: 'song-yequ' },
+      { name: '简单爱', artist: '周杰伦', album: '范特西', seed: 'song-jiandanai' },
+      { name: '告白气球', artist: '周杰伦', album: '周杰伦的床边故事', seed: 'song-gaobai' },
+      { name: '广寒宫', artist: '孙子涵', album: '辞九门回忆', seed: 'song-guangling' },
+      { name: '乘风破浪', artist: '邓紫棋', album: '新的心跳', seed: 'song-chengfeng' },
+      { name: '光年之外', artist: '邓紫棋', album: '光年之外', seed: 'song-guangnian' },
+      { name: '泡沫', artist: '邓紫棋', album: 'Xposed', seed: 'song-paomo' },
+      { name: '浇愁', artist: '林俊杰', album: '幸存者', seed: 'song-jiaoqian' },
+      { name: '江南', artist: '林俊杰', album: '第二天堂', seed: 'song-jiangnan' },
+      { name: '修炼爱情', artist: '林俊杰', album: '因你而在', seed: 'song-xiulian' },
+      { name: '天外来物', artist: '薛之谦', album: '天外来物', seed: 'song-tianwailai' },
+      { name: '演员', artist: '薛之谦', album: '绅士', seed: 'song-yanyuan' },
+      { name: '消愁', artist: '毛不易', album: '平凡的一天', seed: 'song-xiaochou' },
+      { name: '像我这样的人', artist: '毛不易', album: '平凡的一天', seed: 'song-xiangwo' },
+      { name: '遇见', artist: '孙燕姿', album: 'The Moment', seed: 'song-yujian' },
+      { name: '天黑黑', artist: '孙燕姿', album: '孙燕姿', seed: 'song-tianhei' },
+      { name: '夜吟', artist: '毛不易', album: '幼鸟', seed: 'song-yeling' },
+      { name: '我管你', artist: '华晨宇', album: '异类', seed: 'song-woguanni' },
+      { name: '烟火里的尘埃', artist: '华晨宇', album: '卡西莫多的礼物', seed: 'song-yanhuo' },
+    ];
+
+    searchInput.addEventListener('input', () => { clearBtn.classList.toggle('hidden', !searchInput.value); });
+
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = ''; clearBtn.classList.add('hidden');
+      historySection.classList.remove('hidden'); resultsSection.classList.add('hidden');
+      searchInput.focus();
+    });
+
+    function doHotSearch(keyword) { searchInput.value = keyword; clearBtn.classList.remove('hidden'); performSearch(); }
+
+    function performSearch() {
+      const query = searchInput.value.trim();
+      if (!query) return;
+      const results = allSongs.filter(s => s.name.includes(query) || s.artist.includes(query) || s.album.includes(query));
+      historySection.classList.add('hidden'); resultsSection.classList.remove('hidden');
+      resultCount.textContent = '共 ' + results.length + ' 首';
+      if (results.length === 0) {
+        resultsList.innerHTML = '<div class="text-center py-12"><p class="text-text-secondary text-sm">未找到相关结果</p></div>'; return;
+      }
+      resultsList.innerHTML = results.map(s =>
+        '<a href="player.html" class="flex items-center gap-3 p-2 rounded-xl hover:bg-card/50 transition-colors">' +
+        '<img src="https://picsum.photos/seed/' + s.seed + '/96/96" class="w-12 h-12 rounded-lg object-cover flex-shrink-0" alt="cover" />' +
+        '<div class="flex-1 min-w-0"><p class="text-sm font-medium text-text-primary truncate">' + s.name + '</p>' +
+        '<p class="text-xs text-text-secondary truncate">' + s.artist + ' · ' + s.album + '</p></div>' +
+        '<button class="w-8 h-8 rounded-full bg-accent/15 flex items-center justify-center flex-shrink-0">' +
+        '<i data-lucide="play" class="w-3.5 h-3.5 text-accent fill-accent"></i></button></a>'
+      ).join('');
+      lucide.createIcons();
+    }
+
+    searchBtn.addEventListener('click', performSearch);
+    searchInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') performSearch(); });
+
+    document.querySelectorAll('#historySection .flex-wrap span').forEach(tag => {
+      tag.addEventListener('click', () => { searchInput.value = tag.textContent; clearBtn.classList.remove('hidden'); performSearch(); });
+    });
+  </script>
+</body>
+</html>

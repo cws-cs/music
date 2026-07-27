@@ -1,0 +1,48 @@
+<view class="history-container">
+  <view class="page-header">
+    <view class="header-back" bindtap="goBack">
+      <text>←</text>
+    </view>
+    <text class="header-title">播放历史</text>
+    <view class="header-action" wx:if="{{historyList.length > 0}}" bindtap="clearHistory">
+      <text>🗑️</text>
+    </view>
+    <view class="header-action" wx:else></view>
+  </view>
+
+  <scroll-view scroll-y class="history-scroll">
+    <view class="history-stats" wx:if="{{historyList.length > 0}}">
+      <text class="stats-text">共 {{historyList.length}} 条记录</text>
+      <view class="play-all-btn" bindtap="playAll">
+        <text class="play-all-icon">▶</text>
+        <text class="play-all-text">播放全部</text>
+      </view>
+    </view>
+
+    <view class="history-list" wx:if="{{historyList.length > 0}}">
+      <view class="song-item" wx:for="{{historyList}}" wx:key="id" bindtap="playSong" data-index="{{index}}">
+        <view class="song-index">
+          <text class="index-text">{{index + 1}}</text>
+        </view>
+        <image class="song-cover" src="{{item.song.cover_url}}" mode="aspectFill" />
+        <view class="song-info">
+          <text class="song-title">{{item.song.title}}</text>
+          <text class="song-artist">{{item.song.artist_name}}</text>
+        </view>
+        <view class="song-meta">
+          <text class="play-time">{{item.play_time}}</text>
+        </view>
+        <view class="next-btn" catchtap="addToNextPlay" data-index="{{index}}">
+          <text>⏭</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:else>
+      <text class="empty-icon">📜</text>
+      <text class="empty-text">暂无播放记录</text>
+      <text class="empty-hint">去听听歌吧</text>
+    </view>
+  </scroll-view>
+  <mini-player />
+</view>

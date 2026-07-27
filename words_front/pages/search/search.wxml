@@ -1,0 +1,88 @@
+<view class="page-container">
+  <view class="search-header">
+    <view class="back-btn" bindtap="goBack">
+      <text>‹</text>
+    </view>
+    <view class="search-bar-wrapper">
+      <text class="search-icon">🔍</text>
+      <input 
+        class="search-input" 
+        placeholder="搜索歌曲、歌手、歌单" 
+        placeholder-class="search-placeholder"
+        value="{{keyword}}"
+        bindinput="onInput"
+        bindconfirm="handleSearch"
+        focus="{{autoFocus}}"
+      />
+      <view class="clear-btn" wx:if="{{keyword}}" bindtap="clearKeyword">
+        <text>✕</text>
+      </view>
+    </view>
+    <text class="search-btn" bindtap="handleSearch">搜索</text>
+  </view>
+
+  <scroll-view scroll-y class="search-scroll">
+    <view class="search-result" wx:if="{{hasSearched}}">
+      <view class="result-header">
+        <text class="result-title">搜索结果</text>
+        <text class="result-count">共 {{searchResults.count || 0}} 首</text>
+      </view>
+      <view class="results-list" wx:if="{{searchResults.results && searchResults.results.length > 0}}">
+          <view class="result-item" wx:for="{{searchResults.results}}" wx:key="id" bindtap="playSong" data-song="{{item}}">
+            <image class="result-cover" src="{{item.cover_url}}" mode="aspectFill" />
+            <view class="result-info">
+              <view class="result-name-row">
+                <text class="result-name">{{item.title}}</text>
+                <text class="result-source {{item.source}}" wx:if="{{item.source}}">{{item.source === 'local' ? '本地' : '在线'}}</text>
+              </view>
+              <text class="result-artist">{{item.artist_name}} · {{item.album_name || ''}}</text>
+            </view>
+            <view class="result-next-btn" catchtap="addToNextPlay" data-song="{{item}}">
+              <text>⏭</text>
+            </view>
+            <view class="result-play-btn" catchtap="playSong" data-song="{{item}}">
+              <text>▶</text>
+            </view>
+          </view>
+        </view>
+      <view class="empty-state" wx:else>
+        <text class="empty-icon">🔍</text>
+        <text class="empty-text">未找到相关结果</text>
+      </view>
+    </view>
+
+    <view wx:if="{{!hasSearched}}">
+      <view class="history-section" wx:if="{{historyList.length > 0}}">
+        <view class="section-header">
+          <text class="section-title">最近搜索</text>
+          <view class="section-more" bindtap="clearHistory">
+            <text>🗑️ 清除</text>
+          </view>
+        </view>
+        <view class="history-tags">
+          <view class="history-tag" wx:for="{{historyList}}" wx:key="*this" bindtap="searchKeyword" data-keyword="{{item}}">
+            <text>{{item}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="hot-section">
+        <view class="section-header">
+          <text class="section-title">🔥 热门搜索</text>
+        </view>
+        <view class="hot-list">
+          <view class="hot-item" wx:for="{{hotSearch}}" wx:key="keyword" bindtap="searchKeyword" data-keyword="{{item.keyword}}">
+            <text class="hot-rank {{index < 3 ? 'top' + (index + 1) : ''}}">{{index + 1}}</text>
+            <text class="hot-keyword">{{item.keyword}}</text>
+            <text class="hot-tag" wx:if="{{item.is_hot}}">HOT</text>
+            <text class="hot-trend" wx:if="{{item.trend === 'up'}}">↑</text>
+            <text class="hot-trend down" wx:if="{{item.trend === 'down'}}">↓</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="bottom-padding"></view>
+  </scroll-view>
+  <mini-player />
+</view>

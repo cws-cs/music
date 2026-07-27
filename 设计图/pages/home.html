@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音乐时光 - 首页</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .status-bar {
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 28px 10px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #fff;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 2;
+        }
+        .status-icons {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 13px;
+        }
+
+        .home-top-glow {
+            position: absolute;
+            top: -160px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 560px;
+            height: 500px;
+            background:
+                radial-gradient(ellipse at 30% 30%, rgba(59, 130, 246, 0.25) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 60%, rgba(14, 165, 233, 0.18) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .page-content > * { position: relative; z-index: 1; }
+
+        .home-header {
+            padding: 4px 20px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .logo-text {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #0ea5e9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            flex-shrink: 0;
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 40px rgba(59, 130, 246, 0.3);
+        }
+        .search-bar {
+            flex: 1;
+            height: 42px;
+            background: var(--gradient-glass);
+            border: 1px solid var(--border-color);
+            border-radius: 21px;
+            display: flex;
+            align-items: center;
+            padding: 0 18px;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .search-bar:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(59, 130, 246, 0.4);
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.15);
+            transform: translateY(-1px);
+        }
+        .search-bar i { color: var(--text-light); font-size: 15px; }
+        .search-bar span { color: var(--text-light); font-size: 13px; }
+
+        .banner-scroll {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            padding: 2px 20px 8px;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+        .banner-scroll::-webkit-scrollbar { display: none; }
+        .banner-card {
+            flex: 0 0 335px;
+            height: 150px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            scroll-snap-align: start;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow:
+                0 10px 30px rgba(0,0,0,0.4),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+        .banner-card:active { transform: scale(0.97); }
+        .banner-card img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .banner-card:hover img { transform: scale(1.05); }
+        .banner-mask {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(12,12,20,0.85) 0%, rgba(12,12,20,0.35) 60%, rgba(12,12,20,0.08) 100%);
+        }
+        .banner-content {
+            position: relative;
+            z-index: 2;
+            padding: 22px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .banner-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            background: rgba(255,255,255,0.18);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: #fff;
+            margin-bottom: 10px;
+            width: fit-content;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+        .banner-title {
+            font-size: 21px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+            letter-spacing: 0.5px;
+        }
+        .banner-desc {
+            font-size: 12.5px;
+            color: rgba(255,255,255,0.8);
+        }
+        .banner-dots {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .banner-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .banner-dot.active {
+            width: 20px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #3b82f6, #0ea5e9);
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+        }
+
+        .category-scroll {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding: 6px 20px 10px;
+            -webkit-overflow-scrolling: touch;
+        }
+        .category-scroll::-webkit-scrollbar { display: none; }
+        .category-item {
+            flex: 0 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .category-item:active { transform: scale(0.92); }
+        .category-icon {
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+            box-shadow:
+                0 8px 20px rgba(0,0,0,0.35),
+                inset 0 1px 0 rgba(255,255,255,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .category-icon::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            transition: left 0.5s;
+        }
+        .category-item:hover .category-icon::after { left: 100%; }
+        .category-name {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .chart-card {
+            margin: 0 20px;
+            background: var(--gradient-glass);
+            border-radius: 20px;
+            padding: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: relative;
+            overflow: hidden;
+        }
+        .chart-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.3), transparent);
+        }
+        .chart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 4px 8px 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .chart-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .chart-title-wrap i {
+            color: var(--accent-color);
+            font-size: 17px;
+        }
+        .chart-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: 0.3px;
+        }
+        .chart-update {
+            font-size: 11.5px;
+            color: var(--text-light);
+        }
+        .chart-update.live { color: var(--accent-green); }
+        .chart-song {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 10px 8px;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .chart-song:hover {
+            background: rgba(255,255,255,0.05);
+            transform: translateX(3px);
+        }
+        .chart-rank {
+            width: 26px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-light);
+            font-style: italic;
+            font-family: 'Helvetica Neue', sans-serif;
+            flex-shrink: 0;
+        }
+        .chart-rank.top1 {
+            color: #ef4444;
+            text-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
+        }
+        .chart-rank.top2 {
+            color: #f59e0b;
+            text-shadow: 0 0 12px rgba(245, 158, 11, 0.5);
+        }
+        .chart-rank.top3 {
+            color: #3b82f6;
+            text-shadow: 0 0 12px rgba(59, 130, 246, 0.5);
+        }
+        .chart-song .song-cover {
+            width: 46px;
+            height: 46px;
+            border-radius: 11px;
+        }
+        .chart-song .song-name { font-size: 14.5px; font-weight: 500; }
+        .chart-song .song-artist { font-size: 11.5px; }
+        .chart-song .song-action {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(59, 130, 246, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: var(--primary-light);
+            transition: all 0.3s;
+        }
+        .chart-song:hover .song-action {
+            background: var(--gradient-primary);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+
+        .new-song-card {
+            flex: 0 0 125px;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .new-song-card:hover { transform: translateY(-3px); }
+        .new-song-card:active { transform: scale(0.96); }
+        .new-song-cover {
+            width: 125px;
+            height: 125px;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 10px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+        }
+        .new-song-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .new-song-card:hover .new-song-cover img { transform: scale(1.08); }
+        .new-song-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            padding: 3px 8px;
+            background: var(--gradient-accent);
+            border-radius: 7px;
+            font-size: 9.5px;
+            font-weight: 700;
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(236, 72, 153, 0.4);
+        }
+        .new-song-play {
+            position: absolute;
+            right: 10px;
+            bottom: 10px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 12px;
+            transition: all 0.3s;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        .new-song-card:hover .new-song-play {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .new-song-name {
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.4;
+        }
+        .new-song-artist {
+            font-size: 11.5px;
+            color: var(--text-secondary);
+            margin-top: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .playlist-card {
+            flex: 0 0 150px;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .playlist-card:hover { transform: translateY(-4px); }
+        .playlist-card:active { transform: scale(0.96); }
+        .playlist-cover {
+            width: 150px;
+            height: 150px;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 10px;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+        }
+        .playlist-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .playlist-card:hover .playlist-cover img { transform: scale(1.08); }
+        .playlist-count {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            padding: 3px 10px;
+            background: rgba(0,0,0,0.55);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 10px;
+            font-size: 10.5px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .playlist-play-icon {
+            position: absolute;
+            right: 10px;
+            bottom: 10px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 13px;
+            box-shadow: 0 6px 16px rgba(59, 130, 246, 0.5);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            opacity: 0;
+            transform: scale(0.8) translateY(5px);
+        }
+        .playlist-card:hover .playlist-play-icon {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+        .playlist-name {
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--text-primary);
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .playlist-meta {
+            font-size: 11.5px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .rec-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border-radius: 14px;
+            margin: 0 8px;
+            position: relative;
+        }
+        .rec-item:hover {
+            background: var(--bg-card);
+            transform: translateX(3px);
+        }
+        .rec-index {
+            width: 24px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-light);
+            font-family: 'Helvetica Neue', sans-serif;
+            flex-shrink: 0;
+        }
+        .rec-cover {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            overflow: hidden;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .rec-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .rec-item:hover .rec-cover img { transform: scale(1.1); }
+        .rec-info {
+            flex: 1;
+            overflow: hidden;
+            min-width: 0;
+        }
+        .rec-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .rec-artist {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .rec-tag {
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 9.5px;
+            font-weight: 600;
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--primary-light);
+        }
+        .rec-tag.hot {
+            background: rgba(236, 72, 153, 0.18);
+            color: var(--accent-color);
+        }
+
+        .section-title i {
+            margin-right: 7px;
+        }
+
+        .home-footer {
+            text-align: center;
+            padding: 16px 0 32px;
+            color: var(--text-light);
+            font-size: 11.5px;
+        }
+        .home-footer i { margin-right: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="status-bar">
+            <span>9:41</span>
+            <div class="status-icons">
+                <i class="fa-solid fa-signal"></i>
+                <i class="fa-solid fa-wifi"></i>
+                <i class="fa-solid fa-battery-full"></i>
+            </div>
+        </div>
+
+        <div class="page-content bottom-safe">
+            <div class="home-top-glow"></div>
+
+            <div class="home-header">
+                <div class="logo-text">音乐时光</div>
+                <div class="search-bar" onclick="navigateTo('search.html')">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>搜索歌曲、歌手、歌单</span>
+                </div>
+            </div>
+
+            <div class="section" style="padding-top: 2px;">
+                <div class="banner-scroll" id="bannerScroll">
+                    <div class="banner-card" onclick="navigateTo('playlist-detail.html')" style="background: linear-gradient(135deg, #2563eb, #0ea5e9);">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20festival%20stage%20blue%20neon%20concert%20lights&image_size=square" alt="">
+                        <div class="banner-mask"></div>
+                        <div class="banner-content">
+                            <div class="banner-tag"><i class="fa-solid fa-fire"></i> 限时活动</div>
+                            <div class="banner-title">夏日音乐节</div>
+                            <div class="banner-desc">独家现场录音 上线首发</div>
+                        </div>
+                    </div>
+                    <div class="banner-card" onclick="navigateTo('playlist-detail.html')" style="background: linear-gradient(135deg, #2563eb, #0ea5e9);">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20traditional%20ink%20painting%20mountains%20mist%20elegant&image_size=square" alt="">
+                        <div class="banner-mask"></div>
+                        <div class="banner-content">
+                            <div class="banner-tag"><i class="fa-solid fa-star"></i> 编辑精选</div>
+                            <div class="banner-title">古韵新声</div>
+                            <div class="banner-desc">国风新音乐人合辑</div>
+                        </div>
+                    </div>
+                    <div class="banner-card" onclick="navigateTo('playlist-detail.html')" style="background: linear-gradient(135deg, #06b6d4, #3b82f6);">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=night%20sky%20starry%20galaxy%20blue%20calm%20dreamy&image_size=square" alt="">
+                        <div class="banner-mask"></div>
+                        <div class="banner-content">
+                            <div class="banner-tag"><i class="fa-solid fa-moon"></i> 深夜陪伴</div>
+                            <div class="banner-title">夜深人静时</div>
+                            <div class="banner-desc">治愈系轻音乐精选</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="banner-dots">
+                    <div class="banner-dot active"></div>
+                    <div class="banner-dot"></div>
+                    <div class="banner-dot"></div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-title">曲风分类</div>
+                    <div class="section-more" onclick="showToast('查看全部分类')">全部 <i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+                <div class="category-scroll">
+                    <div class="category-item" onclick="showToast('已选择「流行」分类')">
+                        <div class="category-icon" style="background: linear-gradient(135deg, #3b82f6, #0ea5e9);">
+                            <i class="fa-solid fa-music"></i>
+                        </div>
+                        <div class="category-name">流行</div>
+                    </div>
+                    <div class="category-item" onclick="showToast('已选择「古风」分类')">
+                        <div class="category-icon" style="background: linear-gradient(135deg, #2563eb, #3b82f6);">
+                            <i class="fa-solid fa-feather"></i>
+                        </div>
+                        <div class="category-name">古风</div>
+                    </div>
+                    <div class="category-item" onclick="showToast('已选择「轻音乐」分类')">
+                        <div class="category-icon" style="background: linear-gradient(135deg, #06b6d4, #3b82f6);">
+                            <i class="fa-solid fa-wind"></i>
+                        </div>
+                        <div class="category-name">轻音乐</div>
+                    </div>
+                    <div class="category-item" onclick="showToast('已选择「治愈」分类')">
+                        <div class="category-icon" style="background: linear-gradient(135deg, #10b981, #06b6d4);">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <div class="category-name">治愈</div>
+                    </div>
+                    <div class="category-item" onclick="showToast('已选择「电子」分类')">
+                        <div class="category-icon" style="background: linear-gradient(135deg, #2563eb, #0ea5e9);">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <div class="category-name">电子</div>
+                    </div>
+                    <div class="category-item" onclick="showToast('已选择「摇滚」分类')">
+                        <div class="category-icon" style="background: linear-gradient(135deg, #ef4444, #f59e0b);">
+                            <i class="fa-solid fa-guitar"></i>
+                        </div>
+                        <div class="category-name">摇滚</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" style="padding: 0; margin-bottom: 28px;">
+                <div class="section-header" style="padding: 0 20px;">
+                    <div class="section-title"><i class="fa-solid fa-fire" style="color: var(--accent-color);"></i>热门榜单</div>
+                    <div class="section-more" onclick="showToast('查看完整榜单')">完整榜单 <i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div class="chart-title-wrap">
+                            <i class="fa-solid fa-trophy"></i>
+                            <span class="chart-title">飙升榜</span>
+                            <span class="chart-update">· 今日更新</span>
+                        </div>
+                        <div class="chart-update live"><i class="fa-solid fa-circle" style="font-size: 6px;"></i> 实时</div>
+                    </div>
+
+                    <div class="chart-song" onclick="navigateTo('player.html')">
+                        <div class="chart-rank top1">1</div>
+                        <div class="song-cover">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20album%20cover%20ocean%20island%20blue&image_size=square">
+                        </div>
+                        <div class="song-info">
+                            <div class="song-name">无人的岛</div>
+                            <div class="song-artist">邱小蓝 · 播放 328万</div>
+                        </div>
+                        <div class="song-action"><i class="fa-solid fa-play"></i></div>
+                    </div>
+
+                    <div class="chart-song" onclick="navigateTo('player.html')">
+                        <div class="chart-rank top2">2</div>
+                        <div class="song-cover">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20album%20cover%20traditional%20chinese%20porcelain&image_size=square">
+                        </div>
+                        <div class="song-info">
+                            <div class="song-name">青花瓷</div>
+                            <div class="song-artist">周杰伦 · 播放 295万</div>
+                        </div>
+                        <div class="song-action"><i class="fa-solid fa-play"></i></div>
+                    </div>
+
+                    <div class="chart-song" onclick="navigateTo('player.html')">
+                        <div class="chart-rank top3">3</div>
+                        <div class="song-cover">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20album%20cover%20sunset%20romantic%20warm&image_size=square">
+                        </div>
+                        <div class="song-info">
+                            <div class="song-name">暮色回响</div>
+                            <div class="song-artist">张韶涵 · 播放 268万</div>
+                        </div>
+                        <div class="song-action"><i class="fa-solid fa-play"></i></div>
+                    </div>
+
+                    <div class="chart-song" onclick="navigateTo('player.html')">
+                        <div class="chart-rank">4</div>
+                        <div class="song-cover">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20album%20cover%20mountains%20road%20green&image_size=square">
+                        </div>
+                        <div class="song-info">
+                            <div class="song-name">一程山路</div>
+                            <div class="song-artist">毛不易 · 播放 215万</div>
+                        </div>
+                        <div class="song-action"><i class="fa-solid fa-play"></i></div>
+                    </div>
+
+                    <div class="chart-song" onclick="navigateTo('player.html')">
+                        <div class="chart-rank">5</div>
+                        <div class="song-cover">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20album%20cover%20firefly%20night%20dark&image_size=square">
+                        </div>
+                        <div class="song-info">
+                            <div class="song-name">萤火虫之夜</div>
+                            <div class="song-artist">自然之声 · 播放 187万</div>
+                        </div>
+                        <div class="song-action"><i class="fa-solid fa-play"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" style="padding: 0; margin-bottom: 28px;">
+                <div class="section-header" style="padding: 0 20px;">
+                    <div class="section-title"><i class="fa-solid fa-compact-disc" style="color: var(--primary-color);"></i>新歌首发</div>
+                    <div class="section-more" onclick="showToast('查看更多新歌')">更多 <i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+                <div class="h-scroll">
+                    <div class="new-song-card" onclick="navigateTo('player.html')">
+                        <div class="new-song-cover">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20album%20cover%20galaxy%20stars%20blue&image_size=square">
+                            <div class="new-song-badge">NEW</div>
+                            <div class="new-song-play"><i class="fa-solid fa-play"></i></div>
+                        </div>
+                        <div class="new-song-name">星河万里</div>
+                        <div class="new-song-artist">逃跑计划</div>
+                    </div>
+                    <div class="new-song-card" onclick="navigateTo('player.html')">
+                        <div class="new-song-cover">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20album%20cover%20wind%20nature%20grass&image_size=square">
+                            <div class="new-song-badge">NEW</div>
+                            <div class="new-song-play"><i class="fa-solid fa-play"></i></div>
+                        </div>
+                        <div class="new-song-name">起风了</div>
+                        <div class="new-song-artist">买辣椒也用券</div>
+                    </div>
+                    <div class="new-song-card" onclick="navigateTo('player.html')">
+                        <div class="new-song-cover">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20album%20cover%20dance%20hall%20snow%20winter%20warm&image_size=square">
+                            <div class="new-song-badge">NEW</div>
+                            <div class="new-song-play"><i class="fa-solid fa-play"></i></div>
+                        </div>
+                        <div class="new-song-name">漠河舞厅</div>
+                        <div class="new-song-artist">柳爽</div>
+                    </div>
+                    <div class="new-song-card" onclick="navigateTo('player.html')">
+                        <div class="new-song-cover">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20album%20cover%20ocean%20island%20blue&image_size=square">
+                            <div class="new-song-badge">NEW</div>
+                            <div class="new-song-play"><i class="fa-solid fa-play"></i></div>
+                        </div>
+                        <div class="new-song-name">无人的岛</div>
+                        <div class="new-song-artist">邱小蓝</div>
+                    </div>
+                    <div class="new-song-card" onclick="navigateTo('player.html')">
+                        <div class="new-song-cover">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20album%20cover%20sunset%20romantic%20warm&image_size=square">
+                            <div class="new-song-badge">NEW</div>
+                            <div class="new-song-play"><i class="fa-solid fa-play"></i></div>
+                        </div>
+                        <div class="new-song-name">暮色回响</div>
+                        <div class="new-song-artist">张韶涵</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" style="padding: 0; margin-bottom: 28px;">
+                <div class="section-header" style="padding: 0 20px;">
+                    <div class="section-title"><i class="fa-solid fa-shield-heart" style="color: var(--accent-color);"></i>官方精选歌单</div>
+                    <div class="section-more" onclick="showToast('查看更多歌单')">更多 <i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+                <div class="h-scroll">
+                    <div class="playlist-card" onclick="navigateTo('playlist-detail.html')">
+                        <div class="playlist-cover">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20playlist%20cover%20fire%20popular%20hot%20red%20energy&image_size=square">
+                            <div class="playlist-count"><i class="fa-solid fa-headphones"></i> 28首</div>
+                            <div class="playlist-play-icon"><i class="fa-solid fa-play"></i></div>
+                        </div>
+                        <div class="playlist-name">年度热门精选</div>
+                        <div class="playlist-meta"><i class="fa-solid fa-bookmark"></i> 12.5万收藏</div>
+                    </div>
+                    <div class="playlist-card" onclick="navigateTo('playlist-detail.html')">
+                        <div class="playlist-cover">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20playlist%20cover%20chinese%20ink%20painting%20elegant%20tradition&image_size=square">
+                            <div class="playlist-count"><i class="fa-solid fa-headphones"></i> 35首</div>
+                            <div class="playlist-play-icon"><i class="fa-solid fa-play"></i></div>
+                        </div>
+                        <div class="playlist-name">古风韵味</div>
+                        <div class="playlist-meta"><i class="fa-solid fa-bookmark"></i> 8.3万收藏</div>
+                    </div>
+                    <div class="playlist-card" onclick="navigateTo('playlist-detail.html')">
+                        <div class="playlist-cover">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20playlist%20cover%20night%20moon%20calm%20dreamy%20soft&image_size=square">
+                            <div class="playlist-count"><i class="fa-solid fa-headphones"></i> 42首</div>
+                            <div class="playlist-play-icon"><i class="fa-solid fa-play"></i></div>
+                        </div>
+                        <div class="playlist-name">睡前治愈系</div>
+                        <div class="playlist-meta"><i class="fa-solid fa-bookmark"></i> 20.1万收藏</div>
+                    </div>
+                    <div class="playlist-card" onclick="navigateTo('playlist-detail.html')">
+                        <div class="playlist-cover">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20playlist%20cover%20energy%20sport%20vibrant%20orange%20dynamic&image_size=square">
+                            <div class="playlist-count"><i class="fa-solid fa-headphones"></i> 30首</div>
+                            <div class="playlist-play-icon"><i class="fa-solid fa-play"></i></div>
+                        </div>
+                        <div class="playlist-name">运动燃曲</div>
+                        <div class="playlist-meta"><i class="fa-solid fa-bookmark"></i> 6.7万收藏</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" style="padding: 0; margin-bottom: 16px;">
+                <div class="section-header" style="padding: 0 20px;">
+                    <div class="section-title"><i class="fa-solid fa-thumbs-up" style="color: var(--primary-color);"></i>推荐歌曲</div>
+                    <div class="section-more" onclick="showToast('已为你换一批推荐')"><i class="fa-solid fa-arrows-rotate"></i> 换一批</div>
+                </div>
+                <div>
+                    <div class="rec-item" onclick="navigateTo('player.html')">
+                        <div class="rec-index">01</div>
+                        <div class="rec-cover">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20album%20cover%20ocean%20island%20blue&image_size=square">
+                        </div>
+                        <div class="rec-info">
+                            <div class="rec-name">无人的岛</div>
+                            <div class="rec-artist">邱小蓝 <span class="rec-tag">新歌</span></div>
+                        </div>
+                        <div class="song-action"><i class="fa-solid fa-ellipsis-vertical"></i></div>
+                    </div>
+                    <div class="rec-item" onclick="navigateTo('player.html')">
+                        <div class="rec-index">02</div>
+                        <div class="rec-cover">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20album%20cover%20galaxy%20stars%20blue&image_size=square">
+                        </div>
+                        <div class="rec-info">
+                            <div class="rec-name">星河万里</div>
+                            <div class="rec-artist">逃跑计划 <span class="rec-tag hot">热门</span></div>
+                        </div>
+                        <div class="song-action"><i class="fa-solid fa-ellipsis-vertical"></i></div>
+                    </div>
+                    <div class="rec-item" onclick="navigateTo('player.html')">
+                        <div class="rec-index">03</div>
+                        <div class="rec-cover">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20album%20cover%20traditional%20chinese%20porcelain&image_size=square">
+                        </div>
+                        <div class="rec-info">
+                            <div class="rec-name">青花瓷</div>
+                            <div class="rec-artist">周杰伦</div>
+                        </div>
+                        <div class="song-action"><i class="fa-solid fa-ellipsis-vertical"></i></div>
+                    </div>
+                    <div class="rec-item" onclick="navigateTo('player.html')">
+                        <div class="rec-index">04</div>
+                        <div class="rec-cover">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20album%20cover%20wind%20nature%20grass&image_size=square">
+                        </div>
+                        <div class="rec-info">
+                            <div class="rec-name">起风了</div>
+                            <div class="rec-artist">买辣椒也用券 <span class="rec-tag">推荐</span></div>
+                        </div>
+                        <div class="song-action"><i class="fa-solid fa-ellipsis-vertical"></i></div>
+                    </div>
+                    <div class="rec-item" onclick="navigateTo('player.html')">
+                        <div class="rec-index">05</div>
+                        <div class="rec-cover">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20album%20cover%20mountains%20road%20green&image_size=square">
+                        </div>
+                        <div class="rec-info">
+                            <div class="rec-name">一程山路</div>
+                            <div class="rec-artist">毛不易</div>
+                        </div>
+                        <div class="song-action"><i class="fa-solid fa-ellipsis-vertical"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="home-footer">
+                <i class="fa-solid fa-headphones"></i>音乐时光 · 让音乐陪你度过每一刻
+            </div>
+        </div>
+
+        <div class="nav-tabs">
+            <div class="nav-item active" onclick="navigateTo('home.html')">
+                <i class="fa-solid fa-house"></i><span>首页</span>
+            </div>
+            <div class="nav-item" onclick="navigateTo('search.html')">
+                <i class="fa-solid fa-magnifying-glass"></i><span>搜索</span>
+            </div>
+            <div class="nav-play" onclick="navigateTo('player.html')">
+                <div class="play-disc">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20album%20cover%20abstract%20blue%20wave&image_size=square">
+                </div>
+            </div>
+            <div class="nav-item" onclick="navigateTo('playlist.html')">
+                <i class="fa-solid fa-list-ul"></i><span>歌单</span>
+            </div>
+            <div class="nav-item" onclick="navigateTo('profile.html')">
+                <i class="fa-solid fa-user"></i><span>我的</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function navigateTo(url) { window.location.href = url; }
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 2000);
+        }
+
+        (function() {
+            const scroll = document.getElementById('bannerScroll');
+            const dots = document.querySelectorAll('.banner-dot');
+            if (!scroll) return;
+            scroll.addEventListener('scroll', function() {
+                const cardWidth = 335 + 16;
+                const idx = Math.round(scroll.scrollLeft / cardWidth);
+                dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+            });
+        })();
+    </script>
+</body>
+</html>

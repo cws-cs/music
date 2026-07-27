@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>音乐 - 播放</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; min-height: 100vh; overflow-x: hidden; }
+    body {
+      background: linear-gradient(180deg, #1a0a10 0%, #0d0d0f 40%);
+      color: #f5f5f7;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      max-width: 393px;
+      margin: 0 auto;
+      position: relative;
+      overflow-x: hidden;
+      padding-bottom: 0;
+    }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    body { border-radius: 40px; overflow-y: auto; }
+    .cover-shadow {
+      box-shadow: 0 20px 60px rgba(255, 45, 85, 0.25), 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+    .progress-thumb {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: #ff2d55;
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 8px rgba(255, 45, 85, 0.5);
+    }
+    .lyric-line { transition: all 0.3s ease; }
+    .lyric-active { color: #f5f5f7 !important; font-size: 16px !important; font-weight: 600; }
+    .lyric-other { color: #8e8e93; font-size: 14px; }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0d0d0f',
+            card: '#1c1c1e',
+            accent: '#ff2d55',
+            'text-primary': '#f5f5f7',
+            'text-secondary': '#8e8e93',
+            border: '#38383a',
+            muted: '#2c2c2e',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <div class="px-4 pt-4 pb-2 flex items-center justify-between">
+    <a href="home.html" class="w-9 h-9 flex items-center justify-center rounded-full">
+      <i data-lucide="chevron-down" class="w-6 h-6 text-text-primary"></i>
+    </a>
+    <div class="text-center">
+      <p class="text-xs text-text-secondary">正在播放</p>
+      <p class="text-sm font-medium text-text-primary">华语流行金曲</p>
+    </div>
+    <button class="w-9 h-9 flex items-center justify-center rounded-full">
+      <i data-lucide="more-horizontal" class="w-5 h-5 text-text-primary"></i>
+    </button>
+  </div>
+
+  <!-- Cover Image -->
+  <div class="flex justify-center mt-6 mb-8 px-8">
+    <img src="https://picsum.photos/seed/song-qingtian/600/600" class="w-72 h-72 rounded-3xl object-cover cover-shadow" alt="cover" />
+  </div>
+
+  <!-- Song Info -->
+  <div class="px-8 mb-6">
+    <div class="flex items-start justify-between">
+      <div class="flex-1 min-w-0">
+        <h1 class="text-2xl font-bold text-text-primary">晴天</h1>
+        <p class="text-base text-text-secondary mt-1">周杰伦</p>
+      </div>
+      <button class="mt-1">
+        <i data-lucide="heart" class="w-6 h-6 text-accent"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="px-8 mb-2">
+    <div class="relative h-1 bg-muted rounded-full">
+      <div class="h-full bg-accent rounded-full" style="width: 35%;"></div>
+      <div class="progress-thumb" style="left: 35%;"></div>
+    </div>
+    <div class="flex items-center justify-between mt-2">
+      <span class="text-xs text-text-secondary">1:34</span>
+      <span class="text-xs text-text-secondary">4:29</span>
+    </div>
+  </div>
+
+  <!-- Control Buttons -->
+  <div class="flex items-center justify-between px-8 mb-6">
+    <button class="w-10 h-10 flex items-center justify-center">
+      <i data-lucide="shuffle" class="w-5 h-5 text-text-secondary"></i>
+    </button>
+    <button class="w-12 h-12 flex items-center justify-center">
+      <i data-lucide="skip-back" class="w-7 h-7 text-text-primary fill-text-primary"></i>
+    </button>
+    <button class="w-16 h-16 rounded-full bg-accent flex items-center justify-center shadow-lg shadow-accent/30">
+      <i data-lucide="pause" class="w-8 h-8 text-white fill-white"></i>
+    </button>
+    <button class="w-12 h-12 flex items-center justify-center">
+      <i data-lucide="skip-forward" class="w-7 h-7 text-text-primary fill-text-primary"></i>
+    </button>
+    <button class="w-10 h-10 flex items-center justify-center">
+      <i data-lucide="repeat" class="w-5 h-5 text-text-secondary"></i>
+    </button>
+  </div>
+
+  <!-- Bottom Actions -->
+  <div class="flex items-center justify-around px-10 mb-6">
+    <button class="flex flex-col items-center gap-1">
+      <i data-lucide="heart" class="w-5 h-5 text-text-secondary"></i>
+      <span class="text-[10px] text-text-secondary">收藏</span>
+    </button>
+    <button class="flex flex-col items-center gap-1">
+      <i data-lucide="text" class="w-5 h-5 text-accent"></i>
+      <span class="text-[10px] text-accent font-medium">歌词</span>
+    </button>
+    <button class="flex flex-col items-center gap-1">
+      <i data-lucide="message-circle" class="w-5 h-5 text-text-secondary"></i>
+      <span class="text-[10px] text-text-secondary">评论</span>
+    </button>
+    <button class="flex flex-col items-center gap-1">
+      <i data-lucide="share-2" class="w-5 h-5 text-text-secondary"></i>
+      <span class="text-[10px] text-text-secondary">更多</span>
+    </button>
+  </div>
+
+  <!-- Lyrics Section -->
+  <div class="px-8 pb-10">
+    <div class="bg-card/50 rounded-2xl p-5 max-h-64 overflow-y-auto hide-scrollbar">
+      <p class="lyric-line lyric-other text-center py-1.5">故事的小黄花</p>
+      <p class="lyric-line lyric-other text-center py-1.5">从出生那年就飘着</p>
+      <p class="lyric-line lyric-other text-center py-1.5">童年的荡秋千</p>
+      <p class="lyric-line lyric-other text-center py-1.5">随记忆一直晃到现在</p>
+      <p class="lyric-line lyric-other text-center py-1.5">Re So So Si Do Si La</p>
+      <p class="lyric-line lyric-active text-center py-1.5">吹着前奏 望着天空</p>
+      <p class="lyric-line lyric-other text-center py-1.5">我想起花瓣试着掉落</p>
+      <p class="lyric-line lyric-other text-center py-1.5">为你翘课的那一天</p>
+      <p class="lyric-line lyric-other text-center py-1.5">花落的那一天</p>
+      <p class="lyric-line lyric-other text-center py-1.5">教室的那一间</p>
+      <p class="lyric-line lyric-other text-center py-1.5">我怎么看不见</p>
+      <p class="lyric-line lyric-other text-center py-1.5">消失的下雨天</p>
+      <p class="lyric-line lyric-other text-center py-1.5">我好想再淋一遍</p>
+      <p class="lyric-line lyric-other text-center py-1.5">没想到 失去的勇气我还留着</p>
+      <p class="lyric-line lyric-other text-center py-1.5">好想再问一遍</p>
+      <p class="lyric-line lyric-other text-center py-1.5">你会等待还是离开</p>
+    </div>
+  </div>
+
+  <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<scroll-view 
+  scroll-y 
+  class="lyrics-container" 
+  scroll-into-view="{{currentLineId}}"
+  scroll-with-animation
+>
+  <view class="lyrics-list">
+    <view 
+      class="lyric-item {{index === currentIndex ? 'active' : ''}}" 
+      wx:for="{{lyrics}}" 
+      wx:key="index"
+      id="line-{{index}}"
+    >
+      <text>{{item.text}}</text>
+    </view>
+  </view>
+</scroll-view>

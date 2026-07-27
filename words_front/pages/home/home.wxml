@@ -1,0 +1,155 @@
+<view class="page-container">
+  <view class="home-top-glow"></view>
+  
+  <view class="home-header" style="padding-top: {{headerPaddingTop}}px;">
+    <view class="logo-text">音乐时光</view>
+    <view class="search-bar" bindtap="goSearch">
+      <text class="search-icon">🔍</text>
+      <text class="search-placeholder">搜索歌曲、歌手、歌单</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="home-scroll">
+    <view class="section">
+      <swiper class="banner-scroll" indicator-dots autoplay circular indicator-color="rgba(255,255,255,0.2)" indicator-active-color="#3b82f6" autoplay-interval="3500">
+        <swiper-item wx:for="{{banners}}" wx:key="id">
+          <view class="banner-card">
+            <image class="banner-image" src="{{item.image}}" mode="aspectFill" />
+            <view class="banner-mask"></view>
+            <view class="banner-content">
+              <view class="banner-tag">🔥 限时活动</view>
+              <text class="banner-title">{{item.title}}</text>
+              <text class="banner-desc">{{item.desc}}</text>
+            </view>
+          </view>
+        </swiper-item>
+      </swiper>
+    </view>
+
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">曲风分类</text>
+        <view class="section-more" bindtap="goCategory">全部 <text class="more-arrow">›</text></view>
+      </view>
+      <scroll-view scroll-x class="category-scroll" enhanced show-scrollbar="{{false}}">
+        <view class="category-items">
+          <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="goCategoryDetail" data-name="{{item.name}}">
+            <view class="category-icon" style="background: {{item.gradient}};">
+              <text>{{item.icon}}</text>
+            </view>
+            <text class="category-name">{{item.name}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="section chart-section">
+      <view class="section-header">
+        <text class="section-title"><text class="icon-fire">🔥</text>热门榜单</text>
+        <view class="section-more" bindtap="goCategory">完整榜单 <text class="more-arrow">›</text></view>
+      </view>
+      <view class="chart-card">
+        <view class="chart-header">
+          <view class="chart-title-wrap">
+            <text class="trophy-icon">🏆</text>
+            <text class="chart-title">飙升榜</text>
+            <text class="chart-update">· 今日更新</text>
+          </view>
+          <text class="chart-live">● 实时</text>
+        </view>
+        <view class="chart-songs">
+          <view class="chart-song" wx:for="{{chartSongs}}" wx:key="id" bindtap="playSong" data-song="{{item}}">
+            <text class="chart-rank {{item.rank < 4 ? 'top' + item.rank : ''}}">{{item.rank}}</text>
+            <image class="chart-cover" src="{{item.cover_url}}" mode="aspectFill" />
+            <view class="chart-info">
+              <text class="chart-name">{{item.title}}</text>
+              <text class="chart-artist">{{item.artist_name}}</text>
+            </view>
+            <view class="chart-next-btn" catchtap="addToNextPlay" data-song="{{item}}">
+              <text>⏭</text>
+            </view>
+            <view class="chart-play-btn" catchtap="playSong" data-song="{{item}}">
+              <text>▶</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title"><text class="icon-disc">💿</text>新歌首发</text>
+        <view class="section-more" bindtap="goCategory">更多 <text class="more-arrow">›</text></view>
+      </view>
+      <scroll-view scroll-x class="h-scroll" enhanced show-scrollbar="{{false}}">
+        <view class="new-songs-list">
+          <view class="new-song-card" wx:for="{{newSongs}}" wx:key="id" bindtap="playSong" data-song="{{item}}">
+            <view class="new-song-cover">
+              <image class="new-cover-image" src="{{item.cover_url}}" mode="aspectFill" />
+              <view class="new-song-badge">NEW</view>
+              <view class="new-song-play-btn">
+                <text>▶</text>
+              </view>
+            </view>
+            <text class="new-song-name">{{item.title}}</text>
+            <text class="new-song-artist">{{item.artist_name}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title"><text class="icon-heart">💖</text>官方精选歌单</text>
+        <view class="section-more" bindtap="goCategory">更多 <text class="more-arrow">›</text></view>
+      </view>
+      <scroll-view scroll-x class="h-scroll" enhanced show-scrollbar="{{false}}">
+        <view class="playlists-list">
+          <view class="playlist-card" wx:for="{{playlists}}" wx:key="id" bindtap="goPlaylistDetail" data-id="{{item.id}}">
+            <view class="playlist-cover">
+              <image class="playlist-image" src="{{item.cover_url}}" mode="aspectFill" />
+              <view class="playlist-count">🎧 {{item.song_count || 28}}首</view>
+              <view class="playlist-play-icon">
+                <text>▶</text>
+              </view>
+            </view>
+            <text class="playlist-name">{{item.name}}</text>
+            <text class="playlist-meta">📑 {{item.favorite_count || '12.5万'}}收藏</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title"><text class="icon-thumbs">👍</text>推荐歌曲</text>
+        <view class="section-more" bindtap="refreshRecommend"><text class="refresh-icon">🔄</text> 换一批</view>
+      </view>
+      <view class="rec-list">
+        <view class="rec-item" wx:for="{{recommendSongs}}" wx:key="id" bindtap="playSong" data-song="{{item}}">
+          <text class="rec-index">{{item.recIndex}}</text>
+          <image class="rec-cover" src="{{item.cover_url}}" mode="aspectFill" />
+          <view class="rec-info">
+            <text class="rec-name">{{item.title}}</text>
+            <view class="rec-artist-wrap">
+              <text class="rec-artist">{{item.artist_name}}</text>
+              <text class="rec-tag" wx:if="{{item.is_hot}}">热门</text>
+              <text class="rec-tag new" wx:if="{{item.is_new}}">新歌</text>
+            </view>
+          </view>
+          <view class="rec-next-btn" catchtap="addToNextPlay" data-song="{{item}}">
+            <text>⏭</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="home-footer">
+      <text>🎧 音乐时光 · 让音乐陪你度过每一刻</text>
+    </view>
+
+    <view class="bottom-padding"></view>
+  </scroll-view>
+
+  <mini-player />
+</view>

@@ -1,0 +1,140 @@
+.settings-container {
+  min-height: 100vh;
+  background: #0c0c14;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 24rpx;
+  padding-top: calc(20rpx + env(safe-area-inset-top));
+  background: #0c0c14;
+  flex-shrink: 0;
+}
+
+.header-back,
+.header-action {
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-back text {
+  font-size: 40rpx;
+  color: #ffffff;
+}
+
+.header-title {
+  flex: 1;
+  text-align: center;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.settings-scroll {
+  flex: 1;
+  padding-bottom: calc(100rpx + env(safe-area-inset-bottom));
+}
+
+.settings-section {
+  margin-bottom: 32rpx;
+}
+
+.section-label {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 16rpx;
+  padding-left: 8rpx;
+  display: block;
+}
+
+.settings-card {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 20rpx;
+  overflow: hidden;
+}
+
+.settings-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 24rpx;
+  transition: background-color 0.2s ease;
+}
+
+.settings-item:active {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.settings-item + .settings-item {
+  border-top: 1rpx solid rgba(255, 255, 255, 0.05);
+}
+
+.item-left {
+  display: flex;
+  align-items: center;
+}
+
+.item-icon {
+  font-size: 32rpx;
+  margin-right: 20rpx;
+}
+
+.item-label {
+  font-size: 30rpx;
+  color: #ffffff;
+}
+
+.item-right {
+  display: flex;
+  align-items: center;
+}
+
+.item-value {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.5);
+  margin-right: 8rpx;
+}
+
+.item-arrow {
+  font-size: 32rpx;
+  color: rgba(255, 255, 255, 0.3);
+  font-weight: 300;
+}
+
+.item-switch {
+  transform: scale(0.85);
+}
+
+.logout-section {
+  padding-top: 48rpx;
+  padding-bottom: 48rpx;
+}
+
+.logout-btn {
+  height: 96rpx;
+  background: rgba(239, 68, 68, 0.15);
+  border-radius: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1rpx solid rgba(239, 68, 68, 0.3);
+  transition: all 0.2s ease;
+}
+
+.logout-btn:active {
+  background: rgba(239, 68, 68, 0.25);
+  transform: scale(0.98);
+}
+
+.logout-text {
+  font-size: 30rpx;
+  color: #f87171;
+  font-weight: 500;
+}

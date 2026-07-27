@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>音乐时光 - 登录</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ===== 页面特定样式 ===== */
+    .login-container {
+      background: var(--bg-primary);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 背景渐变层 */
+    .bg-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #1e3a5f 0%, #0a1628 45%, #0a0e1a 100%);
+      z-index: 0;
+    }
+
+    /* 装饰性光晕 */
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.5;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .glow-orb.orb-1 {
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, #3b82f6 0%, transparent 70%);
+      top: -80px;
+      left: -100px;
+      animation: floatOrb 8s ease-in-out infinite;
+    }
+
+    .glow-orb.orb-2 {
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, #0ea5e9 0%, transparent 70%);
+      top: 180px;
+      right: -120px;
+      opacity: 0.4;
+      animation: floatOrb 10s ease-in-out infinite reverse;
+    }
+
+    .glow-orb.orb-3 {
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, #2563eb 0%, transparent 70%);
+      bottom: 60px;
+      left: -80px;
+      opacity: 0.35;
+      animation: floatOrb 12s ease-in-out infinite;
+    }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(20px, -30px) scale(1.1); }
+    }
+
+    /* 装饰性音波线条 */
+    .music-waves {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.06;
+    }
+
+    .music-waves svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* 内容层 */
+    .login-content {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 0 28px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .login-content::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* 状态栏占位 */
+    .status-bar {
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    /* Logo 区域 */
+    .logo-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 0 30px;
+    }
+
+    .logo-icon-wrap {
+      width: 88px;
+      height: 88px;
+      border-radius: 28px;
+      background: var(--gradient-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      color: #fff;
+      box-shadow: 0 12px 40px rgba(99, 102, 241, 0.5),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      position: relative;
+      margin-bottom: 18px;
+      animation: logoPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes logoPulse {
+      0%, 100% { box-shadow: 0 12px 40px rgba(99, 102, 241, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+      50% { box-shadow: 0 12px 50px rgba(99, 102, 241, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+    }
+
+    .logo-icon-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 30px;
+      background: var(--gradient-primary);
+      filter: blur(12px);
+      opacity: 0.6;
+      z-index: -1;
+    }
+
+    .logo-title {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #60a5fa 0%, #0ea5e9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px;
+    }
+
+    .logo-subtitle {
+      font-size: 13px;
+      color: var(--text-light);
+      letter-spacing: 1px;
+    }
+
+    /* Tab 切换 */
+    .tab-switcher {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 5px;
+      display: flex;
+      position: relative;
+      margin-bottom: 28px;
+      border: 1px solid var(--border-color);
+    }
+
+    .tab-indicator {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      width: calc(50% - 5px);
+      background: var(--gradient-primary);
+      border-radius: 12px;
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+    }
+
+    .tab-switcher.register .tab-indicator {
+      transform: translateX(calc(100% + 0px));
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 12px 0;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: color 0.3s;
+      position: relative;
+      z-index: 2;
+      background: transparent;
+      border: none;
+    }
+
+    .tab-btn.active {
+      color: #fff;
+    }
+
+    /* 表单容器 */
+    .form-wrap {
+      position: relative;
+    }
+
+    .form-panel {
+      display: none;
+      animation: formFadeIn 0.4s ease;
+    }
+
+    .form-panel.active {
+      display: block;
+    }
+
+    @keyframes formFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 输入框组 */
+    .input-group {
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .input-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+
+    .input-label i {
+      font-size: 12px;
+      color: var(--primary-light);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      transition: all 0.3s;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .input-wrap:focus-within {
+      border-color: var(--primary-color);
+      background: rgba(99, 102, 241, 0.08);
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+    }
+
+    .input-wrap .input-icon {
+      padding: 0 14px 0 16px;
+      color: var(--text-light);
+      font-size: 16px;
+      transition: color 0.3s;
+    }
+
+    .input-wrap:focus-within .input-icon {
+      color: var(--primary-light);
+    }
+
+    .input-wrap input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 15px 0;
+      color: var(--text-primary);
+      font-size: 15px;
+    }
+
+    .input-wrap input::placeholder {
+      color: var(--text-light);
+    }
+
+    .pwd-toggle {
+      padding: 0 16px 0 14px;
+      color: var(--text-light);
+      cursor: pointer;
+      font-size: 16px;
+      transition: color 0.3s;
+      background: none;
+      border: none;
+    }
+
+    .pwd-toggle:hover {
+      color: var(--text-secondary);
+    }
+
+    /* 主按钮 */
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      border-radius: 16px;
+      border: none;
+      background: var(--gradient-primary);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+      letter-spacing: 1px;
+      margin-top: 8px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(99, 102, 241, 0.45);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    .submit-btn i {
+      font-size: 14px;
+    }
+
+    /* 辅助操作 */
+    .form-aux {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 14px 0 4px;
+      font-size: 13px;
+    }
+
+    .remember-me {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .remember-me input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 5px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s;
+    }
+
+    .remember-me input:checked {
+      background: var(--gradient-primary);
+      border-color: var(--primary-color);
+    }
+
+    .remember-me input:checked::after {
+      content: '\f00c';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #fff;
+      font-size: 9px;
+    }
+
+    .forgot-link {
+      color: var(--primary-light);
+      cursor: pointer;
+      transition: opacity 0.3s;
+    }
+
+    .forgot-link:hover {
+      opacity: 0.8;
+    }
+
+    /* 分隔线 */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 30px 0 22px;
+      color: var(--text-light);
+      font-size: 12px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+    }
+
+    /* 第三方登录 */
+    .social-login {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .social-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      cursor: pointer;
+      transition: all 0.3s;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .social-btn:hover {
+      transform: translateY(-3px);
+      background: var(--bg-card-hover);
+    }
+
+    .social-btn.wechat { color: #07c160; }
+    .social-btn.wechat:hover { box-shadow: 0 6px 18px rgba(7, 193, 96, 0.3); }
+
+    .social-btn.qq { color: #12b7f5; }
+    .social-btn.qq:hover { box-shadow: 0 6px 18px rgba(18, 183, 245, 0.3); }
+
+    .social-btn.weibo { color: #e6162d; }
+    .social-btn.weibo:hover { box-shadow: 0 6px 18px rgba(230, 22, 45, 0.3); }
+
+    /* 协议 */
+    .agreement {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-light);
+      line-height: 1.7;
+      padding: 0 8px 30px;
+    }
+
+    .agreement label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .agreement input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s;
+      flex-shrink: 0;
+    }
+
+    .agreement input:checked {
+      background: var(--gradient-primary);
+      border-color: var(--primary-color);
+    }
+
+    .agreement input:checked::after {
+      content: '\f00c';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #fff;
+      font-size: 8px;
+    }
+
+    .agreement a {
+      color: var(--primary-light);
+      text-decoration: none;
+    }
+
+    /* Home 指示器 */
+    .home-indicator {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 134px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 3px;
+      z-index: 20;
+    }
+  </style>
+</head>
+<body>
+  <div class="container login-container">
+    <!-- 背景渐变层 -->
+    <div class="bg-gradient"></div>
+
+    <!-- 装饰性光晕 -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <!-- 装饰性音波 -->
+    <div class="music-waves">
+      <svg viewBox="0 0 430 932" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,200 Q107.5,150 215,200 T430,200" stroke="#3b82f6" stroke-width="1" fill="none"/>
+        <path d="M0,260 Q107.5,210 215,260 T430,260" stroke="#0ea5e9" stroke-width="1" fill="none"/>
+        <path d="M0,700 Q107.5,650 215,700 T430,700" stroke="#2563eb" stroke-width="1" fill="none"/>
+        <path d="M0,760 Q107.5,710 215,760 T430,760" stroke="#3b82f6" stroke-width="1" fill="none"/>
+      </svg>
+    </div>
+
+    <!-- 内容区 -->
+    <div class="login-content">
+      <!-- 状态栏 -->
+      <div class="status-bar">
+        <span>9:41</span>
+        <div class="status-icons">
+          <i class="fa-solid fa-signal"></i>
+          <i class="fa-solid fa-wifi"></i>
+          <i class="fa-solid fa-battery-full"></i>
+        </div>
+      </div>
+
+      <!-- Logo 区域 -->
+      <div class="logo-section">
+        <div class="logo-icon-wrap">
+          <i class="fa-solid fa-music"></i>
+        </div>
+        <h1 class="logo-title">音乐时光</h1>
+        <p class="logo-subtitle">听见 · 心动的每一刻</p>
+      </div>
+
+      <!-- Tab 切换 -->
+      <div class="tab-switcher" id="tabSwitcher">
+        <div class="tab-indicator"></div>
+        <button class="tab-btn active" data-tab="login">登录</button>
+        <button class="tab-btn" data-tab="register">注册</button>
+      </div>
+
+      <!-- 表单区域 -->
+      <div class="form-wrap">
+        <!-- 登录表单 -->
+        <div class="form-panel active" id="loginPanel">
+          <div class="input-group">
+            <label class="input-label"><i class="fa-solid fa-envelope"></i>邮箱</label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-envelope input-icon"></i>
+              <input type="email" id="loginEmail" placeholder="请输入邮箱地址" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label"><i class="fa-solid fa-lock"></i>密码</label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input type="password" id="loginPassword" placeholder="请输入密码" autocomplete="off">
+              <button class="pwd-toggle" type="button" data-target="loginPassword">
+                <i class="fa-solid fa-eye-slash"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-aux">
+            <label class="remember-me">
+              <input type="checkbox" checked>
+              <span>记住我</span>
+            </label>
+            <span class="forgot-link" onclick="showToast('找回密码功能暂未开放')">忘记密码？</span>
+          </div>
+
+          <button class="submit-btn" id="loginBtn">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span>登 录</span>
+          </button>
+        </div>
+
+        <!-- 注册表单 -->
+        <div class="form-panel" id="registerPanel">
+          <div class="input-group">
+            <label class="input-label"><i class="fa-solid fa-user"></i>用户名</label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-user input-icon"></i>
+              <input type="text" id="regUsername" placeholder="请输入用户名" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label"><i class="fa-solid fa-envelope"></i>邮箱</label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-envelope input-icon"></i>
+              <input type="email" id="regEmail" placeholder="请输入邮箱地址" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label"><i class="fa-solid fa-lock"></i>密码</label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input type="password" id="regPassword" placeholder="请输入密码（不少于6位）" autocomplete="off">
+              <button class="pwd-toggle" type="button" data-target="regPassword">
+                <i class="fa-solid fa-eye-slash"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label"><i class="fa-solid fa-shield-halved"></i>确认密码</label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-shield-halved input-icon"></i>
+              <input type="password" id="regConfirmPassword" placeholder="请再次输入密码" autocomplete="off">
+              <button class="pwd-toggle" type="button" data-target="regConfirmPassword">
+                <i class="fa-solid fa-eye-slash"></i>
+              </button>
+            </div>
+          </div>
+
+          <button class="submit-btn" id="registerBtn">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>注 册</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 分隔线 -->
+      <div class="divider">其他登录方式</div>
+
+      <!-- 第三方登录 -->
+      <div class="social-login">
+        <div class="social-btn wechat" data-social="wechat" title="微信登录">
+          <i class="fa-brands fa-weixin"></i>
+        </div>
+        <div class="social-btn qq" data-social="qq" title="QQ登录">
+          <i class="fa-brands fa-qq"></i>
+        </div>
+        <div class="social-btn weibo" data-social="weibo" title="微博登录">
+          <i class="fa-brands fa-weibo"></i>
+        </div>
+      </div>
+
+      <!-- 用户协议 -->
+      <div class="agreement">
+        <label>
+          <input type="checkbox" id="agreeBox" checked>
+          <span>登录/注册即代表您同意《<a href="javascript:;" onclick="showToast('用户协议')">用户协议</a>》和《<a href="javascript:;" onclick="showToast('隐私政策')">隐私政策</a>》</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Home 指示器 -->
+    <div class="home-indicator"></div>
+  </div>
+
+  <script>
+    // ===== 公共函数 =====
+    function navigateTo(url) {
+      window.location.href = url;
+    }
+
+    function showToast(msg) {
+      // 移除已有 toast
+      document.querySelectorAll('.toast').forEach(t => t.remove());
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = msg;
+      document.body.appendChild(toast);
+      // 触发显示
+      requestAnimationFrame(() => {
+        toast.style.opacity = '1';
+      });
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 2000);
+    }
+
+    // ===== 邮箱格式校验 =====
+    function isValidEmail(email) {
+      return /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email);
+    }
+
+    // ===== Tab 切换 =====
+    const tabSwitcher = document.getElementById('tabSwitcher');
+    const tabBtns = tabSwitcher.querySelectorAll('.tab-btn');
+    const loginPanel = document.getElementById('loginPanel');
+    const registerPanel = document.getElementById('registerPanel');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        if (tab === 'login') {
+          tabSwitcher.classList.remove('register');
+          registerPanel.classList.remove('active');
+          loginPanel.classList.add('active');
+        } else {
+          tabSwitcher.classList.add('register');
+          loginPanel.classList.remove('active');
+          registerPanel.classList.add('active');
+        }
+      });
+    });
+
+    // ===== 密码显隐切换 =====
+    document.querySelectorAll('.pwd-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.target);
+        const icon = btn.querySelector('i');
+        if (target.type === 'password') {
+          target.type = 'text';
+          icon.classList.remove('fa-eye-slash');
+          icon.classList.add('fa-eye');
+        } else {
+          target.type = 'password';
+          icon.classList.remove('fa-eye');
+          icon.classList.add('fa-eye-slash');
+        }
+      });
+    });
+
+    // ===== 登录按钮校验 =====
+    document.getElementById('loginBtn').addEventListener('click', () => {
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+
+      if (!email) {
+        showToast('请输入邮箱');
+        return;
+      }
+      if (!isValidEmail(email)) {
+        showToast('邮箱格式不正确');
+        return;
+      }
+      if (!password) {
+        showToast('请输入密码');
+        return;
+      }
+      if (!document.getElementById('agreeBox').checked) {
+        showToast('请先同意用户协议和隐私政策');
+        return;
+      }
+      showToast('登录成功');
+      setTimeout(() => navigateTo('home.html'), 800);
+    });
+
+    // ===== 注册按钮校验 =====
+    document.getElementById('registerBtn').addEventListener('click', () => {
+      const username = document.getElementById('regUsername').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPassword').value.trim();
+      const confirmPassword = document.getElementById('regConfirmPassword').value.trim();
+
+      if (!username) {
+        showToast('请输入用户名');
+        return;
+      }
+      if (username.length < 2) {
+        showToast('用户名至少2个字符');
+        return;
+      }
+      if (!email) {
+        showToast('请输入邮箱');
+        return;
+      }
+      if (!isValidEmail(email)) {
+        showToast('邮箱格式不正确');
+        return;
+      }
+      if (!password) {
+        showToast('请输入密码');
+        return;
+      }
+      if (password.length < 6) {
+        showToast('密码至少6位');
+        return;
+      }
+      if (!confirmPassword) {
+        showToast('请再次输入密码');
+        return;
+      }
+      if (password !== confirmPassword) {
+        showToast('两次输入的密码不一致');
+        return;
+      }
+      if (!document.getElementById('agreeBox').checked) {
+        showToast('请先同意用户协议和隐私政策');
+        return;
+      }
+      showToast('注册成功');
+      setTimeout(() => navigateTo('home.html'), 800);
+    });
+
+    // ===== 第三方登录 =====
+    document.querySelectorAll('.social-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        showToast('暂未开放');
+      });
+    });
+
+    // ===== 回车键提交 =====
+    document.getElementById('loginPassword').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('loginBtn').click();
+    });
+    document.getElementById('regConfirmPassword').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('registerBtn').click();
+    });
+  </script>
+</body>
+</html>

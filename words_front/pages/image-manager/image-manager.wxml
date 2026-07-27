@@ -1,0 +1,38 @@
+<view class="container">
+  <view class="header">
+    <text class="title">图片管理</text>
+  </view>
+
+  <view class="tabs">
+    <view class="tab {{activeTab === 'cover' ? 'active' : ''}}" bindtap="switchTab" data-tab="cover">专辑封面</view>
+    <view class="tab {{activeTab === 'banner' ? 'active' : ''}}" bindtap="switchTab" data-tab="banner">轮播图</view>
+    <view class="tab {{activeTab === 'avatar' ? 'active' : ''}}" bindtap="switchTab" data-tab="avatar">头像</view>
+  </view>
+
+  <view class="upload-section">
+    <view class="upload-btn" bindtap="chooseImage">
+      <text class="upload-icon">+</text>
+      <text class="upload-text">上传图片</text>
+    </view>
+  </view>
+
+  <view class="image-list">
+    <view class="image-item" wx:for="{{images}}" wx:key="id">
+      <image class="image-preview" src="{{item.image_url}}" mode="aspectFill" />
+      <view class="image-info">
+        <text class="image-name">{{item.name}}</text>
+        <text class="image-time">{{item.uploaded_at}}</text>
+      </view>
+      <view class="image-actions">
+        <view class="action-btn primary" bindtap="setDefault" data-id="{{item.id}}" data-url="{{item.image_url}}">设为默认</view>
+        <view class="action-btn danger" bindtap="deleteImage" data-id="{{item.id}}">删除</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{images.length === 0}}">
+    <text class="empty-icon">📷</text>
+    <text class="empty-text">暂无图片</text>
+    <text class="empty-hint">点击上方按钮上传图片</text>
+  </view>
+</view>

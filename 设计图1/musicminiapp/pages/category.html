@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>音乐 - 发现</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; min-height: 100vh; overflow-x: hidden; }
+    body {
+      background: #0d0d0f;
+      color: #f5f5f7;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      max-width: 393px;
+      margin: 0 auto;
+      position: relative;
+      overflow-x: hidden;
+      padding-bottom: 64px;
+    }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    body { border-radius: 40px; overflow-y: auto; }
+    .tab-active { color: #ff2d55; border-bottom: 2px solid #ff2d55; }
+    .tab-item { color: #8e8e93; border-bottom: 2px solid transparent; padding-bottom: 6px; }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0d0d0f',
+            card: '#1c1c1e',
+            accent: '#ff2d55',
+            'text-primary': '#f5f5f7',
+            'text-secondary': '#8e8e93',
+            border: '#38383a',
+            muted: '#2c2c2e',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Page Header -->
+  <div class="px-4 pt-4 pb-2">
+    <h1 class="text-xl font-bold text-text-primary">发现</h1>
+  </div>
+
+  <!-- Tab Navigation -->
+  <div class="px-4 mb-4">
+    <div class="flex gap-4 overflow-x-auto hide-scrollbar border-b border-border/50">
+      <button class="tab-active text-sm font-medium whitespace-nowrap px-1 transition-colors" onclick="switchTab(this)">全部</button>
+      <button class="tab-item text-sm font-medium whitespace-nowrap px-1 transition-colors" onclick="switchTab(this)">流行</button>
+      <button class="tab-item text-sm font-medium whitespace-nowrap px-1 transition-colors" onclick="switchTab(this)">古风</button>
+      <button class="tab-item text-sm font-medium whitespace-nowrap px-1 transition-colors" onclick="switchTab(this)">轻音乐</button>
+      <button class="tab-item text-sm font-medium whitespace-nowrap px-1 transition-colors" onclick="switchTab(this)">治愈</button>
+      <button class="tab-item text-sm font-medium whitespace-nowrap px-1 transition-colors" onclick="switchTab(this)">民谣</button>
+      <button class="tab-item text-sm font-medium whitespace-nowrap px-1 transition-colors" onclick="switchTab(this)">电子</button>
+      <button class="tab-item text-sm font-medium whitespace-nowrap px-1 transition-colors" onclick="switchTab(this)">说唱</button>
+    </div>
+  </div>
+
+  <!-- Official Playlists Grid -->
+  <div class="px-4">
+    <h2 class="text-lg font-bold text-text-primary mb-3">官方精选歌单</h2>
+    <div class="grid grid-cols-2 gap-3">
+      <a href="playlist.html" class="bg-card rounded-xl overflow-hidden">
+        <img src="https://picsum.photos/seed/official-pop/360/360" class="w-full aspect-square object-cover" alt="playlist" />
+        <div class="p-2.5">
+          <p class="text-sm font-medium text-text-primary truncate">流行热歌榜</p>
+          <p class="text-xs text-text-secondary mt-0.5">128首歌曲</p>
+        </div>
+      </a>
+      <a href="playlist.html" class="bg-card rounded-xl overflow-hidden">
+        <img src="https://picsum.photos/seed/official-gufeng/360/360" class="w-full aspect-square object-cover" alt="playlist" />
+        <div class="p-2.5">
+          <p class="text-sm font-medium text-text-primary truncate">古风仙侠录</p>
+          <p class="text-xs text-text-secondary mt-0.5">96首歌曲</p>
+        </div>
+      </a>
+      <a href="playlist.html" class="bg-card rounded-xl overflow-hidden">
+        <img src="https://picsum.photos/seed/official-chill/360/360" class="w-full aspect-square object-cover" alt="playlist" />
+        <div class="p-2.5">
+          <p class="text-sm font-medium text-text-primary truncate">安静轻音乐</p>
+          <p class="text-xs text-text-secondary mt-0.5">85首歌曲</p>
+        </div>
+      </a>
+      <a href="playlist.html" class="bg-card rounded-xl overflow-hidden">
+        <img src="https://picsum.photos/seed/official-heal/360/360" class="w-full aspect-square object-cover" alt="playlist" />
+        <div class="p-2.5">
+          <p class="text-sm font-medium text-text-primary truncate">治愈暖心曲</p>
+          <p class="text-xs text-text-secondary mt-0.5">72首歌曲</p>
+        </div>
+      </a>
+      <a href="playlist.html" class="bg-card rounded-xl overflow-hidden">
+        <img src="https://picsum.photos/seed/official-folk/360/360" class="w-full aspect-square object-cover" alt="playlist" />
+        <div class="p-2.5">
+          <p class="text-sm font-medium text-text-primary truncate">民谣小酒馆</p>
+          <p class="text-xs text-text-secondary mt-0.5">64首歌曲</p>
+        </div>
+      </a>
+      <a href="playlist.html" class="bg-card rounded-xl overflow-hidden">
+        <img src="https://picsum.photos/seed/official-electro/360/360" class="w-full aspect-square object-cover" alt="playlist" />
+        <div class="p-2.5">
+          <p class="text-sm font-medium text-text-primary truncate">电子派对夜</p>
+          <p class="text-xs text-text-secondary mt-0.5">108首歌曲</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Genre Category Cards -->
+  <div class="px-4 mt-6 pb-4">
+    <h2 class="text-lg font-bold text-text-primary mb-3">曲风分类</h2>
+    <div class="grid grid-cols-2 gap-3">
+      <a href="playlist.html" class="bg-gradient-to-br from-accent/20 to-accent/5 border border-accent/10 rounded-2xl p-4 flex flex-col items-center justify-center">
+        <i data-lucide="music" class="w-8 h-8 text-accent mb-2"></i>
+        <p class="text-sm font-semibold text-text-primary">流行</p>
+        <p class="text-xs text-text-secondary mt-0.5">2,386首</p>
+      </a>
+      <a href="playlist.html" class="bg-gradient-to-br from-purple-500/20 to-purple-500/5 border border-purple-500/10 rounded-2xl p-4 flex flex-col items-center justify-center">
+        <i data-lucide="wind" class="w-8 h-8 text-purple-400 mb-2"></i>
+        <p class="text-sm font-semibold text-text-primary">古风</p>
+        <p class="text-xs text-text-secondary mt-0.5">1,528首</p>
+      </a>
+      <a href="playlist.html" class="bg-gradient-to-br from-blue-500/20 to-blue-500/5 border border-blue-500/10 rounded-2xl p-4 flex flex-col items-center justify-center">
+        <i data-lucide="waves" class="w-8 h-8 text-blue-400 mb-2"></i>
+        <p class="text-sm font-semibold text-text-primary">轻音乐</p>
+        <p class="text-xs text-text-secondary mt-0.5">986首</p>
+      </a>
+      <a href="playlist.html" class="bg-gradient-to-br from-green-500/20 to-green-500/5 border border-green-500/10 rounded-2xl p-4 flex flex-col items-center justify-center">
+        <i data-lucide="heart" class="w-8 h-8 text-green-400 mb-2"></i>
+        <p class="text-sm font-semibold text-text-primary">治愈</p>
+        <p class="text-xs text-text-secondary mt-0.5">756首</p>
+      </a>
+    </div>
+  </div>
+
+  <!-- Global Player Bar -->
+  <div class="fixed left-1/2 -translate-x-1/2 w-full max-w-[393px] bg-card/95 backdrop-blur-xl z-40" style="bottom: 60px;">
+    <div class="flex items-center gap-3 px-4 py-2">
+      <a href="player.html"><img src="https://picsum.photos/seed/song-qingtian/96/96" class="w-10 h-10 rounded-lg object-cover flex-shrink-0" alt="cover" /></a>
+      <a href="player.html" class="flex-1 min-w-0">
+        <p class="text-sm font-medium text-text-primary truncate">晴天</p>
+        <p class="text-xs text-text-secondary truncate">周杰伦</p>
+      </a>
+      <div class="flex items-center gap-3 flex-shrink-0">
+        <button class="w-8 h-8 rounded-full bg-accent flex items-center justify-center">
+          <i data-lucide="play" class="w-4 h-4 text-white fill-white"></i>
+        </button>
+        <button>
+          <i data-lucide="skip-forward" class="w-5 h-5 text-text-secondary"></i>
+        </button>
+      </div>
+    </div>
+    <div class="h-0.5 bg-muted">
+      <div class="h-full bg-accent rounded-full" style="width: 35%;"></div>
+    </div>
+  </div>
+
+  <!-- Bottom TabBar -->
+  <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] bg-card/90 backdrop-blur-xl border-t border-border z-50" style="padding-bottom: env(safe-area-inset-bottom, 8px);">
+    <div class="flex items-center justify-around pt-2 pb-2">
+      <a href="home.html" class="flex flex-col items-center gap-0.5 min-w-[56px]">
+        <i data-lucide="home" class="w-5 h-5 text-text-secondary"></i>
+        <span class="text-[10px] text-text-secondary">首页</span>
+      </a>
+      <a href="category.html" class="flex flex-col items-center gap-0.5 min-w-[56px]">
+        <i data-lucide="compass" class="w-5 h-5 text-accent"></i>
+        <span class="text-[10px] text-accent font-medium">发现</span>
+      </a>
+      <a href="mine.html" class="flex flex-col items-center gap-0.5 min-w-[56px]">
+        <i data-lucide="user" class="w-5 h-5 text-text-secondary"></i>
+        <span class="text-[10px] text-text-secondary">我的</span>
+      </a>
+    </div>
+  </div>
+  <script>lucide.createIcons();</script>
+  <script>
+    function switchTab(el) {
+      document.querySelectorAll('.tab-active').forEach(t => {
+        t.classList.remove('tab-active');
+        t.classList.add('tab-item');
+      });
+      el.classList.remove('tab-item');
+      el.classList.add('tab-active');
+    }
+  </script>
+</body>
+</html>

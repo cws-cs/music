@@ -1,0 +1,64 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/category/category",
+    "pages/profile/profile",
+    "pages/search/search",
+    "pages/playlist-detail/playlist-detail",
+    "pages/player/player",
+    "pages/login/login",
+    "pages/favorites/favorites",
+    "pages/history/history",
+    "pages/settings/settings",
+    "pages/vip/vip",
+    "pages/cache/cache"
+  ],
+  "window": {
+    "backgroundColor": "#0d0d0f",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#0d0d0f",
+    "navigationBarTitleText": "悦听音乐",
+    "navigationBarTextStyle": "white",
+    "enablePullDownRefresh": false,
+    "onReachBottomDistance": 50
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#8e8e93",
+    "selectedColor": "#ff2d55",
+    "backgroundColor": "#1c1c1e",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "images/icons/home.png",
+        "selectedIconPath": "images/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/favorites/favorites",
+        "text": "收藏",
+        "iconPath": "images/icons/favorite-empty.png",
+        "selectedIconPath": "images/icons/favorite.png"
+      },
+      {
+        "pagePath": "pages/category/category",
+        "text": "发现",
+        "iconPath": "images/icons/search.png",
+        "selectedIconPath": "images/icons/search-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/icons/profile.png",
+        "selectedIconPath": "images/icons/profile-active.png"
+      }
+    ]
+  },
+  "requiredBackgroundModes": ["audio"],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于获取位置信息"
+    }
+  }
+}

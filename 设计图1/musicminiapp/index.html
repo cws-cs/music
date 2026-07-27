@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>音乐小程序 - 高保真原型总览</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #0a0a0c;
+      color: #f5f5f7;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #1a0a10 0%, #0d0d0f 40%, #0a0a14 100%);
+      border-bottom: 1px solid rgba(255, 45, 85, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255, 45, 85, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(88, 86, 214, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Phone Frame */
+    .phone-frame {
+      width: 393px;
+      height: 852px;
+      border-radius: 48px;
+      border: 4px solid #2c2c2e;
+      overflow: hidden;
+      background: #0d0d0f;
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.05),
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        0 0 40px rgba(255, 45, 85, 0.05);
+      position: relative;
+      flex-shrink: 0;
+    }
+    .phone-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 44px;
+    }
+    .phone-notch {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 126px;
+      height: 34px;
+      background: #000;
+      border-radius: 0 0 20px 20px;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    /* Card Styles */
+    .page-card {
+      background: linear-gradient(135deg, #1c1c1e 0%, #161618 100%);
+      border: 1px solid #2c2c2e;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .page-card:hover {
+      border-color: rgba(255, 45, 85, 0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 45, 85, 0.05);
+    }
+    .page-card iframe {
+      width: 100%;
+      height: 852px;
+      border: none;
+      pointer-events: none;
+    }
+
+    /* Badge */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    /* Section Title */
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8e8e93;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title::before {
+      content: '';
+      width: 3px;
+      height: 16px;
+      background: #ff2d55;
+      border-radius: 2px;
+    }
+
+    /* Sitemap */
+    .sitemap-node {
+      background: #1c1c1e;
+      border: 1px solid #2c2c2e;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13px;
+      transition: all 0.2s;
+      cursor: pointer;
+      text-decoration: none;
+      color: #f5f5f7;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sitemap-node:hover {
+      border-color: rgba(255, 45, 85, 0.4);
+      background: #2c2c2e;
+    }
+    .sitemap-node.active {
+      border-color: #ff2d55;
+      background: rgba(255, 45, 85, 0.1);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #2c2c2e; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #38383a; }
+
+    /* Nav */
+    .nav-item {
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #8e8e93;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-item:hover, .nav-item.active {
+      color: #f5f5f7;
+      background: rgba(255, 45, 85, 0.15);
+    }
+    .nav-item.active {
+      color: #ff2d55;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Header -->
+  <header class="hero">
+    <div class="max-w-7xl mx-auto px-6 py-16 relative z-10">
+      <div class="flex items-start justify-between">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ff2d55] to-[#ff6b8a] flex items-center justify-center">
+              <i data-lucide="music" class="w-5 h-5 text-white"></i>
+            </div>
+            <span class="text-sm font-medium text-[#8e8e93]">WeChat Mini Program</span>
+          </div>
+          <h1 class="text-4xl font-bold text-white mb-3" style="letter-spacing: -0.02em;">
+            音乐听歌小程序
+          </h1>
+          <p class="text-base text-[#8e8e93] max-w-lg leading-relaxed">
+            轻量化音乐听歌微信小程序原型设计。包含 10 个核心页面，覆盖首页发现、搜索、播放、歌单管理、个人中心等完整用户流程。
+          </p>
+          <div class="flex items-center gap-3 mt-6">
+            <span class="badge bg-[#ff2d55]/15 text-[#ff2d55]">
+              <i data-lucide="layout-grid" class="w-3 h-3"></i> 11 Pages
+            </span>
+            <span class="badge bg-[#5856d6]/15 text-[#5856d6]">
+              <i data-lucide="smartphone" class="w-3 h-3"></i> iPhone 17 Pro
+            </span>
+            <span class="badge bg-[#30d158]/15 text-[#30d158]">
+              <i data-lucide="moon" class="w-3 h-3"></i> Dark Theme
+            </span>
+          </div>
+        </div>
+        <div class="hidden lg:block">
+          <div class="flex flex-col gap-2 text-right">
+            <span class="text-xs text-[#8e8e93]">Design System</span>
+            <div class="flex gap-2 justify-end">
+              <div class="w-6 h-6 rounded-full bg-[#ff2d55] border-2 border-[#0d0d0f]"></div>
+              <div class="w-6 h-6 rounded-full bg-[#0d0d0f] border border-[#38383a]"></div>
+              <div class="w-6 h-6 rounded-full bg-[#1c1c1e] border border-[#38383a]"></div>
+              <div class="w-6 h-6 rounded-full bg-[#f5f5f7]"></div>
+              <div class="w-6 h-6 rounded-full bg-[#8e8e93]"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Navigation -->
+  <nav class="sticky top-0 z-50 bg-[#0a0a0c]/90 backdrop-blur-xl border-b border-[#1c1c1e]">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex items-center gap-2 py-3 overflow-x-auto no-scrollbar" id="navList">
+        <div class="nav-item active" onclick="scrollToPage('overview')">总览</div>
+        <div class="nav-item" onclick="scrollToPage('home')">首页</div>
+        <div class="nav-item" onclick="scrollToPage('search')">搜索</div>
+        <div class="nav-item" onclick="scrollToPage('category')">发现</div>
+        <div class="nav-item" onclick="scrollToPage('playlist')">歌单详情</div>
+        <div class="nav-item" onclick="scrollToPage('player')">播放页</div>
+        <div class="nav-item" onclick="scrollToPage('mine')">个人中心</div>
+        <div class="nav-item" onclick="scrollToPage('login')">登录注册</div>
+        <div class="nav-item" onclick="scrollToPage('history')">历史记录</div>
+        <div class="nav-item" onclick="scrollToPage('favorites')">我的收藏</div>
+        <div class="nav-item" onclick="scrollToPage('playlists')">我的歌单</div>
+        <div class="nav-item" onclick="scrollToPage('vip')">VIP会员</div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-6 py-12">
+
+    <!-- Overview Section -->
+    <section id="overview" class="mb-20">
+      <div class="section-title">Sitemap / 页面结构</div>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 mb-12">
+        <a href="#home" class="sitemap-node" onclick="scrollToPage('home')">
+          <i data-lucide="home" class="w-4 h-4 text-[#ff2d55]"></i>
+          <span>首页</span>
+        </a>
+        <a href="#search" class="sitemap-node" onclick="scrollToPage('search')">
+          <i data-lucide="search" class="w-4 h-4 text-[#ff9500]"></i>
+          <span>搜索</span>
+        </a>
+        <a href="#category" class="sitemap-node" onclick="scrollToPage('category')">
+          <i data-lucide="compass" class="w-4 h-4 text-[#5856d6]"></i>
+          <span>发现</span>
+        </a>
+        <a href="#playlist" class="sitemap-node" onclick="scrollToPage('playlist')">
+          <i data-lucide="list-music" class="w-4 h-4 text-[#30d158]"></i>
+          <span>歌单详情</span>
+        </a>
+        <a href="#player" class="sitemap-node" onclick="scrollToPage('player')">
+          <i data-lucide="disc-3" class="w-4 h-4 text-[#ff2d55]"></i>
+          <span>播放页</span>
+        </a>
+        <a href="#mine" class="sitemap-node" onclick="scrollToPage('mine')">
+          <i data-lucide="user" class="w-4 h-4 text-[#0a84ff]"></i>
+          <span>个人中心</span>
+        </a>
+        <a href="#login" class="sitemap-node" onclick="scrollToPage('login')">
+          <i data-lucide="log-in" class="w-4 h-4 text-[#ff9500]"></i>
+          <span>登录注册</span>
+        </a>
+        <a href="#history" class="sitemap-node" onclick="scrollToPage('history')">
+          <i data-lucide="clock" class="w-4 h-4 text-[#8e8e93]"></i>
+          <span>历史记录</span>
+        </a>
+        <a href="#favorites" class="sitemap-node" onclick="scrollToPage('favorites')">
+          <i data-lucide="heart" class="w-4 h-4 text-[#ff2d55]"></i>
+          <span>我的收藏</span>
+        </a>
+        <a href="#playlists" class="sitemap-node" onclick="scrollToPage('playlists')">
+          <i data-lucide="library" class="w-4 h-4 text-[#5856d6]"></i>
+          <span>我的歌单</span>
+        </a>
+        <a href="#vip" class="sitemap-node" onclick="scrollToPage('vip')">
+          <i data-lucide="crown" class="w-4 h-4 text-[#c8943e]"></i>
+          <span>VIP会员</span>
+        </a>
+      </div>
+
+      <!-- User Flow Diagram -->
+      <div class="section-title">User Flow / 用户流程</div>
+      <div class="bg-[#1c1c1e] rounded-2xl border border-[#2c2c2e] p-6 overflow-x-auto">
+        <div class="flex items-center gap-4 min-w-[800px] justify-center">
+          <div class="flex flex-col items-center gap-2">
+            <div class="w-12 h-12 rounded-xl bg-[#ff9500]/15 flex items-center justify-center">
+              <i data-lucide="log-in" class="w-5 h-5 text-[#ff9500]"></i>
+            </div>
+            <span class="text-xs text-[#8e8e93]">登录注册</span>
+          </div>
+          <i data-lucide="arrow-right" class="w-4 h-4 text-[#38383a] flex-shrink-0"></i>
+          <div class="flex flex-col items-center gap-2">
+            <div class="w-12 h-12 rounded-xl bg-[#ff2d55]/15 flex items-center justify-center">
+              <i data-lucide="home" class="w-5 h-5 text-[#ff2d55]"></i>
+            </div>
+            <span class="text-xs text-[#8e8e93]">首页浏览</span>
+          </div>
+          <i data-lucide="arrow-right" class="w-4 h-4 text-[#38383a] flex-shrink-0"></i>
+          <div class="flex flex-col items-center gap-2">
+            <div class="w-12 h-12 rounded-xl bg-[#5856d6]/15 flex items-center justify-center">
+              <i data-lucide="search" class="w-5 h-5 text-[#5856d6]"></i>
+            </div>
+            <span class="text-xs text-[#8e8e93]">搜索/发现</span>
+          </div>
+          <i data-lucide="arrow-right" class="w-4 h-4 text-[#38383a] flex-shrink-0"></i>
+          <div class="flex flex-col items-center gap-2">
+            <div class="w-12 h-12 rounded-xl bg-[#30d158]/15 flex items-center justify-center">
+              <i data-lucide="play" class="w-5 h-5 text-[#30d158]"></i>
+            </div>
+            <span class="text-xs text-[#8e8e93]">播放歌曲</span>
+          </div>
+          <i data-lucide="arrow-right" class="w-4 h-4 text-[#38383a] flex-shrink-0"></i>
+          <div class="flex flex-col items-center gap-2">
+            <div class="w-12 h-12 rounded-xl bg-[#0a84ff]/15 flex items-center justify-center">
+              <i data-lucide="list-music" class="w-5 h-5 text-[#0a84ff]"></i>
+            </div>
+            <span class="text-xs text-[#8e8e93]">歌单管理</span>
+          </div>
+          <i data-lucide="arrow-right" class="w-4 h-4 text-[#38383a] flex-shrink-0"></i>
+          <div class="flex flex-col items-center gap-2">
+            <div class="w-12 h-12 rounded-xl bg-[#8e8e93]/15 flex items-center justify-center">
+              <i data-lucide="user" class="w-5 h-5 text-[#8e8e93]"></i>
+            </div>
+            <span class="text-xs text-[#8e8e93]">个人中心</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All Pages - Grid Layout -->
+    <section class="mb-12">
+      <div class="section-title">All Screens / 全部页面</div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-10 justify-items-center">
+
+        <!-- 1. Home -->
+        <div id="home" class="flex flex-col items-center gap-4">
+          <div class="page-card">
+            <iframe src="pages/home.html" loading="lazy"></iframe>
+          </div>
+          <div class="text-center">
+            <h3 class="text-sm font-semibold text-white">首页 Home</h3>
+            <p class="text-xs text-[#8e8e93] mt-1">搜索 / Banner轮播 / 分类 / 热门歌曲 / 新歌首发 / 推荐歌单</p>
+          </div>
+        </div>
+
+        <!-- 2. Search -->
+        <div id="search" class="flex flex-col items-center gap-4">
+          <div class="page-card">
+            <iframe src="pages/search.html" loading="lazy"></iframe>
+          </div>
+          <div class="text-center">
+            <h3 class="text-sm font-semibold text-white">搜索 Search</h3>
+            <p class="text-xs text-[#8e8e93] mt-1">搜索输入 / 历史记录 / 热门搜索 / 搜索结果</p>
+          </div>
+        </div>
+
+        <!-- 3. Category -->
+        <div id="category" class="flex flex-col items-center gap-4">
+          <div class="page-card">
+            <iframe src="pages/category.html" loading="lazy"></iframe>
+          </div>
+          <div class="text-center">
+            <h3 class="text-sm font-semibold text-white">发现 Discover</h3>
+            <p class="text-xs text-[#8e8e93] mt-1">分类标签 / 官方歌单 / 曲风分类入口</p>
+          </div>
+        </div>
+
+        <!-- 4. Playlist -->
+        <div id="playlist" class="flex flex-col items-center gap-4">
+          <div class="page-card">
+            <iframe src="pages/playlist.html" loading="lazy"></iframe>
+          </div>
+          <div class="text-center">
+            <h3 class="text-sm font-semibold text-white">歌单详情 Playlist</h3>
+            <p class="text-xs text-[#8e8e93] mt-1">歌单信息 / 收藏分享 / 10首歌曲列表</p>
+          </div>
+        </div>
+
+        <!-- 5. Player -->
+        <div id="player" class="flex flex-col items-center gap-4">
+          <div class="page-card">
+            <iframe src="pages/player.html" loading="lazy"></iframe>
+          </div>
+          <div class="text-center">
+            <h3 class="text-sm font-semibold text-white">播放页 Player</h3>
+            <p class="text-xs text-[#8e8e93] mt-1">沉浸式封面 / 播放控制 / 进度条 / 歌词同步</p>
+          </div>
+        </div>
+
+        <!-- 6. Mine -->
+        <div id="mine" class="flex flex-col items-center gap-4">
+          <div class="page-card">
+            <iframe src="pages/mine.html" loading="lazy"></iframe>
+          </div>
+          <div class="text-center">
+            <h3 class="text-sm font-semibold text-white">个人中心 Profile</h3>
+            <p class="text-xs text-[#8e8e93] mt-1">用户信息 / 数据统计 / 功能入口 / 最近播放</p>
+          </div>
+        </div>
+
+        <!-- 7. Login -->
+        <div id="login" class="flex flex-col items-center gap-4">
+          <div class="page-card">
+            <iframe src="pages/login.html" loading="lazy"></iframe>
+          </div>
+          <div class="text-center">
+            <h3 class="text-sm font-semibold text-white">登录注册 Login</h3>
+            <p class="text-xs text-[#8e8e93] mt-1">邮箱登录 / 用户注册 / Tab切换</p>
+          </div>
+        </div>
+
+        <!-- 8. History -->
+        <div id="history" class="flex flex-col items-center gap-4">
+          <div class="page-card">
+            <iframe src="pages/history.html" loading="lazy"></iframe>
+          </div>
+          <div class="text-center">
+            <h3 class="text-sm font-semibold text-white">历史记录 History</h3>
+            <p class="text-xs text-[#8e8e93] mt-1">日期分组 / 歌曲列表 / 删除操作</p>
+          </div>
+        </div>
+
+        <!-- 9. Favorites -->
+        <div id="favorites" class="flex flex-col items-center gap-4">
+          <div class="page-card">
+            <iframe src="pages/my-favorites.html" loading="lazy"></iframe>
+          </div>
+          <div class="text-center">
+            <h3 class="text-sm font-semibold text-white">我的收藏 Favorites</h3>
+            <p class="text-xs text-[#8e8e93] mt-1">收藏列表 / 排序筛选 / 8首歌曲</p>
+          </div>
+        </div>
+
+        <!-- 10. My Playlists -->
+        <div id="playlists" class="flex flex-col items-center gap-4">
+          <div class="page-card">
+            <iframe src="pages/my-playlists.html" loading="lazy"></iframe>
+          </div>
+          <div class="text-center">
+            <h3 class="text-sm font-semibold text-white">我的歌单 My Playlists</h3>
+            <p class="text-xs text-[#8e8e93] mt-1">歌单管理 / 新建编辑删除</p>
+          </div>
+        </div>
+
+        <!-- 11. VIP -->
+        <div id="vip" class="flex flex-col items-center gap-4">
+          <div class="page-card">
+            <iframe src="pages/vip.html" loading="lazy"></iframe>
+          </div>
+          <div class="text-center">
+            <h3 class="text-sm font-semibold text-white">VIP会员 VIP</h3>
+            <p class="text-xs text-[#8e8e93] mt-1">会员套餐 / 权益展示 / 专属歌单 / 支付流程</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Design Tokens Summary -->
+    <section class="mb-12">
+      <div class="section-title">Design Tokens / 设计变量</div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#1c1c1e] rounded-2xl border border-[#2c2c2e] p-6">
+          <h4 class="text-sm font-semibold text-white mb-4">Color Palette / 色彩</h4>
+          <div class="grid grid-cols-5 gap-3">
+            <div class="flex flex-col items-center gap-2">
+              <div class="w-10 h-10 rounded-xl bg-[#ff2d55]"></div>
+              <span class="text-[10px] text-[#8e8e93]">Accent</span>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <div class="w-10 h-10 rounded-xl bg-[#0d0d0f] border border-[#38383a]"></div>
+              <span class="text-[10px] text-[#8e8e93]">Background</span>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <div class="w-10 h-10 rounded-xl bg-[#1c1c1e] border border-[#38383a]"></div>
+              <span class="text-[10px] text-[#8e8e93]">Card</span>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <div class="w-10 h-10 rounded-xl bg-[#f5f5f7]"></div>
+              <span class="text-[10px] text-[#8e8e93]">Text Primary</span>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <div class="w-10 h-10 rounded-xl bg-[#8e8e93]"></div>
+              <span class="text-[10px] text-[#8e8e93]">Text Secondary</span>
+            </div>
+          </div>
+        </div>
+        <div class="bg-[#1c1c1e] rounded-2xl border border-[#2c2c2e] p-6">
+          <h4 class="text-sm font-semibold text-white mb-4">Typography / 字体</h4>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[#8e8e93] text-xs">Font Family</span>
+              <span class="text-xs text-white">SF Pro Display / PingFang SC</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-[#8e8e93] text-xs">Base Size</span>
+              <span class="text-xs text-white">14px</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-[#8e8e93] text-xs">Device</span>
+              <span class="text-xs text-white">iPhone 17 Pro (393px)</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-[#8e8e93] text-xs">Border Radius</span>
+              <span class="text-xs text-white">8/12/16/24px</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#1c1c1e] py-8">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <p class="text-xs text-[#8e8e93]">Music Mini App - High-Fidelity Prototype | Designed with Trae Design</p>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Smooth scroll to page section
+    function scrollToPage(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      // Update active nav
+      document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    // Intersection Observer for nav highlighting
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          document.querySelectorAll('.nav-item').forEach(item => {
+            item.classList.toggle('active', item.textContent.trim() === getPageName(id));
+          });
+        }
+      });
+    }, { threshold: 0.3 });
+
+    const pageIds = ['overview', 'home', 'search', 'category', 'playlist', 'player', 'mine', 'login', 'history', 'favorites', 'playlists', 'vip'];
+    pageIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    function getPageName(id) {
+      const map = {
+        'overview': '总览',
+        'home': '首页',
+        'search': '搜索',
+        'category': '发现',
+        'playlist': '歌单详情',
+        'player': '播放页',
+        'mine': '个人中心',
+        'login': '登录注册',
+        'history': '历史记录',
+        'favorites': '我的收藏',
+        'playlists': '我的歌单',
+        'vip': 'VIP会员'
+      };
+      return map[id] || '';
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+<view class="page-container">
+  <view class="page-bg"></view>
+  <view class="page-glow"></view>
+
+  <view class="page-header">
+    <view class="header-top">
+      <text class="header-title">发现</text>
+    </view>
+    <view class="search-bar" bindtap="goSearch">
+      <text class="search-icon">🔍</text>
+      <text class="search-placeholder">搜索歌曲、歌手、歌单</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="category-scroll">
+    <view class="tab-navigation">
+      <scroll-view scroll-x class="tab-scroll" enhanced show-scrollbar="{{false}}">
+        <view class="tab-items">
+          <view class="tab-item {{activeTab === '全部' ? 'active' : ''}}" bindtap="switchTab" data-tab="全部">全部</view>
+          <view class="tab-item {{activeTab === '流行' ? 'active' : ''}}" bindtap="switchTab" data-tab="流行">流行</view>
+          <view class="tab-item {{activeTab === '古风' ? 'active' : ''}}" bindtap="switchTab" data-tab="古风">古风</view>
+          <view class="tab-item {{activeTab === '轻音乐' ? 'active' : ''}}" bindtap="switchTab" data-tab="轻音乐">轻音乐</view>
+          <view class="tab-item {{activeTab === '治愈' ? 'active' : ''}}" bindtap="switchTab" data-tab="治愈">治愈</view>
+          <view class="tab-item {{activeTab === '民谣' ? 'active' : ''}}" bindtap="switchTab" data-tab="民谣">民谣</view>
+          <view class="tab-item {{activeTab === '电子' ? 'active' : ''}}" bindtap="switchTab" data-tab="电子">电子</view>
+          <view class="tab-item {{activeTab === '说唱' ? 'active' : ''}}" bindtap="switchTab" data-tab="说唱">说唱</view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="official-playlists-section">
+      <view class="section-header">
+        <text class="section-title">🎵 官方精选歌单</text>
+        <view class="section-more" bindtap="goCategory">更多 <text class="more-arrow">›</text></view>
+      </view>
+      <view class="playlists-grid">
+        <view class="playlist-card" wx:for="{{playlists}}" wx:key="id" bindtap="goPlaylistDetail" data-id="{{item.id}}">
+          <image class="playlist-cover" src="{{item.cover_url}}" mode="aspectFill" />
+          <view class="playlist-overlay"></view>
+          <view class="playlist-info">
+            <text class="playlist-name">{{item.name}}</text>
+            <text class="playlist-count">{{item.song_count || '128'}}首歌曲 · {{item.play_count || '1.2'}}万播放</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="genre-categories-section">
+      <view class="section-header">
+        <text class="section-title">🎨 曲风分类</text>
+        <view class="section-more" bindtap="goCategory">完整列表 <text class="more-arrow">›</text></view>
+      </view>
+      <view class="genre-grid">
+        <view class="genre-card pop" bindtap="goCategoryDetail" data-name="流行">
+          <view class="genre-icon-wrap">🎤</view>
+          <text class="genre-name">流行</text>
+          <text class="genre-count">2,386首</text>
+        </view>
+        <view class="genre-card gufeng" bindtap="goCategoryDetail" data-name="古风">
+          <view class="genre-icon-wrap">🎐</view>
+          <text class="genre-name">古风</text>
+          <text class="genre-count">1,528首</text>
+        </view>
+        <view class="genre-card qingyin" bindtap="goCategoryDetail" data-name="轻音乐">
+          <view class="genre-icon-wrap">🎹</view>
+          <text class="genre-name">轻音乐</text>
+          <text class="genre-count">986首</text>
+        </view>
+        <view class="genre-card zhiyu" bindtap="goCategoryDetail" data-name="治愈">
+          <view class="genre-icon-wrap">🌿</view>
+          <text class="genre-name">治愈</text>
+          <text class="genre-count">756首</text>
+        </view>
+        <view class="genre-card minyao" bindtap="goCategoryDetail" data-name="民谣">
+          <view class="genre-icon-wrap">🎸</view>
+          <text class="genre-name">民谣</text>
+          <text class="genre-count">632首</text>
+        </view>
+        <view class="genre-card dianz" bindtap="goCategoryDetail" data-name="电子">
+          <view class="genre-icon-wrap">⚡</view>
+          <text class="genre-name">电子</text>
+          <text class="genre-count">445首</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="bottom-padding"></view>
+  </scroll-view>
+  <mini-player />
+</view>

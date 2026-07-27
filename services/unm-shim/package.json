@@ -1,0 +1,9 @@
+{
+  "name": "unm-shim",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UnblockNeteaseMusic match() HTTP shim for Django backend",
+  "dependencies": {
+    "@unblockneteasemusic/server": "*"
+  }
+}

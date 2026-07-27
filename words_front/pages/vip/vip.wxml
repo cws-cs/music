@@ -1,0 +1,119 @@
+<view class="vip-container">
+  <view class="vip-header">
+    <view class="header-bg"></view>
+    <view class="header-content">
+      <view class="vip-icon">🎵</view>
+      <view class="vip-title">音乐VIP会员</view>
+      <view class="vip-subtitle">畅享高品质音乐体验</view>
+    </view>
+  </view>
+
+  <view class="vip-benefits">
+    <view class="benefits-title">VIP专属特权</view>
+    <view class="benefits-list">
+      <view class="benefit-item">
+        <view class="benefit-icon">🎧</view>
+        <view class="benefit-info">
+          <view class="benefit-name">无损音质</view>
+          <view class="benefit-desc">享受Hi-Res无损音乐</view>
+        </view>
+      </view>
+      <view class="benefit-item">
+        <view class="benefit-icon">⏭️</view>
+        <view class="benefit-info">
+          <view class="benefit-name">跳过广告</view>
+          <view class="benefit-desc">听歌无干扰</view>
+        </view>
+      </view>
+      <view class="benefit-item">
+        <view class="benefit-icon">📥</view>
+        <view class="benefit-info">
+          <view class="benefit-name">无限下载</view>
+          <view class="benefit-desc">海量歌曲随心下载</view>
+        </view>
+      </view>
+      <view class="benefit-item">
+        <view class="benefit-icon">🎤</view>
+        <view class="benefit-info">
+          <view class="benefit-name">K歌特权</view>
+          <view class="benefit-desc">享受KTV专属音效</view>
+        </view>
+      </view>
+      <view class="benefit-item">
+        <view class="benefit-icon">🎁</view>
+        <view class="benefit-info">
+          <view class="benefit-name">专属礼包</view>
+          <view class="benefit-desc">每月领取会员礼包</view>
+        </view>
+      </view>
+      <view class="benefit-item">
+        <view class="benefit-icon">👑</view>
+        <view class="benefit-info">
+          <view class="benefit-name">尊贵标识</view>
+          <view class="benefit-desc">VIP专属身份展示</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="vip-plans">
+    <view class="plans-title">选择套餐</view>
+    <view class="plans-list">
+      <view class="plan-item {{currentPlan === 0 ? 'active' : ''}}" bindtap="selectPlan" data-index="0">
+        <view class="plan-tag">推荐</view>
+        <view class="plan-price">
+          <text class="price-symbol">¥</text>
+          <text class="price-value">12</text>
+          <text class="price-unit">/月</text>
+        </view>
+        <view class="plan-name">月度会员</view>
+        <view class="plan-benefits">
+          <text>全量特权</text>
+        </view>
+      </view>
+      <view class="plan-item {{currentPlan === 1 ? 'active' : ''}}" bindtap="selectPlan" data-index="1">
+        <view class="plan-tag">超值</view>
+        <view class="plan-price">
+          <text class="price-symbol">¥</text>
+          <text class="price-value">68</text>
+          <text class="price-unit">/半年</text>
+        </view>
+        <view class="plan-name">半年会员</view>
+        <view class="plan-benefits">
+          <text>省¥24</text>
+        </view>
+      </view>
+      <view class="plan-item {{currentPlan === 2 ? 'active' : ''}}" bindtap="selectPlan" data-index="2">
+        <view class="plan-tag">特惠</view>
+        <view class="plan-price">
+          <text class="price-symbol">¥</text>
+          <text class="price-value">128</text>
+          <text class="price-unit">/年</text>
+        </view>
+        <view class="plan-name">年度会员</view>
+        <view class="plan-benefits">
+          <text>省¥116</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="vip-purchase">
+    <view class="purchase-btn" bindtap="purchaseVIP">
+      <text class="btn-text">立即开通</text>
+      <text class="btn-price">¥{{planPrices[currentPlan]}}</text>
+    </view>
+    <view class="purchase-agreement">
+      <text>开通即表示同意</text>
+      <text class="link">《会员服务协议》</text>
+      <text>和</text>
+      <text class="link">《隐私政策》</text>
+    </view>
+  </view>
+
+  <view class="vip-footer">
+    <view class="footer-link" bindtap="showRecord">查看开通记录</view>
+    <view class="footer-link" bindtap="showHelp">帮助中心</view>
+  </view>
+  <mini-player />
+</view>

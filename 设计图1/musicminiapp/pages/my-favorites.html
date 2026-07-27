@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>音乐 - 我的收藏</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; min-height: 100vh; overflow-x: hidden; }
+    body {
+      background: #0d0d0f;
+      color: #f5f5f7;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      max-width: 393px;
+      margin: 0 auto;
+      position: relative;
+      overflow-x: hidden;
+      padding-bottom: 64px;
+    }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    body { border-radius: 40px; overflow-y: auto; }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0d0d0f',
+            card: '#1c1c1e',
+            accent: '#ff2d55',
+            'text-primary': '#f5f5f7',
+            'text-secondary': '#8e8e93',
+            border: '#38383a',
+            muted: '#2c2c2e',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <div class="px-4 pt-4 pb-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <a href="mine.html" class="w-9 h-9 flex items-center justify-center">
+        <i data-lucide="arrow-left" class="w-5 h-5 text-text-primary"></i>
+      </a>
+      <h1 class="text-lg font-bold text-text-primary">我的收藏</h1>
+    </div>
+    <span class="text-xs text-text-secondary">共8首</span>
+  </div>
+
+  <!-- Sort/Filter -->
+  <div class="px-4 mb-3 flex items-center gap-3">
+    <button class="flex items-center gap-1 text-xs text-text-secondary bg-card px-3 py-1.5 rounded-full border border-border">
+      <i data-lucide="arrow-up-down" class="w-3 h-3"></i> 按收藏时间
+    </button>
+    <button class="flex items-center gap-1 text-xs text-text-secondary bg-card px-3 py-1.5 rounded-full border border-border">
+      <i data-lucide="filter" class="w-3 h-3"></i> 筛选
+    </button>
+  </div>
+
+  <!-- Song List -->
+  <div class="px-4">
+    <!-- Song 1 -->
+    <a href="player.html" class="flex items-center gap-3 py-3 border-b border-border/30 hover:bg-card/30 transition-colors rounded-lg px-1">
+      <span class="text-sm font-medium text-text-secondary w-6 text-center flex-shrink-0">1</span>
+      <div class="flex-1 min-w-0">
+        <p class="text-sm font-medium text-text-primary truncate">晴天</p>
+        <p class="text-xs text-text-secondary truncate">周杰伦 · 叶惠美</p>
+      </div>
+      <span class="text-xs text-text-secondary flex-shrink-0 mr-1 hidden sm:block">3天前</span>
+      <button class="flex-shrink-0"><i data-lucide="more-vertical" class="w-4 h-4 text-text-secondary"></i></button>
+    </a>
+    <!-- Song 2 -->
+    <a href="player.html" class="flex items-center gap-3 py-3 border-b border-border/30 hover:bg-card/30 transition-colors rounded-lg px-1">
+      <span class="text-sm font-medium text-text-secondary w-6 text-center flex-shrink-0">2</span>
+      <div class="flex-1 min-w-0">
+        <p class="text-sm font-medium text-text-primary truncate">光年之外</p>
+        <p class="text-xs text-text-secondary truncate">邓紫棋 · 光年之外</p>
+      </div>
+      <span class="text-xs text-text-secondary flex-shrink-0 mr-1 hidden sm:block">5天前</span>
+      <button class="flex-shrink-0"><i data-lucide="more-vertical" class="w-4 h-4 text-text-secondary"></i></button>
+    </a>
+    <!-- Song 3 -->
+    <a href="player.html" class="flex items-center gap-3 py-3 border-b border-border/30 hover:bg-card/30 transition-colors rounded-lg px-1">
+      <span class="text-sm font-medium text-text-secondary w-6 text-center flex-shrink-0">3</span>
+      <div class="flex-1 min-w-0">
+        <p class="text-sm font-medium text-text-primary truncate">浇愁</p>
+        <p class="text-xs text-text-secondary truncate">林俊杰 · 幸存者</p>
+      </div>
+      <span class="text-xs text-text-secondary flex-shrink-0 mr-1 hidden sm:block">1周前</span>
+      <button class="flex-shrink-0"><i data-lucide="more-vertical" class="w-4 h-4 text-text-secondary"></i></button>
+    </a>
+    <!-- Song 4 -->
+    <a href="player.html" class="flex items-center gap-3 py-3 border-b border-border/30 hover:bg-card/30 transition-colors rounded-lg px-1">
+      <span class="text-sm font-medium text-text-secondary w-6 text-center flex-shrink-0">4</span>
+      <div class="flex-1 min-w-0">
+        <p class="text-sm font-medium text-text-primary truncate">七里香</p>
+        <p class="text-xs text-text-secondary truncate">周杰伦 · 七里香</p>
+      </div>
+      <span class="text-xs text-text-secondary flex-shrink-0 mr-1 hidden sm:block">1周前</span>
+      <button class="flex-shrink-0"><i data-lucide="more-vertical" class="w-4 h-4 text-text-secondary"></i></button>
+    </a>
+    <!-- Song 5 -->
+    <a href="player.html" class="flex items-center gap-3 py-3 border-b border-border/30 hover:bg-card/30 transition-colors rounded-lg px-1">
+      <span class="text-sm font-medium text-text-secondary w-6 text-center flex-shrink-0">5</span>
+      <div class="flex-1 min-w-0">
+        <p class="text-sm font-medium text-text-primary truncate">消愁</p>
+        <p class="text-xs text-text-secondary truncate">毛不易 · 平凡的一天</p>
+      </div>
+      <span class="text-xs text-text-secondary flex-shrink-0 mr-1 hidden sm:block">2周前</span>
+      <button class="flex-shrink-0"><i data-lucide="more-vertical" class="w-4 h-4 text-text-secondary"></i></button>
+    </a>
+    <!-- Song 6 -->
+    <a href="player.html" class="flex items-center gap-3 py-3 border-b border-border/30 hover:bg-card/30 transition-colors rounded-lg px-1">
+      <span class="text-sm font-medium text-text-secondary w-6 text-center flex-shrink-0">6</span>
+      <div class="flex-1 min-w-0">
+        <p class="text-sm font-medium text-text-primary truncate">天外来物</p>
+        <p class="text-xs text-text-secondary truncate">薛之谦 · 天外来物</p>
+      </div>
+      <span class="text-xs text-text-secondary flex-shrink-0 mr-1 hidden sm:block">2周前</span>
+      <button class="flex-shrink-0"><i data-lucide="more-vertical" class="w-4 h-4 text-text-secondary"></i></button>
+    </a>
+    <!-- Song 7 -->
+    <a href="player.html" class="flex items-center gap-3 py-3 border-b border-border/30 hover:bg-card/30 transition-colors rounded-lg px-1">
+      <span class="text-sm font-medium text-text-secondary w-6 text-center flex-shrink-0">7</span>
+      <div class="flex-1 min-w-0">
+        <p class="text-sm font-medium text-text-primary truncate">遇见</p>
+        <p class="text-xs text-text-secondary truncate">孙燕姿 · The Moment</p>
+      </div>
+      <span class="text-xs text-text-secondary flex-shrink-0 mr-1 hidden sm:block">3周前</span>
+      <button class="flex-shrink-0"><i data-lucide="more-vertical" class="w-4 h-4 text-text-secondary"></i></button>
+    </a>
+    <!-- Song 8 -->
+    <a href="player.html" class="flex items-center gap-3 py-3 hover:bg-card/30 transition-colors rounded-lg px-1">
+      <span class="text-sm font-medium text-text-secondary w-6 text-center flex-shrink-0">8</span>
+      <div class="flex-1 min-w-0">
+        <p class="text-sm font-medium text-text-primary truncate">稻香</p>
+        <p class="text-xs text-text-secondary truncate">周杰伦 · 魔杰座</p>
+      </div>
+      <span class="text-xs text-text-secondary flex-shrink-0 mr-1 hidden sm:block">1月前</span>
+      <button class="flex-shrink-0"><i data-lucide="more-vertical" class="w-4 h-4 text-text-secondary"></i></button>
+    </a>
+  </div>
+
+  <!-- Global Player Bar -->
+  <div class="fixed left-1/2 -translate-x-1/2 w-full max-w-[393px] bg-card/95 backdrop-blur-xl z-40" style="bottom: 8px;">
+    <div class="flex items-center gap-3 px-4 py-2">
+      <a href="player.html"><img src="https://picsum.photos/seed/song-qingtian/96/96" class="w-10 h-10 rounded-lg object-cover flex-shrink-0" alt="cover" /></a>
+      <a href="player.html" class="flex-1 min-w-0">
+        <p class="text-sm font-medium text-text-primary truncate">晴天</p>
+        <p class="text-xs text-text-secondary truncate">周杰伦</p>
+      </a>
+      <div class="flex items-center gap-3 flex-shrink-0">
+        <button class="w-8 h-8 rounded-full bg-accent flex items-center justify-center">
+          <i data-lucide="play" class="w-4 h-4 text-white fill-white"></i>
+        </button>
+        <button>
+          <i data-lucide="skip-forward" class="w-5 h-5 text-text-secondary"></i>
+        </button>
+      </div>
+    </div>
+    <div class="h-0.5 bg-muted">
+      <div class="h-full bg-accent rounded-full" style="width: 35%;"></div>
+    </div>
+  </div>
+
+  <script>lucide.createIcons();</script>
+</body>
+</html>

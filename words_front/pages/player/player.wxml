@@ -1,0 +1,131 @@
+<view class="player-container">
+  <view class="player-bg" wx:if="{{currentSong}}" style="background-image: url('{{currentSong.cover_url}}')"></view>
+  <view class="player-overlay"></view>
+
+  <view class="player-header">
+    <view class="back-btn" bindtap="goBack">
+      <text>‹</text>
+    </view>
+    <view class="more-btn" bindtap="showMore">
+      <text>⋯</text>
+    </view>
+  </view>
+
+  <view class="player-body">
+    <view class="disc-area">
+      <view class="song-info">
+        <text class="song-title">{{currentSong ? currentSong.title : ''}}</text>
+        <text class="song-artist">{{currentSong ? currentSong.artist_name : ''}}</text>
+      </view>
+      <view class="disc">
+        <view class="disc-cover {{isPlaying ? 'playing' : ''}}" wx:if="{{currentSong}}" style="background-image: url('{{currentSong.cover_url}}')"></view>
+        <view class="disc-ring"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="lyrics-area">
+    <scroll-view scroll-y class="lyrics-scroll" scroll-with-animation scroll-into-view="{{currentLyricId}}">
+      <view class="lyrics-list">
+        <view wx:for="{{lyrics}}" wx:key="index" 
+              id="lyric-{{index}}"
+              class="lyric-item {{currentIndex === index ? 'active' : ''}}">
+          <text>{{item.text}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="controls-area">
+    <view class="progress-bar-wrap">
+      <text class="time-left">{{formatTime(currentTime)}}</text>
+      <view class="progress-bar" bindtouchstart="onTouchStart" bindtouchmove="onTouchMove" bindtouchend="onTouchEnd">
+        <view class="progress-track"></view>
+        <view class="progress-fill" style="width: {{progressPercent}}%"></view>
+        <view class="progress-thumb" style="left: {{progressPercent}}%"></view>
+      </view>
+      <text class="time-right">{{formatTime(duration)}}</text>
+    </view>
+
+    <view class="control-buttons">
+      <view class="btn-prev" bindtap="prevSong">
+        <text>⏮</text>
+      </view>
+      <view class="btn-play" bindtap="togglePlay">
+        <text>{{isPlaying ? '⏸' : '▶'}}</text>
+      </view>
+      <view class="btn-next" bindtap="nextSong">
+        <text>⏭</text>
+      </view>
+    </view>
+
+    <view class="bottom-buttons">
+      <view class="bottom-btn" bindtap="toggleMode">
+        <text>{{mode === 'loop' ? '🔁' : mode === 'single' ? '🔂' : '🔀'}}</text>
+      </view>
+      <view class="bottom-btn" bindtap="toggleFavorite">
+        <text class="fav-icon {{isFavorite ? 'favorited' : ''}}">{{isFavorite ? '❤️' : '🤍'}}</text>
+      </view>
+      <view class="bottom-btn">
+        <text>1 评论</text>
+      </view>
+      <view class="bottom-btn" bindtap="showPlaylist">
+        <text>☰</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 播放列表面板 -->
+  <view class="playlist-mask" wx:if="{{showPlaylistPanel}}" bindtap="closePlaylist"></view>
+  <view class="playlist-panel {{showPlaylistPanel ? 'show' : ''}}" catchtap="">
+    <view class="panel-header">
+      <text class="panel-title">播放队列</text>
+      <view class="panel-clear-btn" wx:if="{{nextQueue.length > 0}}" bindtap="clearQueue">
+        <text>清空</text>
+      </view>
+    </view>
+
+    <scroll-view scroll-y class="panel-scroll">
+      <!-- 下一首播放队列 -->
+      <view class="queue-section" wx:if="{{nextQueue.length > 0}}">
+        <view class="queue-section-title">
+          <text>下一首播放</text>
+          <text class="queue-count">{{nextQueue.length}}首</text>
+        </view>
+        <view class="queue-item" wx:for="{{nextQueue}}" wx:key="index">
+          <image class="queue-cover" src="{{item.cover_url}}" mode="aspectFill" />
+          <view class="queue-info" bindtap="playFromQueue" data-index="{{index}}">
+            <text class="queue-title">{{item.title}}</text>
+            <text class="queue-artist">{{item.artist_name}}</text>
+          </view>
+          <view class="queue-remove" catchtap="removeFromQueue" data-index="{{index}}">
+            <text>✕</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 当前播放列表 -->
+      <view class="queue-section">
+        <view class="queue-section-title">
+          <text>播放列表</text>
+          <text class="queue-count">{{playListSongs.length}}首</text>
+        </view>
+        <view class="playlist-item {{index === playListIndex ? 'playing' : ''}}" wx:for="{{playListSongs}}" wx:key="id" bindtap="playFromPlaylist" data-index="{{index}}">
+          <image class="playlist-cover" src="{{item.cover_url}}" mode="aspectFill" />
+          <view class="playlist-info">
+            <text class="playlist-title">{{item.title}}</text>
+            <text class="playlist-artist">{{item.artist_name}}</text>
+          </view>
+          <text class="playing-icon" wx:if="{{index === playListIndex}}">♪</text>
+        </view>
+      </view>
+
+      <view class="panel-bottom-space"></view>
+    </scroll-view>
+    <view class="panel-close" bindtap="closePlaylist">
+      <text>关闭</text>
+    </view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

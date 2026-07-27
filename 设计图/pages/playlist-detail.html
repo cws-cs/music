@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>歌单详情 - 音乐小程序</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ===== 歌单详情页专属样式 ===== */
+    .detail-content {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      position: relative;
+    }
+
+    .detail-content::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* 头部信息区 */
+    .detail-header {
+      position: relative;
+      padding: 0 0 24px;
+      overflow: hidden;
+    }
+
+    .header-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .header-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(40px) brightness(0.5);
+      transform: scale(1.3);
+    }
+
+    .header-bg::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(180deg, rgba(10, 14, 26, 0.4) 0%, rgba(10, 14, 26, 0.85) 80%, var(--bg-primary) 100%);
+    }
+
+    .header-inner {
+      position: relative;
+      z-index: 1;
+      padding: 0 20px;
+    }
+
+    .detail-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0 20px;
+    }
+
+    .detail-top-bar .title-text {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .top-action {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      cursor: pointer;
+      font-size: 15px;
+      transition: all 0.3s;
+    }
+
+    .top-action:hover {
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    /* 歌单信息 */
+    .playlist-info {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .pl-cover-large {
+      width: 120px;
+      height: 120px;
+      border-radius: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+
+    .pl-cover-large img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pl-meta {
+      flex: 1;
+      padding-top: 4px;
+      overflow: hidden;
+    }
+
+    .pl-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+      margin-bottom: 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .pl-creator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .creator-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--gradient-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 11px;
+    }
+
+    .creator-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .creator-name {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .pl-desc-text {
+      font-size: 12px;
+      color: var(--text-light);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .pl-counts {
+      display: flex;
+      gap: 16px;
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--text-light);
+    }
+
+    .pl-counts span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* 操作栏 */
+    .action-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 20px 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .play-all-btn {
+      flex: 1;
+      height: 48px;
+      border-radius: 24px;
+      background: var(--gradient-primary);
+      color: #fff;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow-glow);
+      transition: all 0.3s;
+    }
+
+    .play-all-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .play-all-btn .count {
+      font-size: 13px;
+      opacity: 0.85;
+      font-weight: 400;
+    }
+
+    .action-icon-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 17px;
+      transition: all 0.3s;
+      flex-shrink: 0;
+    }
+
+    .action-icon-btn:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-primary);
+    }
+
+    .action-icon-btn.fav.liked {
+      color: var(--accent-color);
+      border-color: rgba(236, 72, 153, 0.4);
+      background: rgba(236, 72, 153, 0.1);
+    }
+
+    /* 歌曲列表 */
+    .song-list-section {
+      padding: 0 0 40px;
+    }
+
+    .list-header {
+      display: flex;
+      align-items: center;
+      padding: 4px 20px 12px;
+      gap: 12px;
+    }
+
+    .list-header .lh-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .list-header .lh-count {
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    .detail-song-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .detail-song-item:hover {
+      background: var(--bg-card);
+    }
+
+    .song-index {
+      width: 24px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-light);
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .detail-song-item.top .song-index {
+      color: var(--accent-color);
+      font-weight: 700;
+    }
+
+    .detail-song-item .song-cover {
+      width: 44px;
+      height: 44px;
+    }
+
+    .detail-song-item .song-name {
+      font-size: 14px;
+    }
+
+    .detail-song-item .song-artist {
+      font-size: 11px;
+    }
+
+    .more-btn {
+      color: var(--text-light);
+      font-size: 16px;
+      padding: 8px;
+      cursor: pointer;
+      transition: color 0.3s;
+      flex-shrink: 0;
+    }
+
+    .more-btn:hover {
+      color: var(--text-secondary);
+    }
+
+    /* 播放动画图标 */
+    .playing-icon {
+      display: none;
+      align-items: flex-end;
+      gap: 2px;
+      height: 16px;
+      margin-right: 4px;
+    }
+
+    .playing-icon span {
+      width: 3px;
+      background: var(--primary-light);
+      border-radius: 2px;
+      animation: equalizer 1s ease-in-out infinite;
+    }
+
+    .playing-icon span:nth-child(1) { height: 60%; animation-delay: 0s; }
+    .playing-icon span:nth-child(2) { height: 100%; animation-delay: 0.2s; }
+    .playing-icon span:nth-child(3) { height: 40%; animation-delay: 0.4s; }
+
+    @keyframes equalizer {
+      0%, 100% { transform: scaleY(0.4); }
+      50% { transform: scaleY(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="detail-content">
+      <!-- 头部信息区 -->
+      <div class="detail-header">
+        <div class="header-bg">
+          <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20ancient%20style%20elegant%20ink%20painting%20mountain%20purple&image_size=square" alt="">
+        </div>
+        <div class="header-inner">
+          <!-- 顶部操作栏 -->
+          <div class="detail-top-bar">
+            <div class="top-action" onclick="navigateTo('playlist.html')">
+              <i class="fa-solid fa-chevron-left"></i>
+            </div>
+            <div class="title-text">歌单</div>
+            <div class="top-action" onclick="showToast('更多操作')">
+              <i class="fa-solid fa-ellipsis"></i>
+            </div>
+          </div>
+
+          <!-- 歌单信息 -->
+          <div class="playlist-info">
+            <div class="pl-cover-large">
+              <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20ancient%20style%20elegant%20ink%20painting%20mountain%20purple&image_size=square" alt="">
+            </div>
+            <div class="pl-meta">
+              <div class="pl-title">古风韵味</div>
+              <div class="pl-creator">
+                <div class="creator-avatar">
+                  <i class="fa-solid fa-user"></i>
+                </div>
+                <span class="creator-name">音乐编辑部</span>
+              </div>
+              <div class="pl-desc-text">穿越千年的国风雅韵，品味东方美学。精选古风佳作，让你沉浸在诗意般的旋律中。</div>
+              <div class="pl-counts">
+                <span><i class="fa-solid fa-play"></i> 856.3万</span>
+                <span><i class="fa-solid fa-heart"></i> 8.3万</span>
+                <span><i class="fa-solid fa-comment"></i> 3264</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 操作栏 -->
+      <div class="action-bar">
+        <button class="play-all-btn" onclick="playAll()">
+          <i class="fa-solid fa-play"></i>
+          <span>播放全部</span>
+          <span class="count">(8首)</span>
+        </button>
+        <div class="action-icon-btn fav" id="favBtn" onclick="toggleFav()">
+          <i class="fa-regular fa-heart"></i>
+        </div>
+        <div class="action-icon-btn" onclick="showToast('分享歌单')">
+          <i class="fa-solid fa-share-nodes"></i>
+        </div>
+      </div>
+
+      <!-- 歌曲列表 -->
+      <div class="song-list-section">
+        <div class="list-header">
+          <span class="lh-title">歌曲列表</span>
+          <span class="lh-count">共8首</span>
+        </div>
+        <div id="songList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function navigateTo(url) { window.location.href = url; }
+    function showToast(msg) {
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = msg;
+      document.body.appendChild(toast);
+      setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 2000);
+    }
+
+    const imgBase = 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=';
+    const imgSuffix = '&image_size=square';
+    function coverUrl(prompt) {
+      return imgBase + prompt + imgSuffix;
+    }
+
+    // 歌曲数据
+    const songs = [
+      { name: '无人的岛', artist: '邱小蓝', cover: 'lonely%20island%20ocean%20blue%20misty%20moody' },
+      { name: '青花瓷', artist: '周杰伦', cover: 'blue%20and%20white%20porcelain%20chinese%20elegant' },
+      { name: '暮色回响', artist: '张韶涵', cover: 'twilight%20sunset%20purple%20sky%20mountains' },
+      { name: '一程山路', artist: '毛不易', cover: 'mountain%20road%20misty%20green%20forest%20path' },
+      { name: '萤火虫之夜', artist: '自然之声', cover: 'firefly%20night%20forest%20glow%20magical' },
+      { name: '星河万里', artist: '逃跑计划', cover: 'galaxy%20starry%20sky%20milky%20way%20purple' },
+      { name: '起风了', artist: '买辣椒也用券', cover: 'wind%20blowing%20green%20field%20sky%20clouds' },
+      { name: '漠河舞厅', artist: '柳爽', cover: 'vintage%20dance%20hall%20neon%20retro%20night' }
+    ];
+
+    let currentPlaying = -1;
+    let isLiked = false;
+
+    function renderSongs() {
+      const wrap = document.getElementById('songList');
+      wrap.innerHTML = songs.map((s, i) => `
+        <div class="detail-song-item ${i < 3 ? 'top' : ''}" onclick="playSong(${i})">
+          <div class="song-index">${String(i + 1).padStart(2, '0')}</div>
+          <div class="song-cover"><img src="${coverUrl(s.cover)}" alt=""></div>
+          <div class="song-info">
+            <div class="song-name">${s.name}</div>
+            <div class="song-artist">${s.artist}</div>
+          </div>
+          <div class="more-btn" onclick="event.stopPropagation();showToast('${s.name} · 更多操作')">
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function playSong(idx) {
+      currentPlaying = idx;
+      navigateTo('player.html');
+    }
+
+    function playAll() {
+      showToast('开始播放全部歌曲');
+      setTimeout(() => navigateTo('player.html'), 600);
+    }
+
+    function toggleFav() {
+      isLiked = !isLiked;
+      const btn = document.getElementById('favBtn');
+      const icon = btn.querySelector('i');
+      if (isLiked) {
+        btn.classList.add('liked');
+        icon.className = 'fa-solid fa-heart';
+        showToast('已收藏"古风韵味"');
+      } else {
+        btn.classList.remove('liked');
+        icon.className = 'fa-regular fa-heart';
+        showToast('已取消收藏');
+      }
+    }
+
+    renderSongs();
+  </script>
+</body>
+</html>

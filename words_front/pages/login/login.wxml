@@ -1,0 +1,65 @@
+<view class="login-container">
+  <view class="login-bg"></view>
+  <view class="login-glow"></view>
+  
+  <view class="login-content">
+    <view class="login-header">
+      <text class="login-title">音乐时光</text>
+      <text class="login-subtitle">开启你的音乐之旅</text>
+    </view>
+
+    <view class="login-form">
+      <view class="form-input">
+        <text class="input-icon">👤</text>
+        <input class="input-field" placeholder="用户名" value="{{username}}" bindinput="onUsernameInput" placeholder-class="input-placeholder" />
+      </view>
+      
+      <view class="form-input">
+        <text class="input-icon">🔑</text>
+        <input class="input-field" placeholder="密码" value="{{password}}" bindinput="onPasswordInput" password placeholder-class="input-placeholder" />
+      </view>
+
+      <view class="form-input" wx:if="{{isRegister}}">
+        <text class="input-icon">📧</text>
+        <input class="input-field" placeholder="邮箱" value="{{email}}" bindinput="onEmailInput" placeholder-class="input-placeholder" />
+      </view>
+
+      <view class="form-input" wx:if="{{isRegister}}">
+        <text class="input-icon">📱</text>
+        <input class="input-field" placeholder="手机号" value="{{phone}}" bindinput="onPhoneInput" placeholder-class="input-placeholder" />
+      </view>
+
+      <view class="form-options">
+        <view class="checkbox" bindtap="toggleAgree">
+          <view class="checkbox-box {{isAgree ? 'checked' : ''}}">
+            <text wx:if="{{isAgree}}">✓</text>
+          </view>
+          <text class="checkbox-text">同意服务条款</text>
+        </view>
+      </view>
+
+      <button class="login-btn" bindtap="handleSubmit" loading="{{loading}}">
+        {{isRegister ? '注册' : '登录'}}
+      </button>
+
+      <view class="form-switch" bindtap="toggleMode">
+        {{isRegister ? '已有账号？去登录' : '还没有账号？立即注册'}}
+      </view>
+    </view>
+
+    <view class="login-footer">
+      <text class="footer-text">其他登录方式</text>
+      <view class="social-login">
+        <view class="social-btn">
+          <text>📱</text>
+        </view>
+        <view class="social-btn">
+          <text>💬</text>
+        </view>
+        <view class="social-btn">
+          <text>🌐</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,9 @@
+<view class="song-item" bindtap="handleTap">
+  <text class="song-index">{{index + 1}}</text>
+  <image class="song-cover" src="{{song.cover_url}}" mode="aspectFill" />
+  <view class="song-info">
+    <text class="song-title">{{song.title}}</text>
+    <text class="song-artist">{{song.artist_name}}</text>
+  </view>
+  <text class="song-duration">{{song.duration}}</text>
+</view>

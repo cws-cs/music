@@ -1,0 +1,9 @@
+<view class="disc-container">
+  <view class="disc-wrapper" style="animation-play-state: {{isPlaying ? 'running' : 'paused'}};">
+    <view class="disc">
+      <image class="disc-cover" src="{{song.cover_url}}" mode="aspectFill" />
+      <view class="disc-center"></view>
+    </view>
+    <view class="disc-shadow"></view>
+  </view>
+</view>

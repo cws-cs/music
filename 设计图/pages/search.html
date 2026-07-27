@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>搜索 - 音乐小程序</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ===== 搜索页专属样式 ===== */
+    .search-header {
+      padding: 16px 20px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      background: var(--bg-primary);
+    }
+
+    .search-bar-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 0 14px;
+      height: 40px;
+      transition: all 0.3s;
+    }
+
+    .search-bar-wrap.focus {
+      border-color: var(--primary-color);
+      background: rgba(99, 102, 241, 0.08);
+    }
+
+    .search-bar-wrap .fa-magnifying-glass {
+      color: var(--text-light);
+      font-size: 14px;
+      margin-right: 8px;
+    }
+
+    .search-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-size: 14px;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-light);
+    }
+
+    .clear-btn {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--text-light);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--bg-primary);
+      font-size: 10px;
+    }
+
+    .clear-btn.show {
+      display: flex;
+    }
+
+    .search-btn {
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 4px 4px;
+      transition: color 0.3s;
+      flex-shrink: 0;
+    }
+
+    .search-btn:active {
+      color: var(--primary-color);
+    }
+
+    /* 状态视图 */
+    .state-view {
+      display: none;
+    }
+
+    .state-view.active {
+      display: block;
+    }
+
+    /* 热门搜索 */
+    .hot-section, .history-section {
+      padding: 20px;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .section-label .label-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    .label-icon.fire {
+      background: rgba(236, 72, 153, 0.18);
+      color: var(--accent-color);
+    }
+
+    .label-icon.clock {
+      background: rgba(99, 102, 241, 0.18);
+      color: var(--primary-light);
+    }
+
+    .section-label .label-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .clear-history {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 12px;
+      transition: all 0.3s;
+    }
+
+    .clear-history:hover {
+      color: var(--accent-color);
+    }
+
+    .hot-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hot-tag {
+      padding: 8px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hot-tag:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-primary);
+      border-color: var(--primary-color);
+      transform: translateY(-1px);
+    }
+
+    .hot-tag .rank {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-light);
+    }
+
+    .hot-tag.top .rank {
+      color: var(--accent-color);
+    }
+
+    .hot-tag.top2 .rank {
+      color: var(--accent-warm);
+    }
+
+    .hot-tag.top3 .rank {
+      color: var(--primary-light);
+    }
+
+    /* 历史列表 */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 4px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border-color);
+      transition: all 0.3s;
+    }
+
+    .history-item:last-child {
+      border-bottom: none;
+    }
+
+    .history-item:hover {
+      padding-left: 8px;
+    }
+
+    .history-item .h-clock {
+      color: var(--text-light);
+      font-size: 13px;
+    }
+
+    .history-item .h-text {
+      flex: 1;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .history-item .h-delete {
+      color: var(--text-light);
+      font-size: 14px;
+      padding: 6px;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .history-item .h-delete:hover {
+      color: var(--accent-color);
+    }
+
+    /* 联想建议 */
+    .suggest-list {
+      padding: 8px 0;
+    }
+
+    .suggest-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 20px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .suggest-item:hover {
+      background: var(--bg-card);
+    }
+
+    .suggest-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .suggest-icon.song {
+      background: rgba(99, 102, 241, 0.18);
+      color: var(--primary-light);
+    }
+
+    .suggest-icon.artist {
+      background: rgba(236, 72, 153, 0.18);
+      color: var(--accent-color);
+    }
+
+    .suggest-icon.playlist {
+      background: rgba(245, 158, 11, 0.18);
+      color: var(--accent-warm);
+    }
+
+    .suggest-info {
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .suggest-name {
+      font-size: 14px;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .suggest-name .match {
+      color: var(--primary-light);
+      font-weight: 600;
+    }
+
+    .suggest-type {
+      font-size: 11px;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+
+    /* 结果Tab */
+    .result-tabs {
+      display: flex;
+      gap: 24px;
+      padding: 0 20px;
+      border-bottom: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    .result-tab {
+      padding: 12px 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .result-tab.active {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .result-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--gradient-primary);
+    }
+
+    .result-list {
+      padding-top: 4px;
+    }
+
+    .result-play {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(99, 102, 241, 0.15);
+      color: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.3s;
+      flex-shrink: 0;
+    }
+
+    .result-play:hover {
+      background: var(--primary-color);
+      color: #fff;
+    }
+
+    .result-count {
+      padding: 12px 20px 4px;
+      font-size: 12px;
+      color: var(--text-light);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 顶部搜索栏 -->
+    <div class="search-header">
+      <div class="back-btn" onclick="navigateTo('home.html')">
+        <i class="fa-solid fa-chevron-left"></i>
+      </div>
+      <div class="search-bar-wrap" id="searchBar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" class="search-input" id="searchInput" placeholder="搜索歌曲、歌手、歌单" autocomplete="off">
+        <div class="clear-btn" id="clearBtn" onclick="clearSearch()">
+          <i class="fa-solid fa-xmark"></i>
+        </div>
+      </div>
+      <div class="search-btn" onclick="doSearch()">搜索</div>
+    </div>
+
+    <div class="page-content">
+      <!-- 默认状态 -->
+      <div class="state-view active" id="defaultView">
+        <!-- 热门搜索 -->
+        <div class="hot-section">
+          <div class="section-label">
+            <div class="label-icon fire"><i class="fa-solid fa-fire"></i></div>
+            <span class="label-text">热门搜索</span>
+          </div>
+          <div class="hot-tags" id="hotTags"></div>
+        </div>
+
+        <!-- 搜索历史 -->
+        <div class="history-section">
+          <div class="section-label">
+            <div class="label-icon clock"><i class="fa-solid fa-clock-rotate-left"></i></div>
+            <span class="label-text">搜索历史</span>
+            <div class="clear-history" onclick="clearAllHistory()">
+              <i class="fa-solid fa-trash-can"></i>
+              <span>清空</span>
+            </div>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </div>
+      </div>
+
+      <!-- 联想建议状态 -->
+      <div class="state-view" id="suggestView">
+        <div class="suggest-list" id="suggestList"></div>
+      </div>
+
+      <!-- 搜索结果状态 -->
+      <div class="state-view" id="resultView">
+        <div class="result-tabs">
+          <div class="result-tab active" onclick="switchResultTab(this, 'song')">单曲</div>
+          <div class="result-tab" onclick="switchResultTab(this, 'artist')">歌手</div>
+          <div class="result-tab" onclick="switchResultTab(this, 'playlist')">歌单</div>
+        </div>
+        <div class="result-count" id="resultCount"></div>
+        <div class="result-list" id="resultList"></div>
+      </div>
+    </div>
+
+    <!-- 底部导航 -->
+    <div class="nav-tabs">
+      <div class="nav-item" onclick="navigateTo('home.html')">
+        <i class="fa-solid fa-house"></i><span>首页</span>
+      </div>
+      <div class="nav-item active" onclick="navigateTo('search.html')">
+        <i class="fa-solid fa-magnifying-glass"></i><span>搜索</span>
+      </div>
+      <div class="nav-play" onclick="navigateTo('player.html')">
+        <div class="play-disc">
+          <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=music%20album%20cover%20abstract%20neon%20purple%20wave&image_size=square">
+        </div>
+      </div>
+      <div class="nav-item" onclick="navigateTo('playlist.html')">
+        <i class="fa-solid fa-list-ul"></i><span>歌单</span>
+      </div>
+      <div class="nav-item" onclick="navigateTo('profile.html')">
+        <i class="fa-solid fa-user"></i><span>我的</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function navigateTo(url) { window.location.href = url; }
+    function showToast(msg) {
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = msg;
+      document.body.appendChild(toast);
+      setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 2000);
+    }
+
+    // 数据
+    const hotKeywords = [
+      '无人的岛', '青花瓷', '暮色回响', '一程山路',
+      '周杰伦', '治愈系', '古风音乐', '轻音乐'
+    ];
+
+    let historyKeywords = ['无人的岛', '青花瓷', '治愈音乐', '林晓晨'];
+
+    // 联想数据
+    const suggestData = [
+      { type: 'song', name: '无人的岛', sub: '邱小蓝', icon: 'music' },
+      { type: 'song', name: '青花瓷', sub: '周杰伦 · 我很忙', icon: 'music' },
+      { type: 'artist', name: '周杰伦', sub: '歌手 · 粉丝 2850万', icon: 'user' },
+      { type: 'song', name: '暮色回响', sub: '张韶涵', icon: 'music' },
+      { type: 'playlist', name: '青花瓷·古风精选集', sub: '歌单 · 35首', icon: 'list' },
+      { type: 'song', name: '一程山路', sub: '毛不易', icon: 'music' },
+      { type: 'artist', name: '邱小蓝', sub: '歌手 · 粉丝 320万', icon: 'user' },
+      { type: 'playlist', name: '治愈系轻音乐合集', sub: '歌单 · 42首', icon: 'list' }
+    ];
+
+    // 搜索结果数据
+    const resultSongs = [
+      { name: '无人的岛', artist: '邱小蓝', cover: 'lonely%20island%20ocean%20blue%20misty%20moody' },
+      { name: '青花瓷', artist: '周杰伦', cover: 'blue%20and%20white%20porcelain%20chinese%20elegant' },
+      { name: '暮色回响', artist: '张韶涵', cover: 'twilight%20sunset%20purple%20sky%20mountains' },
+      { name: '一程山路', artist: '毛不易', cover: 'mountain%20road%20misty%20green%20forest%20path' },
+      { name: '萤火虫之夜', artist: '自然之声', cover: 'firefly%20night%20forest%20glow%20magical' },
+      { name: '星河万里', artist: '逃跑计划', cover: 'galaxy%20starry%20sky%20milky%20way%20purple' }
+    ];
+
+    const imgBase = 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=';
+    const imgSuffix = '&image_size=square';
+    function coverUrl(prompt) {
+      return imgBase + prompt + imgSuffix;
+    }
+
+    // 渲染热门搜索
+    function renderHotTags() {
+      const wrap = document.getElementById('hotTags');
+      wrap.innerHTML = hotKeywords.map((kw, i) => {
+        let cls = 'hot-tag';
+        if (i === 0) cls += ' top';
+        if (i === 1) cls += ' top2';
+        if (i === 2) cls += ' top3';
+        return `<div class="${cls}" onclick="quickSearch('${kw}')">
+          <span class="rank">${i + 1}</span>
+          <span>${kw}</span>
+        </div>`;
+      }).join('');
+    }
+
+    // 渲染历史
+    function renderHistory() {
+      const wrap = document.getElementById('historyList');
+      if (historyKeywords.length === 0) {
+        wrap.innerHTML = `<div style="text-align:center;padding:30px 0;color:var(--text-light);font-size:13px;">暂无搜索历史</div>`;
+        return;
+      }
+      wrap.innerHTML = historyKeywords.map((kw, i) => `
+        <div class="history-item" onclick="quickSearch('${kw}')">
+          <i class="fa-regular fa-clock h-clock"></i>
+          <span class="h-text">${kw}</span>
+          <i class="fa-solid fa-xmark h-delete" onclick="deleteHistory(event, ${i})"></i>
+        </div>
+      `).join('');
+    }
+
+    // 删除单条历史
+    function deleteHistory(e, idx) {
+      e.stopPropagation();
+      historyKeywords.splice(idx, 1);
+      renderHistory();
+      showToast('已删除');
+    }
+
+    // 清空历史
+    function clearAllHistory() {
+      if (historyKeywords.length === 0) {
+        showToast('暂无历史可清空');
+        return;
+      }
+      historyKeywords = [];
+      renderHistory();
+      showToast('已清空搜索历史');
+    }
+
+    // 渲染联想建议
+    function renderSuggest(query) {
+      const wrap = document.getElementById('suggestList');
+      const filtered = query
+        ? suggestData.filter(d => d.name.toLowerCase().includes(query.toLowerCase()))
+        : suggestData;
+      if (filtered.length === 0) {
+        wrap.innerHTML = `<div class="empty-state"><i class="fa-solid fa-magnifying-glass"></i><p>没有相关建议</p></div>`;
+        return;
+      }
+      const typeText = { song: '单曲', artist: '歌手', playlist: '歌单' };
+      wrap.innerHTML = filtered.map(d => {
+        let nameHtml = d.name;
+        if (query) {
+          const reg = new RegExp('(' + query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+          nameHtml = d.name.replace(reg, '<span class="match">$1</span>');
+        }
+        return `<div class="suggest-item" onclick="quickSearch('${d.name}')">
+          <div class="suggest-icon ${d.type}"><i class="fa-solid fa-${d.icon}"></i></div>
+          <div class="suggest-info">
+            <div class="suggest-name">${nameHtml}</div>
+            <div class="suggest-type">${typeText[d.type]} · ${d.sub}</div>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square" style="color:var(--text-light);font-size:12px;"></i>
+        </div>`;
+      }).join('');
+    }
+
+    // 渲染搜索结果
+    function renderResults(query) {
+      const wrap = document.getElementById('resultList');
+      const count = document.getElementById('resultCount');
+      const songs = query ? resultSongs.filter(s => s.name.includes(query) || s.artist.includes(query)) : resultSongs;
+      count.textContent = `找到 ${songs.length} 首相关单曲`;
+      if (songs.length === 0) {
+        wrap.innerHTML = `<div class="empty-state"><i class="fa-solid fa-music"></i><p>没有找到相关歌曲</p></div>`;
+        return;
+      }
+      wrap.innerHTML = songs.map(s => `
+        <div class="song-item" onclick="navigateTo('player.html')">
+          <div class="song-cover"><img src="${coverUrl(s.cover)}" alt=""></div>
+          <div class="song-info">
+            <div class="song-name">${s.name}</div>
+            <div class="song-artist">${s.artist}</div>
+          </div>
+          <div class="result-play" onclick="event.stopPropagation();navigateTo('player.html')">
+            <i class="fa-solid fa-play"></i>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 状态切换
+    function switchView(viewId) {
+      document.querySelectorAll('.state-view').forEach(v => v.classList.remove('active'));
+      document.getElementById(viewId).classList.add('active');
+    }
+
+    // 输入事件
+    const searchInput = document.getElementById('searchInput');
+    const clearBtn = document.getElementById('clearBtn');
+    const searchBar = document.getElementById('searchBar');
+
+    searchInput.addEventListener('input', function() {
+      const val = this.value.trim();
+      if (val) {
+        clearBtn.classList.add('show');
+        renderSuggest(val);
+        switchView('suggestView');
+      } else {
+        clearBtn.classList.remove('show');
+        switchView('defaultView');
+      }
+    });
+
+    searchInput.addEventListener('focus', function() {
+      searchBar.classList.add('focus');
+      if (this.value.trim()) {
+        switchView('suggestView');
+      }
+    });
+
+    searchInput.addEventListener('blur', function() {
+      searchBar.classList.remove('focus');
+    });
+
+    // 清除
+    function clearSearch() {
+      searchInput.value = '';
+      clearBtn.classList.remove('show');
+      switchView('defaultView');
+      searchInput.focus();
+    }
+
+    // 执行搜索
+    function doSearch() {
+      const val = searchInput.value.trim();
+      if (!val) {
+        showToast('请输入搜索内容');
+        return;
+      }
+      // 加入历史
+      const idx = historyKeywords.indexOf(val);
+      if (idx > -1) historyKeywords.splice(idx, 1);
+      historyKeywords.unshift(val);
+      if (historyKeywords.length > 10) historyKeywords.pop();
+      renderHistory();
+
+      renderResults(val);
+      switchView('resultView');
+      searchInput.blur();
+      showToast('搜索"' + val + '"');
+    }
+
+    // 快速搜索
+    function quickSearch(kw) {
+      searchInput.value = kw;
+      clearBtn.classList.add('show');
+      doSearch();
+    }
+
+    // 结果Tab切换
+    function switchResultTab(el, type) {
+      document.querySelectorAll('.result-tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      if (type === 'song') {
+        renderResults(searchInput.value.trim());
+      } else {
+        const count = document.getElementById('resultCount');
+        const wrap = document.getElementById('resultList');
+        count.textContent = '';
+        wrap.innerHTML = `<div class="empty-state"><i class="fa-solid fa-feather"></i><p>${type === 'artist' ? '歌手' : '歌单'}内容敬请期待</p></div>`;
+      }
+    }
+
+    // 回车搜索
+    searchInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        doSearch();
+      }
+    });
+
+    // 初始化
+    renderHotTags();
+    renderHistory();
+  </script>
+</body>
+</html>

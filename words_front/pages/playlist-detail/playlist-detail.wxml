@@ -1,0 +1,75 @@
+<view class="page-container">
+  <view class="detail-header">
+    <view class="header-bg" style="background-image: url('{{playlist.cover_url}}')"></view>
+    <view class="header-overlay"></view>
+    <view class="header-nav">
+      <view class="nav-btn" bindtap="goBack">
+        <text>←</text>
+      </view>
+      <view class="nav-title">
+        <text class="nav-title-text">歌单</text>
+      </view>
+      <view class="nav-btn" bindtap="showMore">
+        <text>···</text>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="detail-scroll">
+    <view class="playlist-hero">
+      <image class="playlist-cover" src="{{playlist.cover_url}}" mode="aspectFill" />
+      <view class="playlist-info">
+        <text class="playlist-name">{{playlist.name}}</text>
+        <text class="playlist-desc">{{playlist.description}}</text>
+        <view class="playlist-meta">
+          <text class="meta-item">{{playlist.song_count || 0}}首歌</text>
+          <text class="meta-dot">·</text>
+          <text class="meta-item">{{playlist.play_count || 0}}次播放</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="action-bar">
+      <view class="action-btn primary" bindtap="playAll">
+        <text class="action-icon">▶</text>
+        <text class="action-text">播放全部</text>
+      </view>
+      <view class="action-btn" bindtap="toggleFavorite">
+        <text class="action-icon">{{isFavorite ? '❤️' : '🤍'}}</text>
+        <text class="action-text">收藏</text>
+      </view>
+      <view class="action-btn" bindtap="showShare">
+        <text class="action-icon">↗</text>
+        <text class="action-text">分享</text>
+      </view>
+    </view>
+
+    <view class="songs-section">
+      <view class="section-header">
+        <text class="section-title">歌曲列表</text>
+        <text class="section-count">{{songs.length}}首</text>
+      </view>
+      <view class="song-list">
+        <view class="song-item" wx:for="{{songs}}" wx:key="id" bindtap="playSong" data-index="{{index}}">
+          <text class="song-index">{{index + 1}}</text>
+          <image class="song-cover" src="{{item.cover_url}}" mode="aspectFill" />
+          <view class="song-info">
+            <text class="song-title">{{item.title}}</text>
+            <text class="song-artist">{{item.artist_name}}</text>
+          </view>
+          <view class="song-more" catchtap="showSongMenu" data-song="{{item}}">
+            <text>···</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="empty-state" wx:if="{{songs.length === 0}}">
+        <text class="empty-icon">🎵</text>
+        <text class="empty-text">暂无歌曲</text>
+      </view>
+    </view>
+
+    <view class="bottom-padding"></view>
+  </scroll-view>
+  <mini-player />
+</view>

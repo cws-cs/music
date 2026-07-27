@@ -1,0 +1,71 @@
+<view class="custom-tab-bar">
+  <view class="tab-bar-bg"></view>
+  <view class="tab-bar-items">
+    <view 
+      class="tab-bar-item {{currentIndex === 0 ? 'active' : ''}}" 
+      data-index="0"
+      data-path="/pages/home/home"
+      bindtap="switchTab"
+    >
+      <view class="tab-icon-container">
+        <view class="tab-icon-wrapper">
+          <text class="tab-icon">🏠</text>
+        </view>
+        <view class="tab-glow"></view>
+      </view>
+      <text class="tab-text">首页</text>
+    </view>
+    <view 
+      class="tab-bar-item {{currentIndex === 1 ? 'active' : ''}}" 
+      data-index="1"
+      data-path="/pages/favorites/favorites"
+      bindtap="switchTab"
+    >
+      <view class="tab-icon-container">
+        <view class="tab-icon-wrapper">
+          <text class="tab-icon">❤️</text>
+        </view>
+        <view class="tab-glow"></view>
+      </view>
+      <text class="tab-text">收藏</text>
+    </view>
+    <view class="tab-bar-center">
+      <view class="center-btn-wrapper">
+        <view class="center-btn" bindtap="goPlayer">
+          <view class="center-btn-inner">
+            <text class="center-icon">▶</text>
+          </view>
+        </view>
+        <view class="center-btn-glow"></view>
+      </view>
+    </view>
+    <view 
+      class="tab-bar-item {{currentIndex === 2 ? 'active' : ''}}" 
+      data-index="2"
+      data-path="/pages/category/category"
+      bindtap="switchTab"
+    >
+      <view class="tab-icon-container">
+        <view class="tab-icon-wrapper">
+          <text class="tab-icon">🎵</text>
+        </view>
+        <view class="tab-glow"></view>
+      </view>
+      <text class="tab-text">发现</text>
+    </view>
+    <view 
+      class="tab-bar-item {{currentIndex === 3 ? 'active' : ''}}" 
+      data-index="3"
+      data-path="/pages/profile/profile"
+      bindtap="switchTab"
+    >
+      <view class="tab-icon-container">
+        <view class="tab-icon-wrapper">
+          <text class="tab-icon">👤</text>
+        </view>
+        <view class="tab-glow"></view>
+      </view>
+      <text class="tab-text">我的</text>
+    </view>
+  </view>
+</view>

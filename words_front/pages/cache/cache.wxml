@@ -1,0 +1,47 @@
+<view class="container">
+  <!-- 顶部统计 -->
+  <view class="stats-bar">
+    <view class="stats-item">
+      <text class="stats-num">{{songCount}}</text>
+      <text class="stats-label">首歌曲</text>
+    </view>
+    <view class="stats-divider"></view>
+    <view class="stats-item">
+      <text class="stats-num">{{totalSize}}</text>
+      <text class="stats-label">已用空间</text>
+    </view>
+    <view class="clear-btn" bindtap="clearAll" wx:if="{{!isEmpty}}">
+      <text>清空</text>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{isEmpty}}">
+    <view class="empty-icon">
+      <text class="icon">⬇️</text>
+    </view>
+    <text class="empty-title">暂无下载歌曲</text>
+    <text class="empty-desc">去发现页下载喜欢的歌曲吧</text>
+  </view>
+
+  <!-- 歌曲列表 -->
+  <view class="song-list" wx:else>
+    <view class="song-item" wx:for="{{songList}}" wx:key="songId" bindtap="playSong" data-index="{{index}}">
+      <view class="song-index">{{index + 1}}</view>
+      <image class="song-cover" src="{{item.cover_url}}" mode="aspectFill" />
+      <view class="song-info">
+        <text class="song-title">{{item.title}}</text>
+        <text class="song-artist">{{item.artist_name}}</text>
+      </view>
+      <view class="song-meta">
+        <text class="song-size">{{formatSize(item.size)}}</text>
+      </view>
+      <view class="delete-btn" catchtap="deleteSong" data-id="{{item.songId}}" data-title="{{item.title}}">
+        <text>删除</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部安全区占位 -->
+  <view class="safe-bottom"></view>
+</view>

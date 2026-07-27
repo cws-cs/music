@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>音乐时光 - 微信小程序高保真原型</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #3b82f6;
+      --accent: #0ea5e9;
+      --gradient: linear-gradient(135deg, #2563eb 0%, #3b82f6 50%, #0ea5e9 100%);
+      --bg-dark: #0a0e1a;
+      --bg-card: #141927;
+      --text-white: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.6);
+      --text-light: rgba(255, 255, 255, 0.4);
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(59, 130, 246, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(14, 165, 233, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(37, 99, 235, 0.08) 0%, transparent 50%);
+      min-height: 100vh;
+      padding: 40px 20px;
+      color: var(--text-white);
+    }
+
+    /* ===== Header ===== */
+    .main-header {
+      text-align: center;
+      margin-bottom: 50px;
+      padding: 20px 0;
+    }
+
+    .main-header .logo-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 24px;
+      background: var(--gradient);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      color: #fff;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 32px rgba(99, 102, 241, 0.4);
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 8px 32px rgba(59, 130, 246, 0.4); }
+      50% { transform: scale(1.05); box-shadow: 0 12px 40px rgba(59, 130, 246, 0.6); }
+    }
+
+    .main-header h1 {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #60a5fa, #0ea5e9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .main-header p {
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+
+    .header-tags {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .header-tag {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      backdrop-filter: blur(10px);
+    }
+
+    /* ===== Pages Grid ===== */
+    .pages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+      gap: 40px;
+      justify-items: center;
+      max-width: 2400px;
+      margin: 0 auto;
+    }
+
+    .page-card {
+      width: 450px;
+      background: var(--bg-card);
+      border-radius: 32px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+
+    .page-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(59, 130, 246, 0.35);
+      box-shadow: 0 20px 60px rgba(59, 130, 246, 0.18);
+    }
+
+    .card-header {
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-white);
+    }
+
+    .card-title .icon-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      color: #fff;
+    }
+
+    .card-badge {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 12px;
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      font-weight: 500;
+    }
+
+    .card-preview {
+      width: 100%;
+      height: 932px;
+      display: block;
+      border: none;
+      background: var(--bg-dark);
+    }
+
+    .card-footer {
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.02);
+      border-top: 1px solid var(--border);
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .card-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gradient);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      text-decoration: none;
+      transition: all 0.3s;
+      font-weight: 500;
+    }
+
+    .card-link:hover {
+      opacity: 0.9;
+      transform: scale(1.03);
+    }
+
+    /* ===== Footer ===== */
+    .main-footer {
+      text-align: center;
+      margin-top: 60px;
+      padding: 40px 0 20px;
+    }
+
+    .footer-info {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .footer-tag {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+
+    .footer-text {
+      color: var(--text-light);
+      font-size: 13px;
+    }
+
+    @media (max-width: 960px) {
+      .pages-grid {
+        grid-template-columns: 1fr;
+      }
+      .page-card {
+        width: 100%;
+        max-width: 450px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="main-header">
+    <div class="logo-icon">
+      <i class="fa-solid fa-music"></i>
+    </div>
+    <h1>音乐时光</h1>
+    <p>微信小程序高保真原型设计 · iPhone 17 Pro</p>
+    <div class="header-tags">
+      <span class="header-tag"><i class="fa-solid fa-mobile-screen"></i> iPhone 17 Pro</span>
+      <span class="header-tag"><i class="fa-brands fa-html5"></i> HTML5 / CSS3</span>
+      <span class="header-tag"><i class="fa-brands fa-js"></i> JavaScript</span>
+      <span class="header-tag"><i class="fa-solid fa-palette"></i> 网易云蓝主题</span>
+    </div>
+  </div>
+
+  <div class="pages-grid">
+    <!-- 登录注册页 -->
+    <div class="page-card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="icon-box" style="background: linear-gradient(135deg, #2563eb, #3b82f6);">
+            <i class="fa-solid fa-right-to-bracket"></i>
+          </div>
+          登录注册
+        </div>
+        <span class="card-badge">账号体系</span>
+      </div>
+      <iframe src="pages/login.html" class="card-preview" loading="lazy"></iframe>
+      <div class="card-footer">
+        <span class="card-desc">邮箱注册登录 · 第三方登录</span>
+        <a href="pages/login.html" class="card-link" target="_blank">
+          查看 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- 音乐首页 -->
+    <div class="page-card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="icon-box" style="background: linear-gradient(135deg, #3b82f6, #0ea5e9);">
+            <i class="fa-solid fa-house"></i>
+          </div>
+          音乐首页
+        </div>
+        <span class="card-badge">核心页面</span>
+      </div>
+      <iframe src="pages/home.html" class="card-preview" loading="lazy"></iframe>
+      <div class="card-footer">
+        <span class="card-desc">推荐 · 榜单 · 分类 · 歌单</span>
+        <a href="pages/home.html" class="card-link" target="_blank">
+          查看 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- 播放页 -->
+    <div class="page-card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="icon-box" style="background: linear-gradient(135deg, #2563eb, #0ea5e9);">
+            <i class="fa-solid fa-play"></i>
+          </div>
+          播放页面
+        </div>
+        <span class="card-badge">沉浸式</span>
+      </div>
+      <iframe src="pages/player.html" class="card-preview" loading="lazy"></iframe>
+      <div class="card-footer">
+        <span class="card-desc">歌词同步 · 播放控制 · 收藏缓存</span>
+        <a href="pages/player.html" class="card-link" target="_blank">
+          查看 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- 搜索页 -->
+    <div class="page-card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="icon-box" style="background: linear-gradient(135deg, #0ea5e9, #3b82f6);">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
+          搜索页面
+        </div>
+        <span class="card-badge">智能搜索</span>
+      </div>
+      <iframe src="pages/search.html" class="card-preview" loading="lazy"></iframe>
+      <div class="card-footer">
+        <span class="card-desc">热门搜索 · 联想匹配 · 搜索历史</span>
+        <a href="pages/search.html" class="card-link" target="_blank">
+          查看 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- 歌单中心 -->
+    <div class="page-card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="icon-box" style="background: linear-gradient(135deg, #2563eb, #0ea5e9);">
+            <i class="fa-solid fa-list-ul"></i>
+          </div>
+          歌单中心
+        </div>
+        <span class="card-badge">歌单管理</span>
+      </div>
+      <iframe src="pages/playlist.html" class="card-preview" loading="lazy"></iframe>
+      <div class="card-footer">
+        <span class="card-desc">官方精选 · 我的歌单 · 新建歌单</span>
+        <a href="pages/playlist.html" class="card-link" target="_blank">
+          查看 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- 歌单详情 -->
+    <div class="page-card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="icon-box" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">
+            <i class="fa-solid fa-compact-disc"></i>
+          </div>
+          歌单详情
+        </div>
+        <span class="card-badge">歌曲列表</span>
+      </div>
+      <iframe src="pages/playlist-detail.html" class="card-preview" loading="lazy"></iframe>
+      <div class="card-footer">
+        <span class="card-desc">歌单信息 · 播放全部 · 歌曲列表</span>
+        <a href="pages/playlist-detail.html" class="card-link" target="_blank">
+          查看 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- 个人中心 -->
+    <div class="page-card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="icon-box" style="background: linear-gradient(135deg, #0ea5e9, #3b82f6);">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          个人中心
+        </div>
+        <span class="card-badge">用户中心</span>
+      </div>
+      <iframe src="pages/profile.html" class="card-preview" loading="lazy"></iframe>
+      <div class="card-footer">
+        <span class="card-desc">用户信息 · 数据统计 · 退出登录</span>
+        <a href="pages/profile.html" class="card-link" target="_blank">
+          查看 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- 历史记录 -->
+    <div class="page-card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="icon-box" style="background: linear-gradient(135deg, #2563eb, #0ea5e9);">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+          </div>
+          播放历史
+        </div>
+        <span class="card-badge">听歌记录</span>
+      </div>
+      <iframe src="pages/history.html" class="card-preview" loading="lazy"></iframe>
+      <div class="card-footer">
+        <span class="card-desc">日期分组 · 操作菜单 · 清空记录</span>
+        <a href="pages/history.html" class="card-link" target="_blank">
+          查看 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-footer">
+    <div class="footer-info">
+      <span class="footer-tag">HTML5</span>
+      <span class="footer-tag">CSS3</span>
+      <span class="footer-tag">JavaScript</span>
+      <span class="footer-tag">Font Awesome 6.4</span>
+      <span class="footer-tag">微信小程序设计规范</span>
+      <span class="footer-tag">Django 6.0 / MySQL 9.7</span>
+    </div>
+    <p class="footer-text">点击各页面卡片右下角"查看"可在新窗口打开完整交互体验</p>
+  </div>
+</body>
+</html>

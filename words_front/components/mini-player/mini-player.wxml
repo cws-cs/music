@@ -1,0 +1,16 @@
+<view class="mini-player {{isTab ? 'is-tab' : ''}}" wx:if="{{show}}" style="bottom: {{bottomPx}}" bindtap="goPlayer">
+  <image class="mini-player-cover" src="{{currentSong.cover_url}}" mode="aspectFill" />
+  <view class="mini-player-info">
+    <text class="mini-player-title">{{currentSong.title}}</text>
+    <text class="mini-player-artist">{{currentSong.artist_name}}</text>
+  </view>
+  <view class="mini-player-controls">
+    <view class="mini-play-btn" catchtap="togglePlay">
+      <text>{{isPlaying ? '⏸' : '▶'}}</text>
+    </view>
+    <text class="mini-next-icon" catchtap="nextSong">⏭</text>
+  </view>
+  <view class="mini-progress-bar">
+    <view class="mini-progress-fill" style="width: {{progressPercent}}%"></view>
+  </view>
+</view>

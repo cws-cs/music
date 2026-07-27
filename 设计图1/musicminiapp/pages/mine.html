@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>音乐 - 我的</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; min-height: 100vh; overflow-x: hidden; }
+    body {
+      background: #0d0d0f;
+      color: #f5f5f7;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      max-width: 393px;
+      margin: 0 auto;
+      position: relative;
+      overflow-x: hidden;
+      padding-bottom: 64px;
+    }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    body { border-radius: 40px; overflow-y: auto; }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0d0d0f',
+            card: '#1c1c1e',
+            accent: '#ff2d55',
+            'text-primary': '#f5f5f7',
+            'text-secondary': '#8e8e93',
+            border: '#38383a',
+            muted: '#2c2c2e',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Page Header -->
+  <div class="px-4 pt-4 pb-2 flex items-center justify-between">
+    <h1 class="text-xl font-bold text-text-primary">我的</h1>
+    <button class="w-9 h-9 flex items-center justify-center">
+      <i data-lucide="settings" class="w-5 h-5 text-text-secondary"></i>
+    </button>
+  </div>
+
+  <!-- User Info -->
+  <div class="px-4 mt-3">
+    <div class="flex items-center gap-4">
+      <img src="https://picsum.photos/seed/avatar-user1/128/128" class="w-16 h-16 rounded-full object-cover border-2 border-accent/30" alt="avatar" />
+      <div class="flex-1 min-w-0">
+        <h2 class="text-lg font-bold text-text-primary">音乐爱好者</h2>
+        <p class="text-xs text-text-secondary mt-0.5">music_lover@email.com</p>
+      </div>
+      <a href="login.html" class="text-xs text-text-secondary bg-card px-3 py-1.5 rounded-full border border-border">编辑</a>
+    </div>
+  </div>
+
+  <!-- Stats Row -->
+  <div class="px-4 mt-6">
+    <div class="bg-card rounded-2xl p-4 flex items-center justify-around">
+      <div class="text-center">
+        <p class="text-xl font-bold text-text-primary">1,286</p>
+        <p class="text-xs text-text-secondary mt-0.5">听歌</p>
+      </div>
+      <div class="w-px h-8 bg-border"></div>
+      <a href="my-favorites.html" class="text-center">
+        <p class="text-xl font-bold text-text-primary">56</p>
+        <p class="text-xs text-text-secondary mt-0.5">收藏</p>
+      </a>
+      <div class="w-px h-8 bg-border"></div>
+      <a href="my-playlists.html" class="text-center">
+        <p class="text-xl font-bold text-text-primary">3</p>
+        <p class="text-xs text-text-secondary mt-0.5">歌单</p>
+      </a>
+    </div>
+  </div>
+
+  <!-- Menu List -->
+  <div class="px-4 mt-6">
+    <div class="bg-card rounded-2xl overflow-hidden">
+      <a href="my-favorites.html" class="flex items-center gap-4 px-4 py-3.5 border-b border-border/30 hover:bg-muted/50 transition-colors">
+        <div class="w-8 h-8 rounded-lg bg-accent/15 flex items-center justify-center">
+          <i data-lucide="heart" class="w-4 h-4 text-accent"></i>
+        </div>
+        <span class="text-sm font-medium text-text-primary flex-1">我的收藏</span>
+        <span class="text-xs text-text-secondary mr-1">56首</span>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-text-secondary"></i>
+      </a>
+      <a href="my-playlists.html" class="flex items-center gap-4 px-4 py-3.5 border-b border-border/30 hover:bg-muted/50 transition-colors">
+        <div class="w-8 h-8 rounded-lg bg-blue-500/15 flex items-center justify-center">
+          <i data-lucide="list-music" class="w-4 h-4 text-blue-400"></i>
+        </div>
+        <span class="text-sm font-medium text-text-primary flex-1">我的歌单</span>
+        <span class="text-xs text-text-secondary mr-1">3个</span>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-text-secondary"></i>
+      </a>
+      <a href="history.html" class="flex items-center gap-4 px-4 py-3.5 border-b border-border/30 hover:bg-muted/50 transition-colors">
+        <div class="w-8 h-8 rounded-lg bg-purple-500/15 flex items-center justify-center">
+          <i data-lucide="clock" class="w-4 h-4 text-purple-400"></i>
+        </div>
+        <span class="text-sm font-medium text-text-primary flex-1">历史记录</span>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-text-secondary"></i>
+      </a>
+      <a href="vip.html" class="flex items-center gap-4 px-4 py-3.5 border-b border-border/30 hover:bg-muted/50 transition-colors">
+        <div class="w-8 h-8 rounded-lg bg-amber-500/15 flex items-center justify-center">
+          <i data-lucide="crown" class="w-4 h-4 text-amber-400"></i>
+        </div>
+        <span class="text-sm font-medium text-amber-400 flex-1">VIP 会员</span>
+        <span class="text-[10px] bg-amber-400/15 text-amber-400 px-2 py-0.5 rounded-full font-medium mr-1">未开通</span>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-text-secondary"></i>
+      </a>
+      <a href="#" class="flex items-center gap-4 px-4 py-3.5 hover:bg-muted/50 transition-colors">
+        <div class="w-8 h-8 rounded-lg bg-green-500/15 flex items-center justify-center">
+          <i data-lucide="settings" class="w-4 h-4 text-green-400"></i>
+        </div>
+        <span class="text-sm font-medium text-text-primary flex-1">设置</span>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-text-secondary"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- Recently Played -->
+  <div class="px-4 mt-6 pb-4">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="text-lg font-bold text-text-primary">最近播放</h2>
+      <a href="history.html" class="text-xs text-text-secondary flex items-center gap-1">更多 <i data-lucide="chevron-right" class="w-3 h-3"></i></a>
+    </div>
+    <div class="space-y-1">
+      <a href="player.html" class="flex items-center gap-3 p-2 rounded-xl hover:bg-card/50 transition-colors">
+        <img src="https://picsum.photos/seed/song-qingtian/96/96" class="w-12 h-12 rounded-lg object-cover flex-shrink-0" alt="cover" />
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium text-text-primary truncate">晴天</p>
+          <p class="text-xs text-text-secondary truncate">周杰伦</p>
+        </div>
+      </a>
+      <a href="player.html" class="flex items-center gap-3 p-2 rounded-xl hover:bg-card/50 transition-colors">
+        <img src="https://picsum.photos/seed/song-guangnian/96/96" class="w-12 h-12 rounded-lg object-cover flex-shrink-0" alt="cover" />
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium text-text-primary truncate">光年之外</p>
+          <p class="text-xs text-text-secondary truncate">邓紫棋</p>
+        </div>
+      </a>
+      <a href="player.html" class="flex items-center gap-3 p-2 rounded-xl hover:bg-card/50 transition-colors">
+        <img src="https://picsum.photos/seed/song-jiaoqian/96/96" class="w-12 h-12 rounded-lg object-cover flex-shrink-0" alt="cover" />
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium text-text-primary truncate">浇愁</p>
+          <p class="text-xs text-text-secondary truncate">林俊杰</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Global Player Bar -->
+  <div class="fixed left-1/2 -translate-x-1/2 w-full max-w-[393px] bg-card/95 backdrop-blur-xl z-40" style="bottom: 60px;">
+    <div class="flex items-center gap-3 px-4 py-2">
+      <a href="player.html"><img src="https://picsum.photos/seed/song-qingtian/96/96" class="w-10 h-10 rounded-lg object-cover flex-shrink-0" alt="cover" /></a>
+      <a href="player.html" class="flex-1 min-w-0">
+        <p class="text-sm font-medium text-text-primary truncate">晴天</p>
+        <p class="text-xs text-text-secondary truncate">周杰伦</p>
+      </a>
+      <div class="flex items-center gap-3 flex-shrink-0">
+        <button class="w-8 h-8 rounded-full bg-accent flex items-center justify-center">
+          <i data-lucide="play" class="w-4 h-4 text-white fill-white"></i>
+        </button>
+        <button>
+          <i data-lucide="skip-forward" class="w-5 h-5 text-text-secondary"></i>
+        </button>
+      </div>
+    </div>
+    <div class="h-0.5 bg-muted">
+      <div class="h-full bg-accent rounded-full" style="width: 35%;"></div>
+    </div>
+  </div>
+
+  <!-- Bottom TabBar -->
+  <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] bg-card/90 backdrop-blur-xl border-t border-border z-50" style="padding-bottom: env(safe-area-inset-bottom, 8px);">
+    <div class="flex items-center justify-around pt-2 pb-2">
+      <a href="home.html" class="flex flex-col items-center gap-0.5 min-w-[56px]">
+        <i data-lucide="home" class="w-5 h-5 text-text-secondary"></i>
+        <span class="text-[10px] text-text-secondary">首页</span>
+      </a>
+      <a href="category.html" class="flex flex-col items-center gap-0.5 min-w-[56px]">
+        <i data-lucide="compass" class="w-5 h-5 text-text-secondary"></i>
+        <span class="text-[10px] text-text-secondary">发现</span>
+      </a>
+      <a href="mine.html" class="flex flex-col items-center gap-0.5 min-w-[56px]">
+        <i data-lucide="user" class="w-5 h-5 text-accent"></i>
+        <span class="text-[10px] text-accent font-medium">我的</span>
+      </a>
+    </div>
+  </div>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

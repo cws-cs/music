@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>音乐 - 首页</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; min-height: 100vh; overflow-x: hidden; }
+    body {
+      background: #0d0d0f;
+      color: #f5f5f7;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      max-width: 393px;
+      margin: 0 auto;
+      position: relative;
+      overflow-x: hidden;
+      padding-bottom: 64px;
+    }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    body { border-radius: 40px; overflow-y: auto; }
+    .banner-container { position: relative; overflow: hidden; border-radius: 16px; }
+    .banner-track { display: flex; transition: transform 0.4s ease; }
+    .banner-slide { min-width: 100%; height: 160px; }
+    .banner-dot { width: 6px; height: 6px; border-radius: 3px; background: #8e8e93; transition: all 0.3s; }
+    .banner-dot.active { width: 18px; background: #ff2d55; }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0d0d0f',
+            card: '#1c1c1e',
+            accent: '#ff2d55',
+            'text-primary': '#f5f5f7',
+            'text-secondary': '#8e8e93',
+            border: '#38383a',
+            muted: '#2c2c2e',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Search Bar -->
+  <div class="px-4 pt-4 pb-2">
+    <div class="flex items-center gap-3">
+      <a href="search.html" class="flex-1 flex items-center gap-2 bg-card rounded-xl px-4 py-2.5">
+        <i data-lucide="search" class="w-4 h-4 text-text-secondary"></i>
+        <span class="text-sm text-text-secondary">搜索歌曲、歌手、歌单</span>
+      </a>
+      <button class="w-10 h-10 flex items-center justify-center">
+        <i data-lucide="bell" class="w-5 h-5 text-text-secondary"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Banner Carousel -->
+  <div class="px-4 mt-2">
+    <div class="banner-container" id="bannerContainer">
+      <div class="banner-track" id="bannerTrack">
+        <div class="banner-slide">
+          <img src="https://picsum.photos/seed/banner-concert/393/160" class="w-full h-full object-cover" alt="banner1" />
+        </div>
+        <div class="banner-slide">
+          <img src="https://picsum.photos/seed/banner-newsong/393/160" class="w-full h-full object-cover" alt="banner2" />
+        </div>
+        <div class="banner-slide">
+          <img src="https://picsum.photos/seed/banner-vocal/393/160" class="w-full h-full object-cover" alt="banner3" />
+        </div>
+      </div>
+      <div class="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5">
+        <div class="banner-dot active" data-index="0"></div>
+        <div class="banner-dot" data-index="1"></div>
+        <div class="banner-dot" data-index="2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Category Tags -->
+  <div class="mt-5 px-4">
+    <div class="flex flex-wrap gap-2">
+      <a href="category.html" class="px-4 py-1.5 bg-accent/15 text-accent text-xs font-medium rounded-full border border-accent/20">推荐</a>
+      <a href="category.html" class="px-4 py-1.5 bg-card text-text-secondary text-xs font-medium rounded-full border border-border">流行</a>
+      <a href="category.html" class="px-4 py-1.5 bg-card text-text-secondary text-xs font-medium rounded-full border border-border">古风</a>
+      <a href="category.html" class="px-4 py-1.5 bg-card text-text-secondary text-xs font-medium rounded-full border border-border">轻音乐</a>
+      <a href="category.html" class="px-4 py-1.5 bg-card text-text-secondary text-xs font-medium rounded-full border border-border">治愈</a>
+      <a href="category.html" class="px-4 py-1.5 bg-card text-text-secondary text-xs font-medium rounded-full border border-border">民谣</a>
+      <a href="category.html" class="px-4 py-1.5 bg-card text-text-secondary text-xs font-medium rounded-full border border-border">电子</a>
+      <a href="category.html" class="px-4 py-1.5 bg-card text-text-secondary text-xs font-medium rounded-full border border-border">说唱</a>
+    </div>
+  </div>
+
+  <!-- Hot Songs -->
+  <div class="mt-6 px-4">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="text-lg font-bold text-text-primary">热门歌曲</h2>
+      <a href="category.html" class="text-xs text-text-secondary flex items-center gap-1">更多 <i data-lucide="chevron-right" class="w-3 h-3"></i></a>
+    </div>
+    <div class="space-y-1">
+      <div class="flex items-center gap-3 p-2 rounded-xl hover:bg-card/50 transition-colors">
+        <img src="https://picsum.photos/seed/song-qingtian/96/96" class="w-12 h-12 rounded-lg object-cover flex-shrink-0" alt="cover" />
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium text-text-primary truncate">晴天</p>
+          <p class="text-xs text-text-secondary truncate">周杰伦</p>
+        </div>
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <span class="text-xs text-text-secondary">326万</span>
+          <button class="w-8 h-8 rounded-full bg-accent/15 flex items-center justify-center"><i data-lucide="play" class="w-3.5 h-3.5 text-accent fill-accent"></i></button>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 p-2 rounded-xl hover:bg-card/50 transition-colors">
+        <img src="https://picsum.photos/seed/song-guangling/96/96" class="w-12 h-12 rounded-lg object-cover flex-shrink-0" alt="cover" />
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium text-text-primary truncate">广寒宫</p>
+          <p class="text-xs text-text-secondary truncate">孙子涵</p>
+        </div>
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <span class="text-xs text-text-secondary">218万</span>
+          <button class="w-8 h-8 rounded-full bg-accent/15 flex items-center justify-center"><i data-lucide="play" class="w-3.5 h-3.5 text-accent fill-accent"></i></button>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 p-2 rounded-xl hover:bg-card/50 transition-colors">
+        <img src="https://picsum.photos/seed/song-chengfeng/96/96" class="w-12 h-12 rounded-lg object-cover flex-shrink-0" alt="cover" />
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium text-text-primary truncate">乘风破浪</p>
+          <p class="text-xs text-text-secondary truncate">邓紫棋</p>
+        </div>
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <span class="text-xs text-text-secondary">195万</span>
+          <button class="w-8 h-8 rounded-full bg-accent/15 flex items-center justify-center"><i data-lucide="play" class="w-3.5 h-3.5 text-accent fill-accent"></i></button>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 p-2 rounded-xl hover:bg-card/50 transition-colors">
+        <img src="https://picsum.photos/seed/song-daoxiang/96/96" class="w-12 h-12 rounded-lg object-cover flex-shrink-0" alt="cover" />
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium text-text-primary truncate">稻香</p>
+          <p class="text-xs text-text-secondary truncate">周杰伦</p>
+        </div>
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <span class="text-xs text-text-secondary">182万</span>
+          <button class="w-8 h-8 rounded-full bg-accent/15 flex items-center justify-center"><i data-lucide="play" class="w-3.5 h-3.5 text-accent fill-accent"></i></button>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 p-2 rounded-xl hover:bg-card/50 transition-colors">
+        <img src="https://picsum.photos/seed/song-tianhei/96/96" class="w-12 h-12 rounded-lg object-cover flex-shrink-0" alt="cover" />
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium text-text-primary truncate">天黑黑</p>
+          <p class="text-xs text-text-secondary truncate">孙燕姿</p>
+        </div>
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <span class="text-xs text-text-secondary">156万</span>
+          <button class="w-8 h-8 rounded-full bg-accent/15 flex items-center justify-center"><i data-lucide="play" class="w-3.5 h-3.5 text-accent fill-accent"></i></button>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 p-2 rounded-xl hover:bg-card/50 transition-colors">
+        <img src="https://picsum.photos/seed/song-jiaoqian/96/96" class="w-12 h-12 rounded-lg object-cover flex-shrink-0" alt="cover" />
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium text-text-primary truncate">浇愁</p>
+          <p class="text-xs text-text-secondary truncate">林俊杰</p>
+        </div>
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <span class="text-xs text-text-secondary">143万</span>
+          <button class="w-8 h-8 rounded-full bg-accent/15 flex items-center justify-center"><i data-lucide="play" class="w-3.5 h-3.5 text-accent fill-accent"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Songs Horizontal Scroll -->
+  <div class="mt-6 px-4">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="text-lg font-bold text-text-primary">新歌首发</h2>
+      <a href="category.html" class="text-xs text-text-secondary flex items-center gap-1">更多 <i data-lucide="chevron-right" class="w-3 h-3"></i></a>
+    </div>
+    <div class="flex gap-3 overflow-x-auto hide-scrollbar pb-2">
+      <a href="player.html" class="flex-shrink-0 w-36">
+        <div class="relative">
+          <img src="https://picsum.photos/seed/newsong-yeling/288/288" class="w-36 h-36 rounded-xl object-cover" alt="cover" />
+          <div class="absolute bottom-2 right-2 w-8 h-8 rounded-full bg-accent flex items-center justify-center shadow-lg"><i data-lucide="play" class="w-4 h-4 text-white fill-white"></i></div>
+        </div>
+        <p class="text-sm font-medium text-text-primary mt-2 truncate">夜吟</p>
+        <p class="text-xs text-text-secondary truncate">毛不易</p>
+      </a>
+      <a href="player.html" class="flex-shrink-0 w-36">
+        <div class="relative">
+          <img src="https://picsum.photos/seed/newsong-xingkong/288/288" class="w-36 h-36 rounded-xl object-cover" alt="cover" />
+          <div class="absolute bottom-2 right-2 w-8 h-8 rounded-full bg-accent flex items-center justify-center shadow-lg"><i data-lucide="play" class="w-4 h-4 text-white fill-white"></i></div>
+        </div>
+        <p class="text-sm font-medium text-text-primary mt-2 truncate">星空之下</p>
+        <p class="text-xs text-text-secondary truncate">华晨宇</p>
+      </a>
+      <a href="player.html" class="flex-shrink-0 w-36">
+        <div class="relative">
+          <img src="https://picsum.photos/seed/newsong-huayang/288/288" class="w-36 h-36 rounded-xl object-cover" alt="cover" />
+          <div class="absolute bottom-2 right-2 w-8 h-8 rounded-full bg-accent flex items-center justify-center shadow-lg"><i data-lucide="play" class="w-4 h-4 text-white fill-white"></i></div>
+        </div>
+        <p class="text-sm font-medium text-text-primary mt-2 truncate">花样年华</p>
+        <p class="text-xs text-text-secondary truncate">刘若英</p>
+      </a>
+      <a href="player.html" class="flex-shrink-0 w-36">
+        <div class="relative">
+          <img src="https://picsum.photos/seed/newsong-yeyu/288/288" class="w-36 h-36 rounded-xl object-cover" alt="cover" />
+          <div class="absolute bottom-2 right-2 w-8 h-8 rounded-full bg-accent flex items-center justify-center shadow-lg"><i data-lucide="play" class="w-4 h-4 text-white fill-white"></i></div>
+        </div>
+        <p class="text-sm font-medium text-text-primary mt-2 truncate">夜雨</p>
+        <p class="text-xs text-text-secondary truncate">薛之谦</p>
+      </a>
+    </div>
+  </div>
+
+  <!-- Recommended Playlists -->
+  <div class="mt-6 px-4 pb-4">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="text-lg font-bold text-text-primary">推荐歌单</h2>
+      <a href="my-playlists.html" class="text-xs text-text-secondary flex items-center gap-1">更多 <i data-lucide="chevron-right" class="w-3 h-3"></i></a>
+    </div>
+    <div class="space-y-3">
+      <a href="playlist.html" class="flex items-center gap-3 bg-card rounded-xl p-3">
+        <img src="https://picsum.photos/seed/playlist-pop/192/192" class="w-16 h-16 rounded-xl object-cover flex-shrink-0" alt="playlist" />
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium text-text-primary">华语流行金曲</p>
+          <p class="text-xs text-text-secondary mt-1 line-clamp-2">精选2024年度最火华语流行歌曲，每一首都值得单曲循环</p>
+        </div>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-text-secondary flex-shrink-0"></i>
+      </a>
+      <a href="playlist.html" class="flex items-center gap-3 bg-card rounded-xl p-3">
+        <img src="https://picsum.photos/seed/playlist-chill/192/192" class="w-16 h-16 rounded-xl object-cover flex-shrink-0" alt="playlist" />
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium text-text-primary">深夜治愈轻音乐</p>
+          <p class="text-xs text-text-secondary mt-1 line-clamp-2">舒缓的旋律，陪你度过每一个安静的夜晚</p>
+        </div>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-text-secondary flex-shrink-0"></i>
+      </a>
+      <a href="playlist.html" class="flex items-center gap-3 bg-card rounded-xl p-3">
+        <img src="https://picsum.photos/seed/playlist-folk/192/192" class="w-16 h-16 rounded-xl object-cover flex-shrink-0" alt="playlist" />
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium text-text-primary">民谣在路上</p>
+          <p class="text-xs text-text-secondary mt-1 line-clamp-2">用最简单的吉他，唱最真实的故事和远方</p>
+        </div>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-text-secondary flex-shrink-0"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- Global Player Bar -->
+  <div class="fixed left-1/2 -translate-x-1/2 w-full max-w-[393px] bg-card/95 backdrop-blur-xl z-40" style="bottom: 60px;">
+    <div class="flex items-center gap-3 px-4 py-2">
+      <a href="player.html"><img src="https://picsum.photos/seed/song-qingtian/96/96" class="w-10 h-10 rounded-lg object-cover flex-shrink-0" alt="cover" /></a>
+      <a href="player.html" class="flex-1 min-w-0">
+        <p class="text-sm font-medium text-text-primary truncate">晴天</p>
+        <p class="text-xs text-text-secondary truncate">周杰伦</p>
+      </a>
+      <div class="flex items-center gap-3 flex-shrink-0">
+        <button class="w-8 h-8 rounded-full bg-accent flex items-center justify-center"><i data-lucide="play" class="w-4 h-4 text-white fill-white"></i></button>
+        <button><i data-lucide="skip-forward" class="w-5 h-5 text-text-secondary"></i></button>
+      </div>
+    </div>
+    <div class="h-0.5 bg-muted"><div class="h-full bg-accent rounded-full" style="width: 35%;"></div></div>
+  </div>
+
+  <!-- Bottom TabBar -->
+  <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] bg-card/90 backdrop-blur-xl border-t border-border z-50" style="padding-bottom: env(safe-area-inset-bottom, 8px);">
+    <div class="flex items-center justify-around pt-2 pb-2">
+      <a href="home.html" class="flex flex-col items-center gap-0.5 min-w-[56px]">
+        <i data-lucide="home" class="w-5 h-5 text-accent"></i>
+        <span class="text-[10px] text-accent font-medium">首页</span>
+      </a>
+      <a href="category.html" class="flex flex-col items-center gap-0.5 min-w-[56px]">
+        <i data-lucide="compass" class="w-5 h-5 text-text-secondary"></i>
+        <span class="text-[10px] text-text-secondary">发现</span>
+      </a>
+      <a href="mine.html" class="flex flex-col items-center gap-0.5 min-w-[56px]">
+        <i data-lucide="user" class="w-5 h-5 text-text-secondary"></i>
+        <span class="text-[10px] text-text-secondary">我的</span>
+      </a>
+    </div>
+  </div>
+  <script>lucide.createIcons();</script>
+  <script>
+    let currentBanner = 0;
+    const banners = document.querySelectorAll('.banner-dot');
+    const track = document.getElementById('bannerTrack');
+    function switchBanner() {
+      currentBanner = (currentBanner + 1) % 3;
+      track.style.transform = `translateX(-${currentBanner * 100}%)`;
+      banners.forEach((dot, i) => { dot.classList.toggle('active', i === currentBanner); });
+    }
+    setInterval(switchBanner, 3500);
+  </script>
+</body>
+</html>
