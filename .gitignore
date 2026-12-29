@@ -1,0 +1,34 @@
+# Local configuration and secrets
+/dagon/
+.env
+.env.*
+!.env.example
+**/project.private.config.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.sqlite3
+db.sqlite3
+
+# Django-generated and user-uploaded files
+words_api/media/
+words_api/static/audio/*
+!words_api/static/audio/README.md
+!words_api/static/audio/.gitkeep
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
